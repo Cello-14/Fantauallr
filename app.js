@@ -1739,6 +1739,13 @@ function renderSquadra(container) {
             ${tile('Forza stimata', forza ? `${forza.media > 0 ? '+' : ''}${fmtNum(forza.media)} fp` : '–', forza ? `${Math.round(forza.prob_sopra_media * 100)}% di essere sopra la media` : '')}
             ${tile('Media fantapunti', S?.media_fp?.[nome] ? fmtNum(S.media_fp[nome], 2) : '–', S ? `media della lega ${fmtNum(S.media_lega, 2)}` : '')}
         </div>
+        ${prev.length ? `<h3 class="font-bold text-lg mb-3">Probabilità di fine stagione</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">${prev.map(t => {
+            const pr = t.posizioni[nome], poss = t.possibili?.[nome];
+            return `<div class="surface rounded-2xl border border-theme p-4"><div class="text-xs text-muted font-semibold uppercase tracking-wider mb-2">${esc(t.titolo)}</div>
+                <div class="flex flex-wrap gap-1">${pr.map((p, k) => `<div class="text-center rounded-lg px-2 py-1 text-xs ${poss && !poss.includes(k + 1) ? 'text-danger' : ''}" style="background: rgba(190,242,100,${Math.min(0.85, 0.08 + p * 1.6).toFixed(2)}); color: ${p > 0.3 ? '#111' : 'inherit'}"><div class="text-[10px] opacity-70">${k + 1}ª</div><b>${poss && !poss.includes(k + 1) ? '✕' : (p * 100 < 1 && p > 0 ? '<1' : Math.round(p * 100))}</b></div>`).join('')}</div>
+                ${aggregati(t, pr)}</div>`;
+        }).join('')}</div>` : ''}
         <div class="surface rounded-2xl border border-theme p-4 mb-6 h-72 flex flex-col">
             <h3 class="font-bold mb-2">Fantapunti giornata per giornata</h3>
             <div class="flex-1 relative"><canvas id="grafico-squadra"></canvas></div>
@@ -1753,13 +1760,6 @@ function renderSquadra(container) {
                 <div class="flex-1 relative"><canvas id="grafico-elo-squadra"></canvas></div>
             </div>
         </div>
-        ${prev.length ? `<h3 class="font-bold text-lg mb-3">Probabilità di fine stagione</h3>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">${prev.map(t => {
-            const pr = t.posizioni[nome], poss = t.possibili?.[nome];
-            return `<div class="surface rounded-2xl border border-theme p-4"><div class="text-xs text-muted font-semibold uppercase tracking-wider mb-2">${esc(t.titolo)}</div>
-                <div class="flex flex-wrap gap-1">${pr.map((p, k) => `<div class="text-center rounded-lg px-2 py-1 text-xs ${poss && !poss.includes(k + 1) ? 'text-danger' : ''}" style="background: rgba(190,242,100,${Math.min(0.85, 0.08 + p * 1.6).toFixed(2)}); color: ${p > 0.3 ? '#111' : 'inherit'}"><div class="text-[10px] opacity-70">${k + 1}ª</div><b>${poss && !poss.includes(k + 1) ? '✕' : (p * 100 < 1 && p > 0 ? '<1' : Math.round(p * 100))}</b></div>`).join('')}</div>
-                ${aggregati(t, pr)}</div>`;
-        }).join('')}</div>` : ''}
         <h3 class="font-bold text-lg mb-3">Record e fortuna</h3>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
             ${tile('Miglior punteggio', migliore ? `${fmtNum(migliore.fp)} fp` : '–', migliore ? quando(migliore) : '')}
