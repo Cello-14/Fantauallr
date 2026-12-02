@@ -541,23 +541,24 @@ function tabellaPrevisioni(t) {
         ordine = [...nomi].sort((a, b) => media(a) - media(b));
     }
     const scheda = nome => State.data.squadre.find(q => q.nome === nome) || { nome };
-    const cella = (p, possibile) => {
+    // percentuali intere già arrotondate in modo che righe e colonne sommino 100 (se mancano: arrotondamento semplice)
+    const intero = (nome, k, p) => t.percentuali?.[nome]?.[k] ?? Math.round(p * 100);
+    const cella = (p, possibile, v100) => {
         // posizione matematicamente impossibile: cella grigia barrata con ✕, ben visibile in chiaro e in scuro
         if(!possibile) return '<td class="text-center font-bold text-danger" title="Posizione matematicamente impossibile" style="background: repeating-linear-gradient(135deg, rgba(128,128,128,0.28) 0 4px, rgba(128,128,128,0.08) 4px 8px)">✕</td>';
-        const v = p * 100;
-        const txt = v === 0 ? '0' : v < 1 ? '<1' : v.toFixed(0);
+        const txt = v100 === 0 && p > 0 ? '<1' : String(v100);
         const alfa = Math.min(0.85, 0.08 + p * 1.6);
         return `<td class="text-center font-mono px-0 sm:px-1" style="background: rgba(190, 242, 100, ${alfa.toFixed(2)}); color: ${p > 0.3 ? '#111' : 'inherit'}">${txt}</td>`;
     };
     const extra = t.extra ? `<th class="py-2 px-0.5 sm:px-1 text-accent">${t.extra.etichetta.slice(0, 4)}<span class="hidden sm:inline">${t.extra.etichetta.slice(4)}</span></th>` : '';
     const righe = ordine.map((nome, i) => {
         const poss = t.possibili?.[nome] || Array.from({length: N}, (_, k) => k + 1);
-        const ex = t.extra ? `<td class="py-2 px-0.5 sm:px-1 text-center font-bold text-accent">${Math.round((t.extra.valori[nome] || 0) * 100)}</td>` : '';
+        const ex = t.extra ? `<td class="py-2 px-0.5 sm:px-1 text-center font-bold text-accent">${t.extra.percentuali?.[nome] ?? Math.round((t.extra.valori[nome] || 0) * 100)}</td>` : '';
         return `<tr class="border-b border-theme">
             <td class="py-2 px-1 text-center text-muted hidden sm:table-cell">${i + 1}</td>
             <td class="py-2 px-0.5 sm:px-1"><div class="flex items-center gap-2 min-w-0" data-squadra="${esc(nome)}" title="${esc(nome)}">${renderStemma(scheda(nome), 'w-5 h-5 sm:w-6 sm:h-6')}<span class="hidden sm:inline truncate max-w-[130px] font-semibold">${nome}</span></div></td>
             <td class="py-2 px-0.5 sm:px-1 text-center font-bold">${punti[nome] ?? ''}</td>${conG ? `<td class="py-2 px-0.5 sm:px-1 text-center text-muted">${giocate[nome] ?? ''}</td>` : ''}
-            ${t.posizioni[nome].map((p, k) => cella(p, poss.includes(k + 1))).join('')}${ex}
+            ${t.posizioni[nome].map((p, k) => cella(p, poss.includes(k + 1), intero(nome, k, p))).join('')}${ex}
         </tr>`;
     }).join('');
     return `
@@ -1714,12 +1715,18 @@ function renderSquadra(container) {
     // coppe = qualificazione alla fase successiva (colonna in più della tabella)
     const pct = v => { const x = v * 100; return x > 0 && x < 1 ? '<1%' : x > 99 && x < 100 ? '>99%' : Math.round(x) + '%'; };
     const somma = (pr, da, a) => pr.slice(da, a).reduce((x, y) => x + y, 0);
-    const aggregati = (t, pr) => {
+    const aggregati = (t, prVere) => {
+        // somme delle percentuali intere mostrate (podio = 1ª + 2ª + 3ª come si legge); se la somma intera è 0 o 100
+        // ma il valore vero no, si scrive <1% o >99%
+        const pr = t.percentuali?.[nome] || prVere.map(v => Math.round(v * 100));
+        const vere = (da, a) => prVere.slice(da, a).reduce((x, y) => x + y, 0);
+        const voce = (e, da, a) => [e, pr.slice(da, a).reduce((x, y) => x + y, 0), vere(da, a)];
         const voci = t.fase === 'Campionato'
-            ? [['🥇 Vittoria', pr[0]], ['🏅 Podio (1ª-3ª)', somma(pr, 0, 3)], ['⭐ Champions (prime 8)', somma(pr, 0, 8)],
-               ['🛟 Salvezza (prime 10)', somma(pr, 0, 10)], ['💸 Penale (11ª-12ª)', somma(pr, 10, pr.length)]]
-            : t.extra ? [[`✅ Qualificazione (${t.extra.etichetta})`, t.extra.valori[nome] || 0]] : [];
-        return voci.length ? `<div class="grid grid-cols-2 gap-x-4 gap-y-1 mt-3 text-sm">${voci.map(([e, v]) => `<div class="flex justify-between gap-2"><span class="text-muted">${e}</span><b class="font-mono">${pct(v)}</b></div>`).join('')}</div>` : '';
+            ? [voce('🥇 Vittoria', 0, 1), voce('🏅 Podio (1ª-3ª)', 0, 3), voce('⭐ Champions (prime 8)', 0, 8),
+               voce('🛟 Salvezza (prime 10)', 0, 10), voce('💸 Penale (11ª-12ª)', 10, pr.length)]
+            : t.extra ? [[`✅ Qualificazione (${t.extra.etichetta})`, t.extra.percentuali?.[nome] ?? Math.round((t.extra.valori[nome] || 0) * 100), t.extra.valori[nome] || 0]] : [];
+        const scrivi = (v, vero) => v === 0 && vero > 0 ? '<1%' : v === 100 && vero < 1 ? '>99%' : v + '%';
+        return voci.length ? `<div class="grid grid-cols-2 gap-x-4 gap-y-1 mt-3 text-sm">${voci.map(([e, v, vero]) => `<div class="flex justify-between gap-2"><span class="text-muted">${e}</span><b class="font-mono">${scrivi(v, vero)}</b></div>`).join('')}</div>` : '';
     };
     const ops = (D.mercato?.operazioni || []).filter(o => o.da_squadra === nome || o.a_squadra === nome);
     const titoli = (D.albo || []).flatMap(a => ['Campionato', 'Champions', 'Coppa'].filter(c => a[c] && q.allenatori.some(al => a[c].split(' e ').includes(al))).map(c => `${c} ${a.stagione}`));
@@ -1743,7 +1750,7 @@ function renderSquadra(container) {
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">${prev.map(t => {
             const pr = t.posizioni[nome], poss = t.possibili?.[nome];
             return `<div class="surface rounded-2xl border border-theme p-4"><div class="text-xs text-muted font-semibold uppercase tracking-wider mb-2">${esc(t.titolo)}</div>
-                <div class="flex flex-wrap gap-1">${pr.map((p, k) => `<div class="text-center rounded-lg px-2 py-1 text-xs ${poss && !poss.includes(k + 1) ? 'text-danger' : ''}" style="background: rgba(190,242,100,${Math.min(0.85, 0.08 + p * 1.6).toFixed(2)}); color: ${p > 0.3 ? '#111' : 'inherit'}"><div class="text-[10px] opacity-70">${k + 1}ª</div><b>${poss && !poss.includes(k + 1) ? '✕' : (p * 100 < 1 && p > 0 ? '<1' : Math.round(p * 100))}</b></div>`).join('')}</div>
+                <div class="flex flex-wrap gap-1">${pr.map((p, k) => `<div class="text-center rounded-lg px-2 py-1 text-xs ${poss && !poss.includes(k + 1) ? 'text-danger' : ''}" style="background: rgba(190,242,100,${Math.min(0.85, 0.08 + p * 1.6).toFixed(2)}); color: ${p > 0.3 ? '#111' : 'inherit'}"><div class="text-[10px] opacity-70">${k + 1}ª</div><b>${poss && !poss.includes(k + 1) ? '✕' : (() => { const v = t.percentuali?.[nome]?.[k] ?? Math.round(p * 100); return v === 0 && p > 0 ? '<1' : v; })()}</b></div>`).join('')}</div>
                 ${aggregati(t, pr)}</div>`;
         }).join('')}</div>` : ''}
         <div class="surface rounded-2xl border border-theme p-4 mb-6 h-72 flex flex-col">
