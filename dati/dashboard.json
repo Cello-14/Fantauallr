@@ -1,6 +1,6 @@
 {
  "versione_contratto": 1,
- "aggiornato": "2026-12-02T13:58",
+ "aggiornato": "2026-12-02T14:06",
  "provvisori": [],
  "lega": {
   "nome": "FANTAUALLR 2026-27",
@@ -7717,10 +7717,10 @@
    }
   },
   "confronti": {
-   "Elo K=12 senza scarto vs Elo attuale": {
+   "Elo K=13 senza scarto vs Elo attuale": {
     "diff": -0.006,
-    "errore_std": 0.0086,
-    "p": 0.4861,
+    "errore_std": 0.0079,
+    "p": 0.4515,
     "soglia_holm": 0.0167,
     "significativo": false
    },
@@ -7741,7 +7741,7 @@
   },
   "elo_profilo": {
    "migliore": {
-    "K": 12,
+    "K": 13,
     "scarto": false,
     "logloss": 1.0608
    },
