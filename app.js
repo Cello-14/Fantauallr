@@ -574,6 +574,33 @@ function tabellaPrevisioni(t) {
 }
 
 // --- STREAMING_CHUNK:View - Home (Carousels & Widgets)... ---
+// "La giornata in breve": i fatti salienti dell'ultima giornata, calcolati dai dati
+function giornataInBreve(d) {
+    const B = d.in_breve, S = d.statistiche;
+    if(!B) return '';
+    const sq = n => d.squadre.find(q => q.nome === n) || { nome: n };
+    const comp = x => x.competizione === 'Campionato' ? '' : ` · ${esc(x.fase)}`;
+    const card = (titolo, x, testo) => x ? `
+        <div class="surface rounded-2xl border border-theme p-3 flex items-center gap-3 min-w-0">
+            ${renderStemma(sq(x.squadra), 'w-9 h-9')}
+            <div class="min-w-0"><div class="text-[11px] text-muted font-semibold uppercase tracking-wider">${titolo}</div>
+            <div class="font-bold text-sm truncate" data-squadra="${esc(x.squadra)}">${esc(x.squadra)}</div>
+            <div class="text-xs text-muted">${testo}</div></div>
+        </div>` : '';
+    const sr = (x, cosa) => x ? { squadra: x[0], txt: `${x[1]} ${cosa} di fila` } : null;
+    const v = sr(S?.serie_vittorie, 'vittorie'), p = sr(S?.serie_sconfitte, 'sconfitte');
+    const cards = [
+        card('📈 Elo in salita', B.elo_su, B.elo_su ? `+${fmtNum(B.elo_su.delta, 0)} → ${B.elo_su.rating}` : ''),
+        card('📉 Elo in discesa', B.elo_giu, B.elo_giu ? `${fmtNum(B.elo_giu.delta, 0)} → ${B.elo_giu.rating}` : ''),
+        card('💥 Vittoria più larga', B.goleada, B.goleada ? `${B.goleada.gol}-${B.goleada.gol_avv} a ${esc(B.goleada.avversario)}${comp(B.goleada)}` : ''),
+        card('🥷 Il colpaccio', B.colpaccio, B.colpaccio ? `vince con ${fmtNum(B.colpaccio.fp)} fp${comp(B.colpaccio)}` : ''),
+        card('😤 La beffa', B.beffa, B.beffa ? `${fmtNum(B.beffa.fp)} fp e ${B.beffa.gol === B.beffa.gol_avv ? 'pareggio' : 'sconfitta'} ${B.beffa.gol}-${B.beffa.gol_avv}${comp(B.beffa)}` : ''),
+        card('🔥 Serie di vittorie', v, v?.txt), card('🧊 Serie di sconfitte', p, p?.txt),
+    ].filter(Boolean);
+    return `<h2 class="font-bold text-xl mb-4">La giornata in breve <span class="text-sm text-muted font-normal">· ${gLega(B.giornata)}ª giornata</span></h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">${cards.join('')}</div>`;
+}
+
 function renderHome(container) {
     const d = State.data;
     const uGiornata = d.ultima_giornata;
@@ -615,6 +642,8 @@ function renderHome(container) {
                 ${pGiornata?.scadenza_formazioni && !pGiornata.scadenza_provvisoria ? '<span class="conto-rovescia text-xs text-accent mt-1"></span>' : ''}
             </div>
         </div>
+
+        ${giornataInBreve(d)}
 
         <!-- Caroselli: una coppia (ultimi risultati / prossime sfide) per ogni competizione con partite -->
         ${turni.map((t, i) => `
@@ -909,6 +938,31 @@ function renderClassifiche(container) {
     
     container.innerHTML = html;
 
+    // andamento delle posizioni in Campionato (tutte le squadre; clic sulla legenda per isolarne una)
+    const A = State.data.andamento;
+    if(activeComp === 'Campionato' && A?.giornate?.length > 1) {
+        document.getElementById('comp-content').insertAdjacentHTML('beforeend', `
+            <div class="surface rounded-2xl border border-theme p-4 mb-6">
+                <h3 class="font-bold mb-1">Andamento in classifica</h3>
+                <p class="text-xs text-muted mb-2">Posizione dopo ogni giornata. Clicca una squadra nella legenda per nasconderla o mostrarla.</p>
+                <div class="relative h-80 sm:h-96"><canvas id="grafico-andamento"></canvas></div>
+            </div>`);
+        const testo = State.theme === 'dark' ? '#9ca3af' : '#6b7280', griglia = State.theme === 'dark' ? '#333633' : '#e5e7eb';
+        const ordine = (State.data.competizioni.Campionato.fasi[0].classifica || []).map(r => r.squadra.nome);
+        if(State.graficoAndamento) State.graficoAndamento.destroy();
+        State.graficoAndamento = new Chart(document.getElementById('grafico-andamento'), {
+            type: 'line',
+            data: { labels: A.giornate.map(g => `${gLega(g)}ª`), datasets: ordine.map(n => {
+                const c = (State.data.squadre.find(q => q.nome === n) || {}).colore || '#888';
+                return { label: n, data: A.posizioni[n], borderColor: c, backgroundColor: c, borderWidth: 2, tension: 0.3, cubicInterpolationMode: 'monotone', pointRadius: 2 };
+            }) },
+            options: { responsive: true, maintainAspectRatio: false, animation: false,
+                       plugins: { legend: { position: 'bottom', labels: { color: testo, boxWidth: 8, font: { size: 10 } } } },
+                       scales: { x: { ticks: { color: testo }, grid: { color: griglia } },
+                                 y: { reverse: true, min: 1, max: ordine.length, ticks: { color: testo, stepSize: 1, callback: v => v + 'ª' }, grid: { color: griglia } } } }
+        });
+    }
+
     // Event listener tabs
     document.querySelectorAll('.comp-tab').forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -918,6 +972,15 @@ function renderClassifiche(container) {
         });
     });
 }
+
+// ultime 5 partite della fase (dalla più vecchia alla più recente) come pallini V/N/P
+function formaFase(nomeFase, squadra, n = 5) {
+    const fase = nomeFase === 'Campionato' ? 'Campionato' : nomeFase;
+    return (State.data.partite || []).filter(p => p.f === fase && p.gol && (p.casa === squadra || p.trasf === squadra))
+        .map(p => { const io = p.casa === squadra ? 0 : 1; return p.gol[io] > p.gol[1 - io] ? 'V' : p.gol[io] === p.gol[1 - io] ? 'N' : 'P'; })
+        .slice(-n);
+}
+const pallinoForma = e => `<span class="inline-block w-4 h-4 rounded-full text-[9px] font-black leading-4 text-center text-white" style="background:${e === 'V' ? '#22c55e' : e === 'N' ? '#9ca3af' : '#ef4444'}">${e}</span>`;
 
 function renderGirone(fase, compName) {
     const tableRows = (fase.classifica || []).map(r => {
@@ -942,6 +1005,7 @@ function renderGirone(fase, compName) {
                 <td class="px-1 py-3 sm:p-3 text-center text-sm font-mono ${getColorClass(r.dr)}">${r.dr > 0 ? '+'+r.dr : r.dr}</td>
                 <td class="px-1 py-3 sm:p-3 text-center text-sm font-mono">${formatNumber(r.fp)}</td>
                 <td class="px-1 py-3 sm:p-3 text-center text-sm text-muted hidden lg:table-cell">${formatNumber(r.fm, 2)}</td>
+                <td class="px-1 py-3 sm:p-3 hidden md:table-cell"><div class="flex gap-1 justify-center">${formaFase(fase.nome, r.squadra.nome).map(pallinoForma).join('')}</div></td>
             </tr>
         `;
     }).join('');
@@ -967,6 +1031,7 @@ function renderGirone(fase, compName) {
                             <th class="px-1 py-3 sm:p-3 text-center font-medium" title="Differenza Reti">DR</th>
                             <th class="px-1 py-3 sm:p-3 text-center font-medium"><span class="sm:hidden">FP</span><span class="hidden sm:inline">Fantapunti</span></th>
                             <th class="px-1 py-3 sm:p-3 text-center font-medium hidden lg:table-cell">Media</th>
+                            <th class="px-1 py-3 sm:p-3 text-center font-medium hidden md:table-cell">Ultime 5</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1619,7 +1684,42 @@ function renderSquadra(container) {
         if(!pp?.probabilita) return '';
         const pr = pp.probabilita, io = p.casa === nome;
         const v = io ? pr['1'] : pr['2'], x = pr['X'], s = io ? pr['2'] : pr['1'];
-        return `<span class="text-xs text-muted">vittoria ${Math.round(v * 100)}% · pari ${Math.round(x * 100)}% · sconfitta ${Math.round(s * 100)}%</span>`;
+        const qq = (D.quote?.partite || []).find(x => x.casa.nome === p.casa && x.trasferta.nome === p.trasf && x.fase === p.f)?.quote;
+        const quote = qq ? ` · quote ${['1', 'X', '2'].filter(k => qq[k]).map(k => `${k} <b class="font-mono text-main">${fmtQuota(qq[k])}</b>`).join(' ')}` : '';
+        return `<span class="text-xs text-muted">vittoria ${Math.round(v * 100)}% · pari ${Math.round(x * 100)}% · sconfitta ${Math.round(s * 100)}%${quote}</span>`;
+    };
+    // 4) record personali e 3) scontri diretti, su tutte le competizioni
+    const lati = giocate.map(p => { const io = p.casa === nome ? 0 : 1; return { p, io, avv: io ? p.casa : p.trasf, fp: p.fp[io], fpa: p.fp[1 - io], gf: p.gol[io], gs: p.gol[1 - io] }; });
+    const serieMax = ok => { let m = 0, c = 0; lati.filter(x => x.p.c === 'Campionato').forEach(x => { const e = x.gf > x.gs ? 'V' : x.gf === x.gs ? 'N' : 'P'; c = ok.includes(e) ? c + 1 : 0; m = Math.max(m, c); }); return m; };
+    const migliore = lati.reduce((m, x) => !m || x.fp > m.fp ? x : m, null), peggiore = lati.reduce((m, x) => !m || x.fp < m.fp ? x : m, null);
+    const piuGol = lati.reduce((m, x) => !m || x.gf + x.gs > m.gf + m.gs ? x : m, null);
+    const quando = x => `${x.p.casa === nome ? 'vs' : '@'} ${esc(x.avv)} · ${gLega(x.p.g)}ª${x.p.c === 'Campionato' ? '' : ' · ' + esc(x.p.f)}`;
+    const h2h = {};
+    lati.forEach(x => { const h = (h2h[x.avv] ||= { g: 0, v: 0, n: 0, p: 0, fp: 0, fpa: 0 }); h.g++; h.fp += x.fp; h.fpa += x.fpa; h[x.gf > x.gs ? 'v' : x.gf === x.gs ? 'n' : 'p']++; });
+    // 5) Culometro e Classifica Meritocratica
+    const fort = (S?.fortuna || []).find(r => r.squadra === nome);
+    const meritoPos = fort ? [...S.fortuna].sort((a, b) => (b.meritati_netti ?? b.meritati) - (a.meritati_netti ?? a.meritati)).findIndex(r => r.squadra === nome) + 1 : null;
+    const fortunaPos = fort ? S.fortuna.findIndex(r => r.squadra === nome) + 1 : null;
+    // 6) storia dell'allenatore (stagioni passate) e posizione nel ranking
+    const storia = q.allenatori.map(al => {
+        const righe = D.storico_allenatori?.[al] || [];
+        const stag = [...new Set(righe.map(r => r.stagione))];
+        const rk = D.ranking_allenatori?.storico?.find(r => r.allenatore === al);
+        return { al, rk, stag: stag.map(st => ({ st, camp: righe.find(r => r.stagione === st && r.competizione === 'Campionato'),
+                                                    altre: righe.filter(r => r.stagione === st && r.competizione !== 'Campionato' && r.posizione <= 2) })) };
+    });
+    // probabilità di fine stagione: solo per le competizioni in cui la sezione Previsioni è già attiva
+    const prev = (D.previsioni_stagione?.tabelle || []).filter(t => t.mostra && t.posizioni?.[nome]);
+    // percentuali aggregate: Campionato = podio, Champions (prime 8), salvezza (prime 10), penale (11ª-12ª);
+    // coppe = qualificazione alla fase successiva (colonna in più della tabella)
+    const pct = v => { const x = v * 100; return x > 0 && x < 1 ? '<1%' : x > 99 && x < 100 ? '>99%' : Math.round(x) + '%'; };
+    const somma = (pr, da, a) => pr.slice(da, a).reduce((x, y) => x + y, 0);
+    const aggregati = (t, pr) => {
+        const voci = t.fase === 'Campionato'
+            ? [['🥇 Vittoria', pr[0]], ['🏅 Podio (1ª-3ª)', somma(pr, 0, 3)], ['⭐ Champions (prime 8)', somma(pr, 0, 8)],
+               ['🛟 Salvezza (prime 10)', somma(pr, 0, 10)], ['💸 Penale (11ª-12ª)', somma(pr, 10, pr.length)]]
+            : t.extra ? [[`✅ Qualificazione (${t.extra.etichetta})`, t.extra.valori[nome] || 0]] : [];
+        return voci.length ? `<div class="grid grid-cols-2 gap-x-4 gap-y-1 mt-3 text-sm">${voci.map(([e, v]) => `<div class="flex justify-between gap-2"><span class="text-muted">${e}</span><b class="font-mono">${pct(v)}</b></div>`).join('')}</div>` : '';
     };
     const ops = (D.mercato?.operazioni || []).filter(o => o.da_squadra === nome || o.a_squadra === nome);
     const titoli = (D.albo || []).flatMap(a => ['Campionato', 'Champions', 'Coppa'].filter(c => a[c] && q.allenatori.some(al => a[c].split(' e ').includes(al))).map(c => `${c} ${a.stagione}`));
@@ -1642,6 +1742,56 @@ function renderSquadra(container) {
         <div class="surface rounded-2xl border border-theme p-4 mb-6 h-72 flex flex-col">
             <h3 class="font-bold mb-2">Fantapunti giornata per giornata</h3>
             <div class="flex-1 relative"><canvas id="grafico-squadra"></canvas></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+            <div class="surface rounded-2xl border border-theme p-4 h-64 flex flex-col">
+                <h3 class="font-bold mb-2">Posizione in Campionato</h3>
+                <div class="flex-1 relative"><canvas id="grafico-posizione"></canvas></div>
+            </div>
+            <div class="surface rounded-2xl border border-theme p-4 h-64 flex flex-col">
+                <h3 class="font-bold mb-2">Rating Elo nel tempo</h3>
+                <div class="flex-1 relative"><canvas id="grafico-elo-squadra"></canvas></div>
+            </div>
+        </div>
+        ${prev.length ? `<h3 class="font-bold text-lg mb-3">Probabilità di fine stagione</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">${prev.map(t => {
+            const pr = t.posizioni[nome], poss = t.possibili?.[nome];
+            return `<div class="surface rounded-2xl border border-theme p-4"><div class="text-xs text-muted font-semibold uppercase tracking-wider mb-2">${esc(t.titolo)}</div>
+                <div class="flex flex-wrap gap-1">${pr.map((p, k) => `<div class="text-center rounded-lg px-2 py-1 text-xs ${poss && !poss.includes(k + 1) ? 'text-danger' : ''}" style="background: rgba(190,242,100,${Math.min(0.85, 0.08 + p * 1.6).toFixed(2)}); color: ${p > 0.3 ? '#111' : 'inherit'}"><div class="text-[10px] opacity-70">${k + 1}ª</div><b>${poss && !poss.includes(k + 1) ? '✕' : (p * 100 < 1 && p > 0 ? '<1' : Math.round(p * 100))}</b></div>`).join('')}</div>
+                ${aggregati(t, pr)}</div>`;
+        }).join('')}</div>` : ''}
+        <h3 class="font-bold text-lg mb-3">Record e fortuna</h3>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            ${tile('Miglior punteggio', migliore ? `${fmtNum(migliore.fp)} fp` : '–', migliore ? quando(migliore) : '')}
+            ${tile('Peggior punteggio', peggiore ? `${fmtNum(peggiore.fp)} fp` : '–', peggiore ? quando(peggiore) : '')}
+            ${tile('Partita con più gol', piuGol ? `${piuGol.gf}-${piuGol.gs}` : '–', piuGol ? quando(piuGol) : '')}
+            ${tile('Serie più lunghe', `${serieMax('V')} V · ${serieMax('VN')} utili`, 'vittorie e risultati utili di fila (Campionato)')}
+            ${tile('🍀 Punti rubati', fort ? `${fort.fortuna > 0 ? '+' : ''}${fmtNum(fort.fortuna)}` : '–', fort ? `${fortunaPos}° nel Culometro` : '')}
+            ${tile('⚖️ Classifica Meritocratica', meritoPos ? `${meritoPos}ª` : '–', fort ? `${fmtNum(fort.meritati_netti ?? fort.meritati)} punti meritati` : '')}
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <div>
+                <h3 class="font-bold text-lg mb-3">Scontri diretti</h3>
+                <div class="surface rounded-2xl border border-theme overflow-hidden">
+                    <table class="w-full text-xs sm:text-sm border-collapse">
+                        <thead class="border-b border-theme bg-black/10 text-[10px] sm:text-xs uppercase text-muted"><tr>
+                            <th class="py-2 px-2 text-left">Avversario</th><th class="py-2 px-1">G</th><th class="py-2 px-1">V-N-P</th><th class="py-2 px-1">FP medi</th></tr></thead>
+                        <tbody>${Object.entries(h2h).sort((a, b) => b[1].g - a[1].g || a[0].localeCompare(b[0])).map(([avv, h]) => `
+                            <tr class="border-b border-theme"><td class="py-2 px-2"><div class="flex items-center gap-2 min-w-0">${renderStemma(sq(avv), 'w-5 h-5')}<span class="truncate max-w-[110px] sm:max-w-none font-semibold" data-squadra="${esc(avv)}">${esc(avv)}</span></div></td>
+                            <td class="py-2 px-1 text-center text-muted">${h.g}</td>
+                            <td class="py-2 px-1 text-center font-mono whitespace-nowrap"><span class="text-accent">${h.v}</span>-${h.n}-<span class="text-danger">${h.p}</span></td>
+                            <td class="py-2 px-1 text-center font-mono whitespace-nowrap">${fmtNum(h.fp / h.g)}–${fmtNum(h.fpa / h.g)}</td></tr>`).join('') || '<tr><td class="p-3 text-muted" colspan="4">Nessuna partita giocata.</td></tr>'}</tbody>
+                    </table>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg mb-3">Storia dell'allenatore</h3>
+                ${storia.map(x => `<div class="surface rounded-2xl border border-theme p-4 mb-3">
+                    <div class="font-bold">${esc(x.al)}</div>
+                    <div class="text-xs text-muted mb-2">${x.rk ? `${x.rk.pos}° nel ranking storico · ${x.rk.punti} punti ranking · ${x.rk.stagioni} stagioni` : 'Prima stagione nella lega'}</div>
+                    ${x.stag.length ? `<div class="flex flex-wrap gap-1.5">${x.stag.map(y => `<div class="rounded-lg border border-theme px-2 py-1 text-xs"><span class="text-muted">${esc(y.st.slice(2))}</span> <b>${y.camp ? y.camp.posizione + 'ª' : '–'}</b>${y.altre.map(o => ` ${o.posizione === 1 ? '🏆' : '🥈'}<span class="text-muted">${esc(o.competizione)}</span>`).join('')}</div>`).join('')}</div>` : ''}
+                </div>`).join('')}
+            </div>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div>
@@ -1678,6 +1828,31 @@ function renderSquadra(container) {
         options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'bottom', labels: { color: testo, boxWidth: 10 } } },
                    scales: { x: { ticks: { color: testo }, grid: { color: griglia } }, y: { ticks: { color: testo }, grid: { color: griglia } } } }
     });
+    // 1) posizione in Campionato giornata per giornata (1ª in alto)
+    const A = D.andamento, colore = q.colore || '#c4ff00';
+    if(State.graficoPosizione) State.graficoPosizione.destroy();
+    if(A?.posizioni?.[nome]) State.graficoPosizione = new Chart(document.getElementById('grafico-posizione'), {
+        type: 'line',
+        data: { labels: A.giornate.map(g => `${gLega(g)}ª`), datasets: [{ label: 'Posizione', data: A.posizioni[nome], borderColor: colore, backgroundColor: colore, borderWidth: 3, cubicInterpolationMode: 'monotone', tension: 0.3, pointRadius: 4 }] },
+        options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } },
+                   scales: { x: { ticks: { color: testo }, grid: { color: griglia } },
+                             y: { reverse: true, min: 1, max: Object.keys(A.posizioni).length, ticks: { color: testo, stepSize: 1, callback: v => v + 'ª' }, grid: { color: griglia } } } }
+    });
+    // 2) Elo nel tempo, con le soglie delle fasce
+    const storiaElo = (D.elo?.storia || []).filter(e => e.rating?.[nome] !== undefined);
+    if(State.graficoEloSquadra) State.graficoEloSquadra.destroy();
+    if(storiaElo.length) {
+        const fasce = (D.elo.fasce || []).filter(f => f.da);
+        State.graficoEloSquadra = new Chart(document.getElementById('grafico-elo-squadra'), {
+            type: 'line',
+            data: { labels: storiaElo.map(e => e.giornata ? `${gLega(e.giornata)}ª` : 'Inizio'), datasets: [
+                { label: 'Elo', data: storiaElo.map(e => Math.round(e.rating[nome])), borderColor: colore, backgroundColor: colore, borderWidth: 3, tension: 0.3, pointRadius: 3 },
+                ...fasce.map(f => ({ label: f.nome, data: storiaElo.map(() => f.da), borderColor: COLORI_FASCE[f.nome] || griglia, borderDash: [3, 3], borderWidth: 1, pointRadius: 0 }))
+            ]},
+            options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'bottom', labels: { color: testo, boxWidth: 8, font: { size: 10 } } } },
+                       scales: { x: { ticks: { color: testo }, grid: { color: griglia } }, y: { ticks: { color: testo }, grid: { color: griglia } } } }
+        });
+    }
 }
 
 // --- STREAMING_CHUNK:Bootstrapping... ---
