@@ -941,10 +941,10 @@ function renderClassifiche(container) {
     // andamento delle posizioni in Campionato (tutte le squadre; clic sulla legenda per isolarne una)
     const A = State.data.andamento;
     if(activeComp === 'Campionato' && A?.giornate?.length > 1) {
-        document.getElementById('comp-content').insertAdjacentHTML('beforeend', `
+        document.getElementById('comp-content').insertAdjacentHTML('afterbegin', `
             <div class="surface rounded-2xl border border-theme p-4 mb-6">
                 <h3 class="font-bold mb-1">Andamento in classifica</h3>
-                <p class="text-xs text-muted mb-2">Posizione dopo ogni giornata. Clicca una squadra nella legenda per nasconderla o mostrarla.</p>
+                <p class="text-xs text-muted mb-2">Punti in classifica dopo ogni giornata (vittoria 3, pareggio 1, sconfitta 0; penalità comprese). Clicca una squadra nella legenda per nasconderla o mostrarla.</p>
                 <div class="relative h-80 sm:h-96"><canvas id="grafico-andamento"></canvas></div>
             </div>`);
         const testo = State.theme === 'dark' ? '#9ca3af' : '#6b7280', griglia = State.theme === 'dark' ? '#333633' : '#e5e7eb';
@@ -954,12 +954,12 @@ function renderClassifiche(container) {
             type: 'line',
             data: { labels: A.giornate.map(g => `${gLega(g)}ª`), datasets: ordine.map(n => {
                 const c = (State.data.squadre.find(q => q.nome === n) || {}).colore || '#888';
-                return { label: n, data: A.posizioni[n], borderColor: c, backgroundColor: c, borderWidth: 2, tension: 0.3, cubicInterpolationMode: 'monotone', pointRadius: 2 };
+                return { label: n, data: A.punti?.[n] || [], borderColor: c, backgroundColor: c, borderWidth: 2, tension: 0, pointRadius: 2 };
             }) },
             options: { responsive: true, maintainAspectRatio: false, animation: false,
                        plugins: { legend: { position: 'bottom', labels: { color: testo, boxWidth: 8, font: { size: 10 } } } },
                        scales: { x: { ticks: { color: testo }, grid: { color: griglia } },
-                                 y: { reverse: true, min: 1, max: ordine.length, ticks: { color: testo, stepSize: 1, callback: v => v + 'ª' }, grid: { color: griglia } } } }
+                                 y: { suggestedMin: 0, title: { display: true, text: 'Punti', color: testo }, ticks: { color: testo, precision: 0 }, grid: { color: griglia } } } }
         });
     }
 
