@@ -325,7 +325,7 @@ async function renderQuote(container) {
     }
     if(State.view !== 'quote') return;
     const puoi = !!(Bet.profilo && Bet.quoteDb);
-    const box = (p, esito, quota, prob, aperta) => {
+    const box = (p, esito, quota, prob, aperta, intero) => {
         const id = idPartita(p, Q), scelto = Bet.schedina[id]?.esito === esito;
         const attivo = puoi && aperta && quota;
         return `
@@ -333,7 +333,7 @@ async function renderQuote(container) {
             class="esito-btn flex-1 border rounded-xl py-2 flex flex-col items-center transition-colors ${scelto ? 'bg-accent text-black border-accent' : 'surface border-theme'} ${attivo ? 'hover:border-accent cursor-pointer' : 'cursor-not-allowed'}">
             <span class="text-[11px] ${scelto ? '' : 'text-muted'}">${esito}</span>
             <span class="text-lg font-black">${fmtQuota(quota)}</span>
-            <span class="text-[10px] ${scelto ? '' : 'text-muted'}">${prob !== undefined ? Math.round(prob * 100) + '%' : ''}</span>
+            <span class="text-[10px] ${scelto ? '' : 'text-muted'}">${prob !== undefined ? intero + '%' : ''}</span>
         </button>`;
     };
     const card = p => {
@@ -341,6 +341,7 @@ async function renderQuote(container) {
         const q = db ? { '1': db.q1, 'X': db.qx, '2': db.q2 } : p.quote;
         const aperta = db ? db.aperta : true;
         const esiti = p.finale ? [['1', pr.passa_1], ['2', pr.passa_2]] : [['1', pr['1']], ['X', pr['X']], ['2', pr['2']]];
+        const interi = interi100(esiti.map(([, v]) => v));
         return `
         <div class="surface rounded-2xl border border-theme p-4 flex flex-col gap-3">
             <div class="flex justify-between items-center">
@@ -351,7 +352,7 @@ async function renderQuote(container) {
                 <div class="flex items-center gap-2 min-w-0 w-1/2">${renderStemma(p.casa, 'w-8 h-8')}<span class="font-bold text-sm truncate" data-squadra="${esc(p.casa.nome)}">${p.casa.nome}</span></div>
                 <div class="flex items-center gap-2 min-w-0 w-1/2 justify-end"><span class="font-bold text-sm truncate text-right" data-squadra="${esc(p.trasferta.nome)}">${p.trasferta.nome}</span>${renderStemma(p.trasferta, 'w-8 h-8')}</div>
             </div>
-            <div class="flex gap-2">${esiti.map(([e, prob]) => box(p, e, q[e], prob, aperta)).join('')}</div>
+            <div class="flex gap-2">${esiti.map(([e, prob], i) => box(p, e, q[e], prob, aperta, interi[i])).join('')}</div>
         </div>`;
     };
     // schedina
@@ -727,9 +728,9 @@ function renderMatchCardNext(partita) {
     const pr = partita.probabilita;
     if(pr) {
         // probabilità 1·X·2 del modello bayesiano (fantapunti simulati → gol con le soglie della lega)
-        const p1 = Math.round(pr["1"] * 100), pX = Math.round(pr["X"] * 100), p2 = 100 - p1 - pX;
+        const [p1, pX, p2] = interi100([pr["1"], pr["X"], pr["2"]]);
         const elo = partita.elo ? [partita.elo.casa.toFixed(0), partita.elo.trasferta.toFixed(0)] : ['-', '-'];
-        const passa = pr.passa_1 !== undefined ? `<div class="text-[11px] text-muted text-center mt-1">Con i supplementari passa: ${Math.round(pr.passa_1 * 100)}% · ${Math.round(pr.passa_2 * 100)}%</div>` : '';
+        const passa = pr.passa_1 !== undefined ? `<div class="text-[11px] text-muted text-center mt-1">Con i supplementari passa: ${interi100([pr.passa_1, pr.passa_2]).join('% · ')}%</div>` : '';
         eloBar = `
             <div class="w-full max-w-sm mt-6">
                 <div class="flex justify-between text-xs text-muted mb-1">
@@ -1514,6 +1515,13 @@ function renderMercato(container) {
 // ===================== Sezioni aggiunte il 12/10: Calendario, Statistiche, Pagina squadra, Albo, conto alla rovescia
 const linkSquadra = (nome, cls = '') => `<span data-squadra="${esc(nome)}" class="cursor-pointer hover:underline ${cls}">${esc(nome)}</span>`;
 const fmtNum = (v, d = 1) => v === null || v === undefined ? '–' : Number(v).toFixed(d).replace('.', ',');
+// probabilità che sommano 1 → percentuali intere che sommano esattamente 100 (resto più grande; segnalazione del 09/12)
+const interi100 = probs => {
+    const x = probs.map(p => (p || 0) * 100), out = x.map(Math.floor);
+    const resto = Math.round(x.reduce((a, b) => a + b, 0)) - out.reduce((a, b) => a + b, 0);
+    x.map((v, i) => [v - out[i], i]).sort((a, b) => b[0] - a[0]).slice(0, Math.max(0, resto)).forEach(([, i]) => out[i]++);
+    return out;
+};
 
 function tempoMancante(iso) {
     if(!iso) return '';
@@ -1687,7 +1695,8 @@ function renderSquadra(container) {
         const v = io ? pr['1'] : pr['2'], x = pr['X'], s = io ? pr['2'] : pr['1'];
         const qq = (D.quote?.partite || []).find(x => x.casa.nome === p.casa && x.trasferta.nome === p.trasf && x.fase === p.f)?.quote;
         const quote = qq ? ` · quote ${['1', 'X', '2'].filter(k => qq[k]).map(k => `${k} <b class="font-mono text-main">${fmtQuota(qq[k])}</b>`).join(' ')}` : '';
-        return `<span class="text-xs text-muted">vittoria ${Math.round(v * 100)}% · pari ${Math.round(x * 100)}% · sconfitta ${Math.round(s * 100)}%${quote}</span>`;
+        const [iv, ix, is] = interi100([v, x, s]);
+        return `<span class="text-xs text-muted">vittoria ${iv}% · pari ${ix}% · sconfitta ${is}%${quote}</span>`;
     };
     // 4) record personali e 3) scontri diretti, su tutte le competizioni
     const lati = giocate.map(p => { const io = p.casa === nome ? 0 : 1; return { p, io, avv: io ? p.casa : p.trasf, fp: p.fp[io], fpa: p.fp[1 - io], gf: p.gol[io], gs: p.gol[1 - io] }; });
