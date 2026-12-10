@@ -333,7 +333,7 @@ async function renderQuote(container) {
             class="esito-btn flex-1 border rounded-xl py-2 flex flex-col items-center transition-colors ${scelto ? 'bg-accent text-black border-accent' : 'surface border-theme'} ${attivo ? 'hover:border-accent cursor-pointer' : 'cursor-not-allowed'}">
             <span class="text-[11px] ${scelto ? '' : 'text-muted'}">${esito}</span>
             <span class="text-lg font-black">${fmtQuota(quota)}</span>
-            <span class="text-[10px] ${scelto ? '' : 'text-muted'}">${prob !== undefined ? intero + '%' : ''}</span>
+            <span class="text-[10px] ${scelto ? '' : 'text-muted'}">${prob !== undefined ? testoEsito(intero) + '%' : ''}</span>
         </button>`;
     };
     const card = p => {
@@ -543,23 +543,21 @@ function tabellaPrevisioni(t) {
     }
     const scheda = nome => State.data.squadre.find(q => q.nome === nome) || { nome };
     // percentuali intere già arrotondate in modo che righe e colonne sommino 100 (se mancano: arrotondamento semplice)
-    const intero = (nome, k, p) => t.percentuali?.[nome]?.[k] ?? Math.round(p * 100);
-    const cella = (p, possibile, v100) => {
+    const cella = (p, possibile, txt) => {
         // posizione matematicamente impossibile: cella grigia barrata con ✕, ben visibile in chiaro e in scuro
         if(!possibile) return '<td class="text-center font-bold text-danger" title="Posizione matematicamente impossibile" style="background: repeating-linear-gradient(135deg, rgba(128,128,128,0.28) 0 4px, rgba(128,128,128,0.08) 4px 8px)">✕</td>';
-        const txt = v100 === 0 && p > 0 ? '<1' : String(v100);
         const alfa = Math.min(0.85, 0.08 + p * 1.6);
         return `<td class="text-center font-mono px-0 sm:px-1" style="background: rgba(190, 242, 100, ${alfa.toFixed(2)}); color: ${p > 0.3 ? '#111' : 'inherit'}">${txt}</td>`;
     };
     const extra = t.extra ? `<th class="py-2 px-0.5 sm:px-1 text-accent">${t.extra.etichetta.slice(0, 4)}<span class="hidden sm:inline">${t.extra.etichetta.slice(4)}</span></th>` : '';
     const righe = ordine.map((nome, i) => {
         const poss = t.possibili?.[nome] || Array.from({length: N}, (_, k) => k + 1);
-        const ex = t.extra ? `<td class="py-2 px-0.5 sm:px-1 text-center font-bold text-accent">${t.extra.percentuali?.[nome] ?? Math.round((t.extra.valori[nome] || 0) * 100)}</td>` : '';
+        const ex = t.extra ? `<td class="py-2 px-0.5 sm:px-1 text-center font-bold text-accent">${t.extra.testo?.[nome] ?? t.extra.percentuali?.[nome] ?? Math.round((t.extra.valori[nome] || 0) * 100)}</td>` : '';
         return `<tr class="border-b border-theme">
             <td class="py-2 px-1 text-center text-muted hidden sm:table-cell">${i + 1}</td>
             <td class="py-2 px-0.5 sm:px-1"><div class="flex items-center gap-2 min-w-0" data-squadra="${esc(nome)}" title="${esc(nome)}">${renderStemma(scheda(nome), 'w-5 h-5 sm:w-6 sm:h-6')}<span class="hidden sm:inline truncate max-w-[130px] font-semibold">${nome}</span></div></td>
             <td class="py-2 px-0.5 sm:px-1 text-center font-bold">${punti[nome] ?? ''}</td>${conG ? `<td class="py-2 px-0.5 sm:px-1 text-center text-muted">${giocate[nome] ?? ''}</td>` : ''}
-            ${t.posizioni[nome].map((p, k) => cella(p, poss.includes(k + 1), intero(nome, k, p))).join('')}${ex}
+            ${t.posizioni[nome].map((p, k) => cella(p, poss.includes(k + 1), testoCella(t, nome, k))).join('')}${ex}
         </tr>`;
     }).join('');
     return `
@@ -730,7 +728,7 @@ function renderMatchCardNext(partita) {
         // probabilità 1·X·2 del modello bayesiano (fantapunti simulati → gol con le soglie della lega)
         const [p1, pX, p2] = interi100([pr["1"], pr["X"], pr["2"]]);
         const elo = partita.elo ? [partita.elo.casa.toFixed(0), partita.elo.trasferta.toFixed(0)] : ['-', '-'];
-        const passa = pr.passa_1 !== undefined ? `<div class="text-[11px] text-muted text-center mt-1">Con i supplementari passa: ${interi100([pr.passa_1, pr.passa_2]).join('% · ')}%</div>` : '';
+        const passa = pr.passa_1 !== undefined ? `<div class="text-[11px] text-muted text-center mt-1">Con i supplementari passa: ${interi100([pr.passa_1, pr.passa_2]).map(testoEsito).join('% · ')}%</div>` : '';
         eloBar = `
             <div class="w-full max-w-sm mt-6">
                 <div class="flex justify-between text-xs text-muted mb-1">
@@ -744,9 +742,9 @@ function renderMatchCardNext(partita) {
                     <div class="h-full bg-white/15" style="width: ${p2}%"></div>
                 </div>
                 <div class="flex justify-between text-xs font-bold mt-1">
-                    <span class="text-accent">1 · ${p1}%</span>
-                    <span>X · ${pX}%</span>
-                    <span>2 · ${p2}%</span>
+                    <span class="text-accent">1 · ${testoEsito(p1)}%</span>
+                    <span>X · ${testoEsito(pX)}%</span>
+                    <span>2 · ${testoEsito(p2)}%</span>
                 </div>
                 ${passa}
             </div>
@@ -1515,6 +1513,18 @@ function renderMercato(container) {
 // ===================== Sezioni aggiunte il 12/10: Calendario, Statistiche, Pagina squadra, Albo, conto alla rovescia
 const linkSquadra = (nome, cls = '') => `<span data-squadra="${esc(nome)}" class="cursor-pointer hover:underline ${cls}">${esc(nome)}</span>`;
 const fmtNum = (v, d = 1) => v === null || v === undefined ? '–' : Number(v).toFixed(d).replace('.', ',');
+// testo di una percentuale di fine stagione: lo calcola costruisci_dashboard (t.testo, t.extra.testo, t.aggregati);
+// il ripiego per dati vecchi segue la stessa regola: ✕ se impossibile, 0 → <1 e 100 → >99 se non certo, decisi dalla
+// fattibilità matematica (t.possibili) e mai dalla probabilità simulata (errore del 10/12)
+const testoGruppo = (t, nome, intero, gruppo) => {
+    const N = (t.posizioni[nome] || []).length, poss = t.possibili?.[nome] || Array.from({length: N}, (_, k) => k + 1);
+    if(!gruppo.some(k => poss.includes(k))) return '✕';
+    if(poss.every(k => gruppo.includes(k))) return '100';
+    return intero <= 0 ? '<1' : intero >= 100 ? '>99' : String(intero);
+};
+const testoCella = (t, nome, k) => t.testo?.[nome]?.[k] ?? testoGruppo(t, nome, t.percentuali?.[nome]?.[k] ?? Math.round(t.posizioni[nome][k] * 100), [k + 1]);
+// percentuale intera di un esito sempre possibile (1·X·2, chi passa): lo 0 non compare mai, il 100 nemmeno
+const testoEsito = v => v <= 0 ? '<1' : v >= 100 ? '>99' : String(v);
 // probabilità che sommano 1 → percentuali intere che sommano esattamente 100 (resto più grande; segnalazione del 09/12)
 const interi100 = probs => {
     const x = probs.map(p => (p || 0) * 100), out = x.map(Math.floor);
@@ -1696,7 +1706,7 @@ function renderSquadra(container) {
         const qq = (D.quote?.partite || []).find(x => x.casa.nome === p.casa && x.trasferta.nome === p.trasf && x.fase === p.f)?.quote;
         const quote = qq ? ` · quote ${['1', 'X', '2'].filter(k => qq[k]).map(k => `${k} <b class="font-mono text-main">${fmtQuota(qq[k])}</b>`).join(' ')}` : '';
         const [iv, ix, is] = interi100([v, x, s]);
-        return `<span class="text-xs text-muted">vittoria ${iv}% · pari ${ix}% · sconfitta ${is}%${quote}</span>`;
+        return `<span class="text-xs text-muted">vittoria ${testoEsito(iv)}% · pari ${testoEsito(ix)}% · sconfitta ${testoEsito(is)}%${quote}</span>`;
     };
     // 4) record personali e 3) scontri diretti, su tutte le competizioni
     const lati = giocate.map(p => { const io = p.casa === nome ? 0 : 1; return { p, io, avv: io ? p.casa : p.trasf, fp: p.fp[io], fpa: p.fp[1 - io], gf: p.gol[io], gs: p.gol[1 - io] }; });
@@ -1725,17 +1735,17 @@ function renderSquadra(container) {
     const pct = v => { const x = v * 100; return x > 0 && x < 1 ? '<1%' : x > 99 && x < 100 ? '>99%' : Math.round(x) + '%'; };
     const somma = (pr, da, a) => pr.slice(da, a).reduce((x, y) => x + y, 0);
     const aggregati = (t, prVere) => {
-        // somme delle percentuali intere mostrate (podio = 1ª + 2ª + 3ª come si legge); se la somma intera è 0 o 100
-        // ma il valore vero no, si scrive <1% o >99%
+        // somme delle percentuali intere mostrate (podio = 1ª + 2ª + 3ª come si legge)
         const pr = t.percentuali?.[nome] || prVere.map(v => Math.round(v * 100));
-        const vere = (da, a) => prVere.slice(da, a).reduce((x, y) => x + y, 0);
-        const voce = (e, da, a) => [e, pr.slice(da, a).reduce((x, y) => x + y, 0), vere(da, a)];
+        // testi già decisi dai dati (t.aggregati, t.extra.testo); ripiego con la stessa regola sulla fattibilità
+        const gruppo = (da, a) => Array.from({length: a - da}, (_, k) => da + k + 1);
+        const voce = (e, da, a) => [e, testoGruppo(t, nome, pr.slice(da, a).reduce((x, y) => x + y, 0), gruppo(da, a))];
         const voci = t.fase === 'Campionato'
-            ? [voce('🥇 Vittoria', 0, 1), voce('🏅 Podio (1ª-3ª)', 0, 3), voce('⭐ Champions (prime 8)', 0, 8),
-               voce('🛟 Salvezza (prime 10)', 0, 10), voce('💸 Penale (11ª-12ª)', 10, pr.length)]
-            : t.extra ? [[`✅ Qualificazione (${t.extra.etichetta})`, t.extra.percentuali?.[nome] ?? Math.round((t.extra.valori[nome] || 0) * 100), t.extra.valori[nome] || 0]] : [];
-        const scrivi = (v, vero) => v === 0 && vero > 0 ? '<1%' : v === 100 && vero < 1 ? '>99%' : v + '%';
-        return voci.length ? `<div class="grid grid-cols-2 gap-x-4 gap-y-1 mt-3 text-sm">${voci.map(([e, v, vero]) => `<div class="flex justify-between gap-2"><span class="text-muted">${e}</span><b class="font-mono">${scrivi(v, vero)}</b></div>`).join('')}</div>` : '';
+            ? (t.aggregati?.[nome] || [voce('🥇 Vittoria', 0, 1), voce('🏅 Podio (1ª-3ª)', 0, 3), voce('⭐ Champions (prime 8)', 0, 8),
+               voce('🛟 Salvezza (prime 10)', 0, 10), voce('💸 Penale (11ª-12ª)', 10, pr.length)])
+            : t.extra ? [[`✅ Qualificazione (${t.extra.etichetta})`, t.extra.testo?.[nome] ?? String(t.extra.percentuali?.[nome] ?? Math.round((t.extra.valori[nome] || 0) * 100))]] : [];
+        const scrivi = v => v === '✕' ? '✕' : v + '%';
+        return voci.length ? `<div class="grid grid-cols-2 gap-x-4 gap-y-1 mt-3 text-sm">${voci.map(([e, v]) => `<div class="flex justify-between gap-2"><span class="text-muted">${e}</span><b class="font-mono ${v === '✕' ? 'text-danger' : ''}">${scrivi(v)}</b></div>`).join('')}</div>` : '';
     };
     const ops = (D.mercato?.operazioni || []).filter(o => o.da_squadra === nome || o.a_squadra === nome);
     const titoli = (D.albo || []).flatMap(a => ['Campionato', 'Champions', 'Coppa'].filter(c => a[c] && q.allenatori.some(al => a[c].split(' e ').includes(al))).map(c => `${c} ${a.stagione}`));
@@ -1759,7 +1769,7 @@ function renderSquadra(container) {
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">${prev.map(t => {
             const pr = t.posizioni[nome], poss = t.possibili?.[nome];
             return `<div class="surface rounded-2xl border border-theme p-4"><div class="text-xs text-muted font-semibold uppercase tracking-wider mb-2">${esc(t.titolo)}</div>
-                <div class="flex flex-wrap gap-1">${pr.map((p, k) => `<div class="text-center rounded-lg px-2 py-1 text-xs ${poss && !poss.includes(k + 1) ? 'text-danger' : ''}" style="background: rgba(190,242,100,${Math.min(0.85, 0.08 + p * 1.6).toFixed(2)}); color: ${p > 0.3 ? '#111' : 'inherit'}"><div class="text-[10px] opacity-70">${k + 1}ª</div><b>${poss && !poss.includes(k + 1) ? '✕' : (() => { const v = t.percentuali?.[nome]?.[k] ?? Math.round(p * 100); return v === 0 && p > 0 ? '<1' : v; })()}</b></div>`).join('')}</div>
+                <div class="flex flex-wrap gap-1">${pr.map((p, k) => `<div class="text-center rounded-lg px-2 py-1 text-xs ${poss && !poss.includes(k + 1) ? 'text-danger' : ''}" style="background: rgba(190,242,100,${Math.min(0.85, 0.08 + p * 1.6).toFixed(2)}); color: ${p > 0.3 ? '#111' : 'inherit'}"><div class="text-[10px] opacity-70">${k + 1}ª</div><b>${testoCella(t, nome, k)}</b></div>`).join('')}</div>
                 ${aggregati(t, pr)}</div>`;
         }).join('')}</div>` : ''}
         <div class="surface rounded-2xl border border-theme p-4 mb-6 h-72 flex flex-col">
