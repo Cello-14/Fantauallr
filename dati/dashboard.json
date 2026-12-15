@@ -1,6 +1,6 @@
 {
  "versione_contratto": 1,
- "aggiornato": "2026-12-14T23:30",
+ "aggiornato": "2026-12-15T17:10",
  "provvisori": [],
  "lega": {
   "nome": "FANTAUALLR 2026-27",
@@ -118,11 +118,36 @@
   }
  ],
  "ultima_giornata": {
-  "giornata": 14,
+  "giornata": 15,
   "partite": [
    {
-    "competizione": "Champions League",
-    "fase": "CL Girone A",
+    "competizione": "Campionato",
+    "fase": "Campionato",
+    "casa": {
+     "nome": "Cardiff",
+     "sigla": "CAR",
+     "stemma": "stemmi/CAR.png",
+     "colore": "#3050B0"
+    },
+    "trasferta": {
+     "nome": "Friskoni FC",
+     "sigla": "FRI",
+     "stemma": "stemmi/FRI.png",
+     "colore": "#705030"
+    },
+    "fantapunti": [
+     78.0,
+     63.0
+    ],
+    "gol": [
+     3,
+     0
+    ],
+    "supplementari_vinti_da": null
+   },
+   {
+    "competizione": "Campionato",
+    "fase": "Campionato",
     "casa": {
      "nome": "BARÇELONARDO",
      "sigla": "BAR",
@@ -130,92 +155,17 @@
      "colore": "#B01050"
     },
     "trasferta": {
-     "nome": "Union Sg",
-     "sigla": "UNI",
-     "stemma": "stemmi/UNI.png",
-     "colore": "#103050"
+     "nome": "Fresencvaros",
+     "sigla": "FRE",
+     "stemma": "stemmi/FRE.png",
+     "colore": "#107050"
     },
     "fantapunti": [
      67.5,
-     76.0
+     70.5
     ],
     "gol": [
      1,
-     2
-    ],
-    "supplementari_vinti_da": null
-   },
-   {
-    "competizione": "Champions League",
-    "fase": "CL Girone A",
-    "casa": {
-     "nome": "Gin Tony FC",
-     "sigla": "GIN",
-     "stemma": "stemmi/GIN.png",
-     "colore": "#F0D030"
-    },
-    "trasferta": {
-     "nome": "Friskoni FC",
-     "sigla": "FRI",
-     "stemma": "stemmi/FRI.png",
-     "colore": "#705030"
-    },
-    "fantapunti": [
-     74.0,
-     62.0
-    ],
-    "gol": [
-     2,
-     0
-    ],
-    "supplementari_vinti_da": null
-   },
-   {
-    "competizione": "Champions League",
-    "fase": "CL Girone B",
-    "casa": {
-     "nome": "Fresencvaros",
-     "sigla": "FRE",
-     "stemma": "stemmi/FRE.png",
-     "colore": "#107050"
-    },
-    "trasferta": {
-     "nome": "Milan & Shiro",
-     "sigla": "MIL",
-     "stemma": "stemmi/MIL.png",
-     "colore": "#B01010"
-    },
-    "fantapunti": [
-     69.0,
-     61.0
-    ],
-    "gol": [
-     1,
-     0
-    ],
-    "supplementari_vinti_da": null
-   },
-   {
-    "competizione": "Champions League",
-    "fase": "CL Girone B",
-    "casa": {
-     "nome": "Standard HEGI",
-     "sigla": "STA",
-     "stemma": "stemmi/STA.png",
-     "colore": "#909050"
-    },
-    "trasferta": {
-     "nome": "Cardiff",
-     "sigla": "CAR",
-     "stemma": "stemmi/CAR.png",
-     "colore": "#3050B0"
-    },
-    "fantapunti": [
-     65.5,
-     69.0
-    ],
-    "gol": [
-     0,
      1
     ],
     "supplementari_vinti_da": null
@@ -224,148 +174,98 @@
     "competizione": "Campionato",
     "fase": "Campionato",
     "casa": {
-     "nome": "Milan & Shiro",
-     "sigla": "MIL",
-     "stemma": "stemmi/MIL.png",
-     "colore": "#B01010"
-    },
-    "trasferta": {
-     "nome": "Cardiff",
-     "sigla": "CAR",
-     "stemma": "stemmi/CAR.png",
-     "colore": "#3050B0"
-    },
-    "fantapunti": [
-     61.0,
-     69.0
-    ],
-    "gol": [
-     0,
-     1
-    ],
-    "supplementari_vinti_da": null
-   },
-   {
-    "competizione": "Campionato",
-    "fase": "Campionato",
-    "casa": {
-     "nome": "Union Sg",
-     "sigla": "UNI",
-     "stemma": "stemmi/UNI.png",
-     "colore": "#103050"
-    },
-    "trasferta": {
-     "nome": "Sassuoli",
-     "sigla": "SAS",
-     "stemma": "stemmi/SAS.png",
-     "colore": "#309050"
-    },
-    "fantapunti": [
-     76.0,
-     74.0
-    ],
-    "gol": [
-     2,
-     2
-    ],
-    "supplementari_vinti_da": null
-   },
-   {
-    "competizione": "Campionato",
-    "fase": "Campionato",
-    "casa": {
-     "nome": "Gin Tony FC",
-     "sigla": "GIN",
-     "stemma": "stemmi/GIN.png",
-     "colore": "#F0D030"
-    },
-    "trasferta": {
-     "nome": "BARÇELONARDO",
-     "sigla": "BAR",
-     "stemma": "stemmi/BAR.png",
-     "colore": "#B01050"
-    },
-    "fantapunti": [
-     74.0,
-     67.5
-    ],
-    "gol": [
-     2,
-     1
-    ],
-    "supplementari_vinti_da": null
-   },
-   {
-    "competizione": "Campionato",
-    "fase": "Campionato",
-    "casa": {
-     "nome": "Friskoni FC",
-     "sigla": "FRI",
-     "stemma": "stemmi/FRI.png",
-     "colore": "#705030"
-    },
-    "trasferta": {
-     "nome": "Standard HEGI",
-     "sigla": "STA",
-     "stemma": "stemmi/STA.png",
-     "colore": "#909050"
-    },
-    "fantapunti": [
-     59.5,
-     65.5
-    ],
-    "gol": [
-     0,
-     0
-    ],
-    "supplementari_vinti_da": null
-   },
-   {
-    "competizione": "Campionato",
-    "fase": "Campionato",
-    "casa": {
-     "nome": "Real Sandro CF",
-     "sigla": "RSF",
-     "stemma": "stemmi/RSF.png",
-     "colore": "#B09030"
-    },
-    "trasferta": {
-     "nome": "FC Canzanella",
-     "sigla": "CAN",
-     "stemma": "stemmi/CAN.png",
-     "colore": "#1070B0"
-    },
-    "fantapunti": [
-     67.0,
-     64.5
-    ],
-    "gol": [
-     1,
-     0
-    ],
-    "supplementari_vinti_da": null
-   },
-   {
-    "competizione": "Campionato",
-    "fase": "Campionato",
-    "casa": {
-     "nome": "Fresencvaros",
-     "sigla": "FRE",
-     "stemma": "stemmi/FRE.png",
-     "colore": "#107050"
-    },
-    "trasferta": {
      "nome": "SOMMO FC",
      "sigla": "SOM",
      "stemma": "stemmi/SOM.png",
      "colore": "#B09050"
     },
+    "trasferta": {
+     "nome": "Real Sandro CF",
+     "sigla": "RSF",
+     "stemma": "stemmi/RSF.png",
+     "colore": "#B09030"
+    },
     "fantapunti": [
-     69.0,
+     62.5,
+     72.0
+    ],
+    "gol": [
+     0,
+     2
+    ],
+    "supplementari_vinti_da": null
+   },
+   {
+    "competizione": "Campionato",
+    "fase": "Campionato",
+    "casa": {
+     "nome": "FC Canzanella",
+     "sigla": "CAN",
+     "stemma": "stemmi/CAN.png",
+     "colore": "#1070B0"
+    },
+    "trasferta": {
+     "nome": "Union Sg",
+     "sigla": "UNI",
+     "stemma": "stemmi/UNI.png",
+     "colore": "#103050"
+    },
+    "fantapunti": [
+     72.0,
+     70.5
+    ],
+    "gol": [
+     2,
+     1
+    ],
+    "supplementari_vinti_da": null
+   },
+   {
+    "competizione": "Campionato",
+    "fase": "Campionato",
+    "casa": {
+     "nome": "Sassuoli",
+     "sigla": "SAS",
+     "stemma": "stemmi/SAS.png",
+     "colore": "#309050"
+    },
+    "trasferta": {
+     "nome": "Milan & Shiro",
+     "sigla": "MIL",
+     "stemma": "stemmi/MIL.png",
+     "colore": "#B01010"
+    },
+    "fantapunti": [
+     65.5,
      71.0
     ],
     "gol": [
-     1,
+     0,
+     1
+    ],
+    "supplementari_vinti_da": null
+   },
+   {
+    "competizione": "Campionato",
+    "fase": "Campionato",
+    "casa": {
+     "nome": "Standard HEGI",
+     "sigla": "STA",
+     "stemma": "stemmi/STA.png",
+     "colore": "#909050"
+    },
+    "trasferta": {
+     "nome": "Gin Tony FC",
+     "sigla": "GIN",
+     "stemma": "stemmi/GIN.png",
+     "colore": "#F0D030"
+    },
+    "fantapunti": [
+     63.5,
+     67.5
+    ],
+    "gol": [
+     0,
      1
     ],
     "supplementari_vinti_da": null
@@ -373,10 +273,154 @@
   ]
  },
  "prossima_giornata": {
-  "giornata": 15,
-  "scadenza_formazioni": "2026-12-11T20:45",
+  "giornata": 16,
+  "scadenza_formazioni": "2026-12-18T18:30",
   "scadenza_provvisoria": false,
   "partite": [
+   {
+    "competizione": "Champions League",
+    "fase": "CL Girone A",
+    "casa": {
+     "nome": "Gin Tony FC",
+     "sigla": "GIN",
+     "stemma": "stemmi/GIN.png",
+     "colore": "#F0D030"
+    },
+    "trasferta": {
+     "nome": "BARÇELONARDO",
+     "sigla": "BAR",
+     "stemma": "stemmi/BAR.png",
+     "colore": "#B01050"
+    },
+    "elo": {
+     "casa": 1589.3,
+     "trasferta": 1477.7,
+     "atteso_casa": 0.58
+    },
+    "probabilita": {
+     "1": 0.4719,
+     "X": 0.2295,
+     "2": 0.2986,
+     "risultato_probabile": [
+      1,
+      1
+     ],
+     "prob_risultato": 0.0922,
+     "fp_attesi": [
+      72.3,
+      69.9
+     ]
+    },
+    "quote": null
+   },
+   {
+    "competizione": "Champions League",
+    "fase": "CL Girone A",
+    "casa": {
+     "nome": "Friskoni FC",
+     "sigla": "FRI",
+     "stemma": "stemmi/FRI.png",
+     "colore": "#705030"
+    },
+    "trasferta": {
+     "nome": "Real Sandro CF",
+     "sigla": "RSF",
+     "stemma": "stemmi/RSF.png",
+     "colore": "#B09030"
+    },
+    "elo": {
+     "casa": 1393.4,
+     "trasferta": 1685.8,
+     "atteso_casa": 0.301
+    },
+    "probabilita": {
+     "1": 0.2279,
+     "X": 0.2015,
+     "2": 0.5706,
+     "risultato_probabile": [
+      1,
+      2
+     ],
+     "prob_risultato": 0.0876,
+     "fp_attesi": [
+      69.4,
+      74.2
+     ]
+    },
+    "quote": null
+   },
+   {
+    "competizione": "Champions League",
+    "fase": "CL Girone B",
+    "casa": {
+     "nome": "Fresencvaros",
+     "sigla": "FRE",
+     "stemma": "stemmi/FRE.png",
+     "colore": "#107050"
+    },
+    "trasferta": {
+     "nome": "SOMMO FC",
+     "sigla": "SOM",
+     "stemma": "stemmi/SOM.png",
+     "colore": "#B09050"
+    },
+    "elo": {
+     "casa": 1475.4,
+     "trasferta": 1594.5,
+     "atteso_casa": 0.415
+    },
+    "probabilita": {
+     "1": 0.3374,
+     "X": 0.2299,
+     "2": 0.4327,
+     "risultato_probabile": [
+      1,
+      1
+     ],
+     "prob_risultato": 0.0923,
+     "fp_attesi": [
+      70.7,
+      72.1
+     ]
+    },
+    "quote": null
+   },
+   {
+    "competizione": "Champions League",
+    "fase": "CL Girone B",
+    "casa": {
+     "nome": "Milan & Shiro",
+     "sigla": "MIL",
+     "stemma": "stemmi/MIL.png",
+     "colore": "#B01010"
+    },
+    "trasferta": {
+     "nome": "Cardiff",
+     "sigla": "CAR",
+     "stemma": "stemmi/CAR.png",
+     "colore": "#3050B0"
+    },
+    "elo": {
+     "casa": 1453.9,
+     "trasferta": 1676.3,
+     "atteso_casa": 0.345
+    },
+    "probabilita": {
+     "1": 0.2754,
+     "X": 0.2079,
+     "2": 0.5167,
+     "risultato_probabile": [
+      1,
+      2
+     ],
+     "prob_risultato": 0.0856,
+     "fp_attesi": [
+      70.8,
+      74.1
+     ]
+    },
+    "quote": null
+   },
    {
     "competizione": "Campionato",
     "fase": "Campionato",
@@ -387,172 +431,28 @@
      "colore": "#3050B0"
     },
     "trasferta": {
-     "nome": "Friskoni FC",
-     "sigla": "FRI",
-     "stemma": "stemmi/FRI.png",
-     "colore": "#705030"
-    },
-    "elo": {
-     "casa": 1654.1,
-     "trasferta": 1415.7,
-     "atteso_casa": 0.665
-    },
-    "probabilita": {
-     "1": 0.5285,
-     "X": 0.2062,
-     "2": 0.2653,
-     "risultato_probabile": [
-      2,
-      1
-     ],
-     "prob_risultato": 0.0822,
-     "fp_attesi": [
-      73.8,
-      70.0
-     ]
-    },
-    "quote": null
-   },
-   {
-    "competizione": "Campionato",
-    "fase": "Campionato",
-    "casa": {
-     "nome": "BARÇELONARDO",
-     "sigla": "BAR",
-     "stemma": "stemmi/BAR.png",
-     "colore": "#B01050"
-    },
-    "trasferta": {
-     "nome": "Fresencvaros",
-     "sigla": "FRE",
-     "stemma": "stemmi/FRE.png",
-     "colore": "#107050"
-    },
-    "elo": {
-     "casa": 1477.7,
-     "trasferta": 1475.4,
-     "atteso_casa": 0.502
-    },
-    "probabilita": {
-     "1": 0.359,
-     "X": 0.2427,
-     "2": 0.3983,
-     "risultato_probabile": [
-      1,
-      1
-     ],
-     "prob_risultato": 0.0931,
-     "fp_attesi": [
-      70.1,
-      70.7
-     ]
-    },
-    "quote": null
-   },
-   {
-    "competizione": "Campionato",
-    "fase": "Campionato",
-    "casa": {
-     "nome": "SOMMO FC",
-     "sigla": "SOM",
-     "stemma": "stemmi/SOM.png",
-     "colore": "#B09050"
-    },
-    "trasferta": {
-     "nome": "Real Sandro CF",
-     "sigla": "RSF",
-     "stemma": "stemmi/RSF.png",
-     "colore": "#B09030"
-    },
-    "elo": {
-     "casa": 1622.8,
-     "trasferta": 1657.5,
-     "atteso_casa": 0.475
-    },
-    "probabilita": {
-     "1": 0.3377,
-     "X": 0.2024,
-     "2": 0.4599,
-     "risultato_probabile": [
-      1,
-      2
-     ],
-     "prob_risultato": 0.0743,
-     "fp_attesi": [
-      72.8,
-      74.5
-     ]
-    },
-    "quote": null
-   },
-   {
-    "competizione": "Campionato",
-    "fase": "Campionato",
-    "casa": {
-     "nome": "FC Canzanella",
-     "sigla": "CAN",
-     "stemma": "stemmi/CAN.png",
-     "colore": "#1070B0"
-    },
-    "trasferta": {
-     "nome": "Union Sg",
-     "sigla": "UNI",
-     "stemma": "stemmi/UNI.png",
-     "colore": "#103050"
-    },
-    "elo": {
-     "casa": 1218.9,
-     "trasferta": 1446.4,
-     "atteso_casa": 0.342
-    },
-    "probabilita": {
-     "1": 0.2694,
-     "X": 0.2009,
-     "2": 0.5297,
-     "risultato_probabile": [
-      1,
-      2
-     ],
-     "prob_risultato": 0.0856,
-     "fp_attesi": [
-      71.0,
-      74.5
-     ]
-    },
-    "quote": null
-   },
-   {
-    "competizione": "Campionato",
-    "fase": "Campionato",
-    "casa": {
      "nome": "Sassuoli",
      "sigla": "SAS",
      "stemma": "stemmi/SAS.png",
      "colore": "#309050"
     },
-    "trasferta": {
-     "nome": "Milan & Shiro",
-     "sigla": "MIL",
-     "stemma": "stemmi/MIL.png",
-     "colore": "#B01010"
-    },
     "elo": {
-     "casa": 1355.0,
-     "trasferta": 1436.5,
-     "atteso_casa": 0.442
+     "casa": 1676.3,
+     "trasferta": 1337.7,
+     "atteso_casa": 0.726
     },
     "probabilita": {
-     "1": 0.3576,
-     "X": 0.2448,
-     "2": 0.3976,
+     "1": 0.5481,
+     "X": 0.2092,
+     "2": 0.2427,
      "risultato_probabile": [
-      1,
+      2,
       1
      ],
-     "prob_risultato": 0.099,
+     "prob_risultato": 0.0888,
      "fp_attesi": [
-      70.3,
-      70.8
+      74.1,
+      69.9
      ]
     },
     "quote": null
@@ -561,10 +461,154 @@
     "competizione": "Campionato",
     "fase": "Campionato",
     "casa": {
+     "nome": "Real Sandro CF",
+     "sigla": "RSF",
+     "stemma": "stemmi/RSF.png",
+     "colore": "#B09030"
+    },
+    "trasferta": {
+     "nome": "BARÇELONARDO",
+     "sigla": "BAR",
+     "stemma": "stemmi/BAR.png",
+     "colore": "#B01050"
+    },
+    "elo": {
+     "casa": 1685.8,
+     "trasferta": 1477.7,
+     "atteso_casa": 0.645
+    },
+    "probabilita": {
+     "1": 0.5537,
+     "X": 0.203,
+     "2": 0.2433,
+     "risultato_probabile": [
+      2,
+      1
+     ],
+     "prob_risultato": 0.0865,
+     "fp_attesi": [
+      74.2,
+      69.9
+     ]
+    },
+    "quote": null
+   },
+   {
+    "competizione": "Campionato",
+    "fase": "Campionato",
+    "casa": {
+     "nome": "Fresencvaros",
+     "sigla": "FRE",
+     "stemma": "stemmi/FRE.png",
+     "colore": "#107050"
+    },
+    "trasferta": {
      "nome": "Standard HEGI",
      "sigla": "STA",
      "stemma": "stemmi/STA.png",
      "colore": "#909050"
+    },
+    "elo": {
+     "casa": 1475.4,
+     "trasferta": 1650.7,
+     "atteso_casa": 0.376
+    },
+    "probabilita": {
+     "1": 0.3219,
+     "X": 0.224,
+     "2": 0.4541,
+     "risultato_probabile": [
+      1,
+      1
+     ],
+     "prob_risultato": 0.0872,
+     "fp_attesi": [
+      70.7,
+      72.6
+     ]
+    },
+    "quote": null
+   },
+   {
+    "competizione": "Campionato",
+    "fase": "Campionato",
+    "casa": {
+     "nome": "Milan & Shiro",
+     "sigla": "MIL",
+     "stemma": "stemmi/MIL.png",
+     "colore": "#B01010"
+    },
+    "trasferta": {
+     "nome": "FC Canzanella",
+     "sigla": "CAN",
+     "stemma": "stemmi/CAN.png",
+     "colore": "#1070B0"
+    },
+    "elo": {
+     "casa": 1453.9,
+     "trasferta": 1246.7,
+     "atteso_casa": 0.645
+    },
+    "probabilita": {
+     "1": 0.3688,
+     "X": 0.2443,
+     "2": 0.387,
+     "risultato_probabile": [
+      1,
+      1
+     ],
+     "prob_risultato": 0.1023,
+     "fp_attesi": [
+      70.8,
+      71.1
+     ]
+    },
+    "quote": null
+   },
+   {
+    "competizione": "Campionato",
+    "fase": "Campionato",
+    "casa": {
+     "nome": "Union Sg",
+     "sigla": "UNI",
+     "stemma": "stemmi/UNI.png",
+     "colore": "#103050"
+    },
+    "trasferta": {
+     "nome": "SOMMO FC",
+     "sigla": "SOM",
+     "stemma": "stemmi/SOM.png",
+     "colore": "#B09050"
+    },
+    "elo": {
+     "casa": 1418.6,
+     "trasferta": 1594.5,
+     "atteso_casa": 0.376
+    },
+    "probabilita": {
+     "1": 0.477,
+     "X": 0.2074,
+     "2": 0.3156,
+     "risultato_probabile": [
+      2,
+      1
+     ],
+     "prob_risultato": 0.0816,
+     "fp_attesi": [
+      74.2,
+      72.1
+     ]
+    },
+    "quote": null
+   },
+   {
+    "competizione": "Campionato",
+    "fase": "Campionato",
+    "casa": {
+     "nome": "Friskoni FC",
+     "sigla": "FRI",
+     "stemma": "stemmi/FRI.png",
+     "colore": "#705030"
     },
     "trasferta": {
      "nome": "Gin Tony FC",
@@ -573,22 +617,22 @@
      "colore": "#F0D030"
     },
     "elo": {
-     "casa": 1674.4,
-     "trasferta": 1565.7,
-     "atteso_casa": 0.578
+     "casa": 1393.4,
+     "trasferta": 1589.3,
+     "atteso_casa": 0.363
     },
     "probabilita": {
-     "1": 0.4141,
-     "X": 0.2069,
-     "2": 0.379,
+     "1": 0.282,
+     "X": 0.2302,
+     "2": 0.4878,
      "risultato_probabile": [
-      1,
+      0,
       1
      ],
-     "prob_risultato": 0.0735,
+     "prob_risultato": 0.0937,
      "fp_attesi": [
-      73.3,
-      72.9
+      69.4,
+      72.3
      ]
     },
     "quote": null
@@ -599,161 +643,6 @@
   {
    "competizione": "Campionato",
    "ultimo": {
-    "giornata": 14,
-    "partite": [
-     {
-      "competizione": "Campionato",
-      "fase": "Campionato",
-      "casa": {
-       "nome": "Milan & Shiro",
-       "sigla": "MIL",
-       "stemma": "stemmi/MIL.png",
-       "colore": "#B01010"
-      },
-      "trasferta": {
-       "nome": "Cardiff",
-       "sigla": "CAR",
-       "stemma": "stemmi/CAR.png",
-       "colore": "#3050B0"
-      },
-      "fantapunti": [
-       61.0,
-       69.0
-      ],
-      "gol": [
-       0,
-       1
-      ],
-      "supplementari_vinti_da": null
-     },
-     {
-      "competizione": "Campionato",
-      "fase": "Campionato",
-      "casa": {
-       "nome": "Union Sg",
-       "sigla": "UNI",
-       "stemma": "stemmi/UNI.png",
-       "colore": "#103050"
-      },
-      "trasferta": {
-       "nome": "Sassuoli",
-       "sigla": "SAS",
-       "stemma": "stemmi/SAS.png",
-       "colore": "#309050"
-      },
-      "fantapunti": [
-       76.0,
-       74.0
-      ],
-      "gol": [
-       2,
-       2
-      ],
-      "supplementari_vinti_da": null
-     },
-     {
-      "competizione": "Campionato",
-      "fase": "Campionato",
-      "casa": {
-       "nome": "Gin Tony FC",
-       "sigla": "GIN",
-       "stemma": "stemmi/GIN.png",
-       "colore": "#F0D030"
-      },
-      "trasferta": {
-       "nome": "BARÇELONARDO",
-       "sigla": "BAR",
-       "stemma": "stemmi/BAR.png",
-       "colore": "#B01050"
-      },
-      "fantapunti": [
-       74.0,
-       67.5
-      ],
-      "gol": [
-       2,
-       1
-      ],
-      "supplementari_vinti_da": null
-     },
-     {
-      "competizione": "Campionato",
-      "fase": "Campionato",
-      "casa": {
-       "nome": "Friskoni FC",
-       "sigla": "FRI",
-       "stemma": "stemmi/FRI.png",
-       "colore": "#705030"
-      },
-      "trasferta": {
-       "nome": "Standard HEGI",
-       "sigla": "STA",
-       "stemma": "stemmi/STA.png",
-       "colore": "#909050"
-      },
-      "fantapunti": [
-       59.5,
-       65.5
-      ],
-      "gol": [
-       0,
-       0
-      ],
-      "supplementari_vinti_da": null
-     },
-     {
-      "competizione": "Campionato",
-      "fase": "Campionato",
-      "casa": {
-       "nome": "Real Sandro CF",
-       "sigla": "RSF",
-       "stemma": "stemmi/RSF.png",
-       "colore": "#B09030"
-      },
-      "trasferta": {
-       "nome": "FC Canzanella",
-       "sigla": "CAN",
-       "stemma": "stemmi/CAN.png",
-       "colore": "#1070B0"
-      },
-      "fantapunti": [
-       67.0,
-       64.5
-      ],
-      "gol": [
-       1,
-       0
-      ],
-      "supplementari_vinti_da": null
-     },
-     {
-      "competizione": "Campionato",
-      "fase": "Campionato",
-      "casa": {
-       "nome": "Fresencvaros",
-       "sigla": "FRE",
-       "stemma": "stemmi/FRE.png",
-       "colore": "#107050"
-      },
-      "trasferta": {
-       "nome": "SOMMO FC",
-       "sigla": "SOM",
-       "stemma": "stemmi/SOM.png",
-       "colore": "#B09050"
-      },
-      "fantapunti": [
-       69.0,
-       71.0
-      ],
-      "gol": [
-       1,
-       1
-      ],
-      "supplementari_vinti_da": null
-     }
-    ]
-   },
-   "prossimo": {
     "giornata": 15,
     "partite": [
      {
@@ -771,26 +660,15 @@
        "stemma": "stemmi/FRI.png",
        "colore": "#705030"
       },
-      "elo": {
-       "casa": 1654.1,
-       "trasferta": 1415.7,
-       "atteso_casa": 0.665
-      },
-      "probabilita": {
-       "1": 0.5285,
-       "X": 0.2062,
-       "2": 0.2653,
-       "risultato_probabile": [
-        2,
-        1
-       ],
-       "prob_risultato": 0.0822,
-       "fp_attesi": [
-        73.8,
-        70.0
-       ]
-      },
-      "quote": null
+      "fantapunti": [
+       78.0,
+       63.0
+      ],
+      "gol": [
+       3,
+       0
+      ],
+      "supplementari_vinti_da": null
      },
      {
       "competizione": "Campionato",
@@ -807,26 +685,15 @@
        "stemma": "stemmi/FRE.png",
        "colore": "#107050"
       },
-      "elo": {
-       "casa": 1477.7,
-       "trasferta": 1475.4,
-       "atteso_casa": 0.502
-      },
-      "probabilita": {
-       "1": 0.359,
-       "X": 0.2427,
-       "2": 0.3983,
-       "risultato_probabile": [
-        1,
-        1
-       ],
-       "prob_risultato": 0.0931,
-       "fp_attesi": [
-        70.1,
-        70.7
-       ]
-      },
-      "quote": null
+      "fantapunti": [
+       67.5,
+       70.5
+      ],
+      "gol": [
+       1,
+       1
+      ],
+      "supplementari_vinti_da": null
      },
      {
       "competizione": "Campionato",
@@ -843,26 +710,15 @@
        "stemma": "stemmi/RSF.png",
        "colore": "#B09030"
       },
-      "elo": {
-       "casa": 1622.8,
-       "trasferta": 1657.5,
-       "atteso_casa": 0.475
-      },
-      "probabilita": {
-       "1": 0.3377,
-       "X": 0.2024,
-       "2": 0.4599,
-       "risultato_probabile": [
-        1,
-        2
-       ],
-       "prob_risultato": 0.0743,
-       "fp_attesi": [
-        72.8,
-        74.5
-       ]
-      },
-      "quote": null
+      "fantapunti": [
+       62.5,
+       72.0
+      ],
+      "gol": [
+       0,
+       2
+      ],
+      "supplementari_vinti_da": null
      },
      {
       "competizione": "Campionato",
@@ -879,26 +735,15 @@
        "stemma": "stemmi/UNI.png",
        "colore": "#103050"
       },
-      "elo": {
-       "casa": 1218.9,
-       "trasferta": 1446.4,
-       "atteso_casa": 0.342
-      },
-      "probabilita": {
-       "1": 0.2694,
-       "X": 0.2009,
-       "2": 0.5297,
-       "risultato_probabile": [
-        1,
-        2
-       ],
-       "prob_risultato": 0.0856,
-       "fp_attesi": [
-        71.0,
-        74.5
-       ]
-      },
-      "quote": null
+      "fantapunti": [
+       72.0,
+       70.5
+      ],
+      "gol": [
+       2,
+       1
+      ],
+      "supplementari_vinti_da": null
      },
      {
       "competizione": "Campionato",
@@ -915,26 +760,15 @@
        "stemma": "stemmi/MIL.png",
        "colore": "#B01010"
       },
-      "elo": {
-       "casa": 1355.0,
-       "trasferta": 1436.5,
-       "atteso_casa": 0.442
-      },
-      "probabilita": {
-       "1": 0.3576,
-       "X": 0.2448,
-       "2": 0.3976,
-       "risultato_probabile": [
-        1,
-        1
-       ],
-       "prob_risultato": 0.099,
-       "fp_attesi": [
-        70.3,
-        70.8
-       ]
-      },
-      "quote": null
+      "fantapunti": [
+       65.5,
+       71.0
+      ],
+      "gol": [
+       0,
+       1
+      ],
+      "supplementari_vinti_da": null
      },
      {
       "competizione": "Campionato",
@@ -951,23 +785,233 @@
        "stemma": "stemmi/GIN.png",
        "colore": "#F0D030"
       },
+      "fantapunti": [
+       63.5,
+       67.5
+      ],
+      "gol": [
+       0,
+       1
+      ],
+      "supplementari_vinti_da": null
+     }
+    ]
+   },
+   "prossimo": {
+    "giornata": 16,
+    "partite": [
+     {
+      "competizione": "Campionato",
+      "fase": "Campionato",
+      "casa": {
+       "nome": "Cardiff",
+       "sigla": "CAR",
+       "stemma": "stemmi/CAR.png",
+       "colore": "#3050B0"
+      },
+      "trasferta": {
+       "nome": "Sassuoli",
+       "sigla": "SAS",
+       "stemma": "stemmi/SAS.png",
+       "colore": "#309050"
+      },
       "elo": {
-       "casa": 1674.4,
-       "trasferta": 1565.7,
-       "atteso_casa": 0.578
+       "casa": 1676.3,
+       "trasferta": 1337.7,
+       "atteso_casa": 0.726
       },
       "probabilita": {
-       "1": 0.4141,
-       "X": 0.2069,
-       "2": 0.379,
+       "1": 0.5481,
+       "X": 0.2092,
+       "2": 0.2427,
+       "risultato_probabile": [
+        2,
+        1
+       ],
+       "prob_risultato": 0.0888,
+       "fp_attesi": [
+        74.1,
+        69.9
+       ]
+      },
+      "quote": null
+     },
+     {
+      "competizione": "Campionato",
+      "fase": "Campionato",
+      "casa": {
+       "nome": "Real Sandro CF",
+       "sigla": "RSF",
+       "stemma": "stemmi/RSF.png",
+       "colore": "#B09030"
+      },
+      "trasferta": {
+       "nome": "BARÇELONARDO",
+       "sigla": "BAR",
+       "stemma": "stemmi/BAR.png",
+       "colore": "#B01050"
+      },
+      "elo": {
+       "casa": 1685.8,
+       "trasferta": 1477.7,
+       "atteso_casa": 0.645
+      },
+      "probabilita": {
+       "1": 0.5537,
+       "X": 0.203,
+       "2": 0.2433,
+       "risultato_probabile": [
+        2,
+        1
+       ],
+       "prob_risultato": 0.0865,
+       "fp_attesi": [
+        74.2,
+        69.9
+       ]
+      },
+      "quote": null
+     },
+     {
+      "competizione": "Campionato",
+      "fase": "Campionato",
+      "casa": {
+       "nome": "Fresencvaros",
+       "sigla": "FRE",
+       "stemma": "stemmi/FRE.png",
+       "colore": "#107050"
+      },
+      "trasferta": {
+       "nome": "Standard HEGI",
+       "sigla": "STA",
+       "stemma": "stemmi/STA.png",
+       "colore": "#909050"
+      },
+      "elo": {
+       "casa": 1475.4,
+       "trasferta": 1650.7,
+       "atteso_casa": 0.376
+      },
+      "probabilita": {
+       "1": 0.3219,
+       "X": 0.224,
+       "2": 0.4541,
        "risultato_probabile": [
         1,
         1
        ],
-       "prob_risultato": 0.0735,
+       "prob_risultato": 0.0872,
        "fp_attesi": [
-        73.3,
-        72.9
+        70.7,
+        72.6
+       ]
+      },
+      "quote": null
+     },
+     {
+      "competizione": "Campionato",
+      "fase": "Campionato",
+      "casa": {
+       "nome": "Milan & Shiro",
+       "sigla": "MIL",
+       "stemma": "stemmi/MIL.png",
+       "colore": "#B01010"
+      },
+      "trasferta": {
+       "nome": "FC Canzanella",
+       "sigla": "CAN",
+       "stemma": "stemmi/CAN.png",
+       "colore": "#1070B0"
+      },
+      "elo": {
+       "casa": 1453.9,
+       "trasferta": 1246.7,
+       "atteso_casa": 0.645
+      },
+      "probabilita": {
+       "1": 0.3688,
+       "X": 0.2443,
+       "2": 0.387,
+       "risultato_probabile": [
+        1,
+        1
+       ],
+       "prob_risultato": 0.1023,
+       "fp_attesi": [
+        70.8,
+        71.1
+       ]
+      },
+      "quote": null
+     },
+     {
+      "competizione": "Campionato",
+      "fase": "Campionato",
+      "casa": {
+       "nome": "Union Sg",
+       "sigla": "UNI",
+       "stemma": "stemmi/UNI.png",
+       "colore": "#103050"
+      },
+      "trasferta": {
+       "nome": "SOMMO FC",
+       "sigla": "SOM",
+       "stemma": "stemmi/SOM.png",
+       "colore": "#B09050"
+      },
+      "elo": {
+       "casa": 1418.6,
+       "trasferta": 1594.5,
+       "atteso_casa": 0.376
+      },
+      "probabilita": {
+       "1": 0.477,
+       "X": 0.2074,
+       "2": 0.3156,
+       "risultato_probabile": [
+        2,
+        1
+       ],
+       "prob_risultato": 0.0816,
+       "fp_attesi": [
+        74.2,
+        72.1
+       ]
+      },
+      "quote": null
+     },
+     {
+      "competizione": "Campionato",
+      "fase": "Campionato",
+      "casa": {
+       "nome": "Friskoni FC",
+       "sigla": "FRI",
+       "stemma": "stemmi/FRI.png",
+       "colore": "#705030"
+      },
+      "trasferta": {
+       "nome": "Gin Tony FC",
+       "sigla": "GIN",
+       "stemma": "stemmi/GIN.png",
+       "colore": "#F0D030"
+      },
+      "elo": {
+       "casa": 1393.4,
+       "trasferta": 1589.3,
+       "atteso_casa": 0.363
+      },
+      "probabilita": {
+       "1": 0.282,
+       "X": 0.2302,
+       "2": 0.4878,
+       "risultato_probabile": [
+        0,
+        1
+       ],
+       "prob_risultato": 0.0937,
+       "fp_attesi": [
+        69.4,
+        72.3
        ]
       },
       "quote": null
@@ -1101,11 +1145,24 @@
        "colore": "#B01050"
       },
       "elo": {
-       "casa": 1565.7,
+       "casa": 1589.3,
        "trasferta": 1477.7,
-       "atteso_casa": 0.563
+       "atteso_casa": 0.58
       },
-      "probabilita": null,
+      "probabilita": {
+       "1": 0.4719,
+       "X": 0.2295,
+       "2": 0.2986,
+       "risultato_probabile": [
+        1,
+        1
+       ],
+       "prob_risultato": 0.0922,
+       "fp_attesi": [
+        72.3,
+        69.9
+       ]
+      },
       "quote": null
      },
      {
@@ -1124,11 +1181,24 @@
        "colore": "#B09030"
       },
       "elo": {
-       "casa": 1415.7,
-       "trasferta": 1657.5,
-       "atteso_casa": 0.333
+       "casa": 1393.4,
+       "trasferta": 1685.8,
+       "atteso_casa": 0.301
       },
-      "probabilita": null,
+      "probabilita": {
+       "1": 0.2279,
+       "X": 0.2015,
+       "2": 0.5706,
+       "risultato_probabile": [
+        1,
+        2
+       ],
+       "prob_risultato": 0.0876,
+       "fp_attesi": [
+        69.4,
+        74.2
+       ]
+      },
       "quote": null
      },
      {
@@ -1148,10 +1218,23 @@
       },
       "elo": {
        "casa": 1475.4,
-       "trasferta": 1622.8,
-       "atteso_casa": 0.395
+       "trasferta": 1594.5,
+       "atteso_casa": 0.415
       },
-      "probabilita": null,
+      "probabilita": {
+       "1": 0.3374,
+       "X": 0.2299,
+       "2": 0.4327,
+       "risultato_probabile": [
+        1,
+        1
+       ],
+       "prob_risultato": 0.0923,
+       "fp_attesi": [
+        70.7,
+        72.1
+       ]
+      },
       "quote": null
      },
      {
@@ -1170,11 +1253,24 @@
        "colore": "#3050B0"
       },
       "elo": {
-       "casa": 1436.5,
-       "trasferta": 1654.1,
-       "atteso_casa": 0.348
+       "casa": 1453.9,
+       "trasferta": 1676.3,
+       "atteso_casa": 0.345
       },
-      "probabilita": null,
+      "probabilita": {
+       "1": 0.2754,
+       "X": 0.2079,
+       "2": 0.5167,
+       "risultato_probabile": [
+        1,
+        2
+       ],
+       "prob_risultato": 0.0856,
+       "fp_attesi": [
+        70.8,
+        74.1
+       ]
+      },
       "quote": null
      }
     ]
@@ -1190,17 +1286,17 @@
      "stato": "in_corso",
      "classifica": [
       {
-       "g": 12,
-       "v": 8,
+       "g": 13,
+       "v": 9,
        "n": 0,
        "p": 4,
-       "gf": 25,
+       "gf": 28,
        "gs": 19,
-       "dr": 6,
-       "fp": 890.0,
+       "dr": 9,
+       "fp": 968.0,
        "pen": 0,
-       "pt": 24,
-       "fm": 74.17,
+       "pt": 27,
+       "fm": 74.46,
        "pos": 1,
        "squadra": {
         "nome": "Cardiff",
@@ -1210,58 +1306,18 @@
        }
       },
       {
-       "g": 12,
-       "v": 7,
-       "n": 3,
-       "p": 2,
-       "gf": 23,
-       "gs": 19,
-       "dr": 4,
-       "fp": 887.5,
-       "pen": 0,
-       "pt": 24,
-       "fm": 73.96,
-       "pos": 2,
-       "squadra": {
-        "nome": "SOMMO FC",
-        "sigla": "SOM",
-        "stemma": "stemmi/SOM.png",
-        "colore": "#B09050"
-       }
-      },
-      {
-       "g": 12,
-       "v": 7,
+       "g": 13,
+       "v": 8,
        "n": 1,
        "p": 4,
-       "gf": 27,
-       "gs": 15,
-       "dr": 12,
-       "fp": 894.5,
-       "pen": 0,
-       "pt": 22,
-       "fm": 74.54,
-       "pos": 3,
-       "squadra": {
-        "nome": "Standard HEGI",
-        "sigla": "STA",
-        "stemma": "stemmi/STA.png",
-        "colore": "#909050"
-       }
-      },
-      {
-       "g": 12,
-       "v": 7,
-       "n": 1,
-       "p": 4,
-       "gf": 24,
+       "gf": 25,
        "gs": 21,
-       "dr": 3,
-       "fp": 876.5,
+       "dr": 4,
+       "fp": 944.0,
        "pen": 0,
-       "pt": 22,
-       "fm": 73.04,
-       "pos": 4,
+       "pt": 25,
+       "fm": 72.62,
+       "pos": 2,
        "squadra": {
         "nome": "Gin Tony FC",
         "sigla": "GIN",
@@ -1270,18 +1326,18 @@
        }
       },
       {
-       "g": 12,
-       "v": 6,
+       "g": 13,
+       "v": 7,
        "n": 3,
        "p": 3,
-       "gf": 31,
+       "gf": 33,
        "gs": 25,
-       "dr": 6,
-       "fp": 920.5,
+       "dr": 8,
+       "fp": 992.5,
        "pen": 0,
-       "pt": 21,
-       "fm": 76.71,
-       "pos": 5,
+       "pt": 24,
+       "fm": 76.35,
+       "pos": 3,
        "squadra": {
         "nome": "Real Sandro CF",
         "sigla": "RSF",
@@ -1290,17 +1346,57 @@
        }
       },
       {
-       "g": 12,
+       "g": 13,
+       "v": 7,
+       "n": 3,
+       "p": 3,
+       "gf": 23,
+       "gs": 21,
+       "dr": 2,
+       "fp": 950.0,
+       "pen": 0,
+       "pt": 24,
+       "fm": 73.08,
+       "pos": 4,
+       "squadra": {
+        "nome": "SOMMO FC",
+        "sigla": "SOM",
+        "stemma": "stemmi/SOM.png",
+        "colore": "#B09050"
+       }
+      },
+      {
+       "g": 13,
+       "v": 7,
+       "n": 1,
+       "p": 5,
+       "gf": 27,
+       "gs": 16,
+       "dr": 11,
+       "fp": 958.0,
+       "pen": 0,
+       "pt": 22,
+       "fm": 73.69,
+       "pos": 5,
+       "squadra": {
+        "nome": "Standard HEGI",
+        "sigla": "STA",
+        "stemma": "stemmi/STA.png",
+        "colore": "#909050"
+       }
+      },
+      {
+       "g": 13,
        "v": 5,
        "n": 2,
-       "p": 5,
-       "gf": 29,
-       "gs": 30,
-       "dr": -1,
-       "fp": 913.0,
+       "p": 6,
+       "gf": 30,
+       "gs": 32,
+       "dr": -2,
+       "fp": 983.5,
        "pen": 0,
        "pt": 17,
-       "fm": 76.08,
+       "fm": 75.65,
        "pos": 6,
        "squadra": {
         "nome": "Union Sg",
@@ -1310,17 +1406,17 @@
        }
       },
       {
-       "g": 12,
+       "g": 13,
        "v": 4,
-       "n": 3,
+       "n": 4,
        "p": 5,
-       "gf": 18,
-       "gs": 18,
+       "gf": 19,
+       "gs": 19,
        "dr": 0,
-       "fp": 840.5,
+       "fp": 908.0,
        "pen": 0,
-       "pt": 15,
-       "fm": 70.04,
+       "pt": 16,
+       "fm": 69.85,
        "pos": 7,
        "squadra": {
         "nome": "BARÇELONARDO",
@@ -1330,17 +1426,17 @@
        }
       },
       {
-       "g": 12,
+       "g": 13,
        "v": 4,
-       "n": 3,
+       "n": 4,
        "p": 5,
-       "gf": 18,
-       "gs": 21,
+       "gf": 19,
+       "gs": 22,
        "dr": -3,
-       "fp": 834.5,
+       "fp": 905.0,
        "pen": 0,
-       "pt": 15,
-       "fm": 69.54,
+       "pt": 16,
+       "fm": 69.62,
        "pos": 8,
        "squadra": {
         "nome": "Fresencvaros",
@@ -1350,38 +1446,18 @@
        }
       },
       {
-       "g": 12,
-       "v": 3,
-       "n": 5,
-       "p": 4,
-       "gf": 11,
-       "gs": 15,
-       "dr": -4,
-       "fp": 821.5,
-       "pen": -1,
-       "pt": 13,
-       "fm": 68.46,
-       "pos": 9,
-       "squadra": {
-        "nome": "Sassuoli",
-        "sigla": "SAS",
-        "stemma": "stemmi/SAS.png",
-        "colore": "#309050"
-       }
-      },
-      {
-       "g": 12,
-       "v": 3,
+       "g": 13,
+       "v": 4,
        "n": 3,
        "p": 6,
-       "gf": 18,
+       "gf": 19,
        "gs": 20,
-       "dr": -2,
-       "fp": 842.0,
+       "dr": -1,
+       "fp": 913.0,
        "pen": -1,
-       "pt": 11,
-       "fm": 70.17,
-       "pos": 10,
+       "pt": 14,
+       "fm": 70.23,
+       "pos": 9,
        "squadra": {
         "nome": "Milan & Shiro",
         "sigla": "MIL",
@@ -1390,17 +1466,37 @@
        }
       },
       {
-       "g": 12,
+       "g": 13,
+       "v": 3,
+       "n": 5,
+       "p": 5,
+       "gf": 11,
+       "gs": 16,
+       "dr": -5,
+       "fp": 887.0,
+       "pen": -1,
+       "pt": 13,
+       "fm": 68.23,
+       "pos": 10,
+       "squadra": {
+        "nome": "Sassuoli",
+        "sigla": "SAS",
+        "stemma": "stemmi/SAS.png",
+        "colore": "#309050"
+       }
+      },
+      {
+       "g": 13,
        "v": 2,
        "n": 3,
-       "p": 7,
+       "p": 8,
        "gf": 11,
-       "gs": 17,
-       "dr": -6,
-       "fp": 821.5,
+       "gs": 20,
+       "dr": -9,
+       "fp": 884.5,
        "pen": 0,
        "pt": 9,
-       "fm": 68.46,
+       "fm": 68.04,
        "pos": 11,
        "squadra": {
         "nome": "Friskoni FC",
@@ -1410,17 +1506,17 @@
        }
       },
       {
-       "g": 12,
-       "v": 1,
+       "g": 13,
+       "v": 2,
        "n": 3,
        "p": 8,
-       "gf": 16,
-       "gs": 31,
-       "dr": -15,
-       "fp": 844.0,
+       "gf": 18,
+       "gs": 32,
+       "dr": -14,
+       "fp": 916.0,
        "pen": -1,
-       "pt": 5,
-       "fm": 70.33,
+       "pt": 8,
+       "fm": 70.46,
        "pos": 12,
        "squadra": {
         "nome": "FC Canzanella",
@@ -1803,30 +1899,13 @@
   "classifica": [
    {
     "allenatori": [
-     "Gigi"
-    ],
-    "rating": 1674.4,
-    "variazione": 174.4,
-    "partite": 16,
-    "forma": 119.4,
-    "prob_vs_media": 0.631,
-    "fascia": "Diamante",
-    "squadra": {
-     "nome": "Standard HEGI",
-     "sigla": "STA",
-     "stemma": "stemmi/STA.png",
-     "colore": "#909050"
-    }
-   },
-   {
-    "allenatori": [
      "Lispa"
     ],
-    "rating": 1657.5,
-    "variazione": 157.5,
-    "partite": 18,
-    "forma": -37.8,
-    "prob_vs_media": 0.645,
+    "rating": 1685.8,
+    "variazione": 185.8,
+    "partite": 19,
+    "forma": -45.6,
+    "prob_vs_media": 0.659,
     "fascia": "Diamante",
     "squadra": {
      "nome": "Real Sandro CF",
@@ -1839,11 +1918,11 @@
     "allenatori": [
      "Riki"
     ],
-    "rating": 1654.1,
-    "variazione": 154.1,
-    "partite": 16,
-    "forma": 147.4,
-    "prob_vs_media": 0.612,
+    "rating": 1676.3,
+    "variazione": 176.3,
+    "partite": 17,
+    "forma": 133.8,
+    "prob_vs_media": 0.627,
     "fascia": "Diamante",
     "squadra": {
      "nome": "Cardiff",
@@ -1854,13 +1933,30 @@
    },
    {
     "allenatori": [
+     "Gigi"
+    ],
+    "rating": 1650.7,
+    "variazione": 150.7,
+    "partite": 17,
+    "forma": 57.2,
+    "prob_vs_media": 0.615,
+    "fascia": "Diamante",
+    "squadra": {
+     "nome": "Standard HEGI",
+     "sigla": "STA",
+     "stemma": "stemmi/STA.png",
+     "colore": "#909050"
+    }
+   },
+   {
+    "allenatori": [
      "Edo"
     ],
-    "rating": 1622.8,
-    "variazione": 122.8,
-    "partite": 16,
-    "forma": -41.1,
-    "prob_vs_media": 0.518,
+    "rating": 1594.5,
+    "variazione": 94.5,
+    "partite": 17,
+    "forma": -52.4,
+    "prob_vs_media": 0.503,
     "fascia": "Platino",
     "squadra": {
      "nome": "SOMMO FC",
@@ -1873,11 +1969,11 @@
     "allenatori": [
      "Toni"
     ],
-    "rating": 1565.7,
-    "variazione": 65.7,
-    "partite": 16,
-    "forma": -12.9,
-    "prob_vs_media": 0.559,
+    "rating": 1589.3,
+    "variazione": 89.3,
+    "partite": 17,
+    "forma": 64.6,
+    "prob_vs_media": 0.576,
     "fascia": "Platino",
     "squadra": {
      "nome": "Gin Tony FC",
@@ -1892,9 +1988,9 @@
     ],
     "rating": 1477.7,
     "variazione": -22.3,
-    "partite": 16,
-    "forma": -73.6,
-    "prob_vs_media": 0.465,
+    "partite": 17,
+    "forma": -56.7,
+    "prob_vs_media": 0.466,
     "fascia": "Oro",
     "squadra": {
      "nome": "BARÇELONARDO",
@@ -1909,9 +2005,9 @@
     ],
     "rating": 1475.4,
     "variazione": -24.6,
-    "partite": 18,
-    "forma": -35.8,
-    "prob_vs_media": 0.495,
+    "partite": 19,
+    "forma": -30.2,
+    "prob_vs_media": 0.494,
     "fascia": "Oro",
     "squadra": {
      "nome": "Fresencvaros",
@@ -1922,13 +2018,30 @@
    },
    {
     "allenatori": [
+     "Dario"
+    ],
+    "rating": 1453.9,
+    "variazione": -46.1,
+    "partite": 17,
+    "forma": -16.3,
+    "prob_vs_media": 0.451,
+    "fascia": "Oro",
+    "squadra": {
+     "nome": "Milan & Shiro",
+     "sigla": "MIL",
+     "stemma": "stemmi/MIL.png",
+     "colore": "#B01010"
+    }
+   },
+   {
+    "allenatori": [
      "Guido"
     ],
-    "rating": 1446.4,
-    "variazione": -53.6,
-    "partite": 16,
-    "forma": 36.7,
-    "prob_vs_media": 0.418,
+    "rating": 1418.6,
+    "variazione": -81.4,
+    "partite": 17,
+    "forma": 53.1,
+    "prob_vs_media": 0.401,
     "fascia": "Argento",
     "squadra": {
      "nome": "Union Sg",
@@ -1939,30 +2052,13 @@
    },
    {
     "allenatori": [
-     "Dario"
-    ],
-    "rating": 1436.5,
-    "variazione": -63.5,
-    "partite": 16,
-    "forma": 25.3,
-    "prob_vs_media": 0.437,
-    "fascia": "Argento",
-    "squadra": {
-     "nome": "Milan & Shiro",
-     "sigla": "MIL",
-     "stemma": "stemmi/MIL.png",
-     "colore": "#B01010"
-    }
-   },
-   {
-    "allenatori": [
      "Frisko"
     ],
-    "rating": 1415.7,
-    "variazione": -84.3,
-    "partite": 16,
-    "forma": -13.3,
-    "prob_vs_media": 0.44,
+    "rating": 1393.4,
+    "variazione": -106.6,
+    "partite": 17,
+    "forma": -51.6,
+    "prob_vs_media": 0.425,
     "fascia": "Argento",
     "squadra": {
      "nome": "Friskoni FC",
@@ -1975,11 +2071,11 @@
     "allenatori": [
      "Sazo"
     ],
-    "rating": 1355.0,
-    "variazione": -145.0,
-    "partite": 14,
-    "forma": -14.8,
-    "prob_vs_media": 0.436,
+    "rating": 1337.7,
+    "variazione": -162.3,
+    "partite": 15,
+    "forma": 19.5,
+    "prob_vs_media": 0.422,
     "fascia": "Bronzo",
     "squadra": {
      "nome": "Sassuoli",
@@ -1992,11 +2088,11 @@
     "allenatori": [
      "Giacomo"
     ],
-    "rating": 1218.9,
-    "variazione": -281.1,
-    "partite": 14,
-    "forma": -99.3,
-    "prob_vs_media": 0.341,
+    "rating": 1246.7,
+    "variazione": -253.3,
+    "partite": 15,
+    "forma": -75.4,
+    "prob_vs_media": 0.356,
     "fascia": "Bronzo",
     "squadra": {
      "nome": "FC Canzanella",
@@ -2226,6 +2322,23 @@
      "Real Sandro CF": 1657.5,
      "Sassuoli": 1355.0,
      "Friskoni FC": 1415.7
+    }
+   },
+   {
+    "giornata": 15,
+    "rating": {
+     "Gin Tony FC": 1589.3,
+     "SOMMO FC": 1594.5,
+     "Fresencvaros": 1475.4,
+     "Milan & Shiro": 1453.9,
+     "Cardiff": 1676.3,
+     "BARÇELONARDO": 1477.7,
+     "Standard HEGI": 1650.7,
+     "FC Canzanella": 1246.7,
+     "Union Sg": 1418.6,
+     "Real Sandro CF": 1685.8,
+     "Sassuoli": 1337.7,
+     "Friskoni FC": 1393.4
     }
    }
   ],
@@ -3102,7 +3215,7 @@
  },
  "previsioni_stagione": {
   "simulazioni": 250000,
-  "errore_mc_max_pp": 0.099,
+  "errore_mc_max_pp": 0.1,
   "scala_f1_provvisoria": true,
   "tabelle": [
    {
@@ -3111,172 +3224,172 @@
     "mostra": false,
     "posizioni": {
      "Gin Tony FC": [
-      0.11,
-      0.1297,
-      0.1407,
-      0.1453,
-      0.1427,
-      0.1267,
-      0.0876,
-      0.056,
-      0.0329,
-      0.0177,
-      0.0083,
-      0.0025
-     ],
-     "SOMMO FC": [
-      0.147,
-      0.1499,
-      0.1499,
-      0.1449,
-      0.1328,
-      0.1116,
-      0.0739,
-      0.0443,
-      0.0255,
-      0.0134,
-      0.0055,
+      0.1213,
+      0.1512,
+      0.1609,
+      0.1566,
+      0.1388,
+      0.1108,
+      0.0732,
+      0.044,
+      0.0246,
+      0.0122,
+      0.005,
       0.0014
      ],
+     "SOMMO FC": [
+      0.0836,
+      0.1207,
+      0.14,
+      0.1496,
+      0.1492,
+      0.1315,
+      0.0935,
+      0.0625,
+      0.0373,
+      0.0205,
+      0.0089,
+      0.0026
+     ],
      "Fresencvaros": [
-      0.0072,
-      0.0165,
-      0.0287,
-      0.0452,
-      0.069,
-      0.101,
+      0.0062,
+      0.0167,
+      0.031,
+      0.0497,
+      0.0738,
+      0.1065,
       0.1428,
-      0.1535,
-      0.1453,
-      0.1283,
-      0.1015,
-      0.0611
+      0.1521,
+      0.1439,
+      0.1259,
+      0.0952,
+      0.0564
      ],
      "Milan & Shiro": [
-      0.0025,
-      0.0071,
-      0.0138,
-      0.0249,
-      0.0427,
-      0.0694,
-      0.1083,
-      0.1388,
-      0.1562,
-      0.1594,
-      0.1514,
-      0.1254
+      0.0039,
+      0.0108,
+      0.0221,
+      0.0376,
+      0.0597,
+      0.0904,
+      0.1292,
+      0.151,
+      0.1527,
+      0.1401,
+      0.1199,
+      0.0826
      ],
      "Cardiff": [
-      0.2461,
-      0.1951,
-      0.1604,
-      0.1334,
-      0.1039,
-      0.0728,
-      0.0437,
-      0.0241,
-      0.012,
-      0.0058,
+      0.3578,
+      0.2255,
+      0.1541,
+      0.1065,
+      0.0699,
+      0.0435,
+      0.0231,
+      0.0113,
+      0.0052,
       0.0022,
-      0.0005
+      0.0006,
+      0.0001
      ],
      "BARÇELONARDO": [
-      0.0051,
-      0.0112,
-      0.0214,
-      0.0346,
-      0.055,
-      0.0845,
-      0.1252,
-      0.1502,
-      0.1577,
-      0.1482,
-      0.125,
-      0.0819
+      0.0035,
+      0.0095,
+      0.0187,
+      0.0332,
+      0.0525,
+      0.0808,
+      0.1189,
+      0.1469,
+      0.1603,
+      0.1562,
+      0.1328,
+      0.0868
      ],
      "Standard HEGI": [
-      0.1469,
-      0.1528,
-      0.1526,
-      0.1455,
-      0.1312,
-      0.1072,
-      0.0724,
-      0.0445,
-      0.0257,
-      0.0135,
-      0.006,
-      0.0017
+      0.0815,
+      0.1198,
+      0.1438,
+      0.1525,
+      0.15,
+      0.1282,
+      0.0918,
+      0.0609,
+      0.0373,
+      0.0212,
+      0.0099,
+      0.0032
      ],
      "FC Canzanella": [
-      0.0005,
-      0.0016,
-      0.0038,
-      0.0081,
-      0.0159,
-      0.0293,
-      0.0523,
-      0.0822,
-      0.1152,
-      0.1533,
-      0.211,
-      0.3269
+      0.0006,
+      0.0028,
+      0.0071,
+      0.0134,
+      0.026,
+      0.0451,
+      0.0755,
+      0.1063,
+      0.1391,
+      0.1683,
+      0.2016,
+      0.2142
      ],
      "Union Sg": [
-      0.1138,
-      0.1385,
-      0.1473,
-      0.1464,
-      0.1375,
-      0.1177,
-      0.0814,
-      0.0531,
-      0.0322,
-      0.0188,
-      0.0096,
-      0.0036
+      0.0743,
+      0.1158,
+      0.1428,
+      0.1514,
+      0.1462,
+      0.1278,
+      0.0941,
+      0.0636,
+      0.0419,
+      0.0242,
+      0.0128,
+      0.0051
      ],
      "Real Sandro CF": [
-      0.2169,
-      0.1873,
-      0.1611,
-      0.1357,
-      0.1082,
-      0.0798,
-      0.0507,
-      0.0301,
-      0.0169,
-      0.0086,
-      0.0038,
-      0.001
+      0.2654,
+      0.2218,
+      0.1673,
+      0.1253,
+      0.0893,
+      0.0592,
+      0.0348,
+      0.0194,
+      0.0103,
+      0.0048,
+      0.0018,
+      0.0005
      ],
      "Sassuoli": [
-      0.003,
-      0.0077,
-      0.0146,
-      0.0249,
-      0.041,
-      0.0657,
-      0.1026,
-      0.135,
-      0.1556,
-      0.1686,
-      0.16,
-      0.1214
+      0.0014,
+      0.0043,
+      0.0093,
+      0.0176,
+      0.0316,
+      0.0522,
+      0.0809,
+      0.1148,
+      0.1475,
+      0.1766,
+      0.1931,
+      0.1706
      ],
      "Friskoni FC": [
-      0.001,
-      0.0028,
-      0.0057,
-      0.0112,
-      0.0201,
-      0.0344,
-      0.0592,
-      0.0882,
-      0.1247,
-      0.1644,
-      0.2158,
-      0.2726
+      0.0003,
+      0.0012,
+      0.0029,
+      0.0067,
+      0.013,
+      0.0238,
+      0.0422,
+      0.0671,
+      0.1,
+      0.1478,
+      0.2185,
+      0.3764
      ]
     },
     "possibili": {
@@ -3453,72 +3566,72 @@
     "anticipo": [],
     "percentuali": {
      "Gin Tony FC": [
+      12,
+      15,
+      16,
+      16,
+      14,
       11,
-      13,
-      14,
-      14,
-      14,
-      13,
-      9,
-      6,
-      3,
+      7,
+      5,
       2,
+      1,
       1,
       0
      ],
      "SOMMO FC": [
-      15,
-      15,
+      8,
+      12,
+      14,
       15,
       15,
       13,
-      11,
-      7,
+      10,
+      6,
       4,
-      3,
-      1,
+      2,
       1,
       0
      ],
      "Fresencvaros": [
       1,
-      1,
+      2,
       3,
       5,
       7,
-      10,
+      11,
       14,
       15,
-      15,
-      13,
+      14,
+      12,
       10,
       6
      ],
      "Milan & Shiro": [
-      0,
       1,
       1,
-      3,
+      2,
       4,
-      7,
-      11,
+      6,
+      9,
+      13,
+      15,
+      15,
       14,
-      15,
-      16,
-      15,
-      13
+      12,
+      8
      ],
      "Cardiff": [
-      25,
-      20,
-      16,
-      13,
-      10,
+      36,
+      23,
+      15,
+      11,
       7,
-      5,
+      4,
       2,
       1,
       1,
+      0,
       0,
       0
      ],
@@ -3526,169 +3639,169 @@
       0,
       1,
       2,
-      4,
-      6,
+      3,
+      5,
       8,
-      13,
+      12,
       15,
       16,
-      15,
-      12,
-      8
+      16,
+      13,
+      9
      ],
      "Standard HEGI": [
-      15,
+      8,
+      12,
       15,
       15,
       15,
       13,
-      11,
-      7,
-      5,
+      9,
+      6,
+      4,
       2,
-      1,
       1,
       0
      ],
      "FC Canzanella": [
       0,
       0,
-      0,
       1,
-      2,
+      1,
       3,
-      5,
+      4,
       8,
-      12,
-      15,
-      21,
-      33
-     ],
-     "Union Sg": [
       11,
       14,
-      15,
-      14,
-      14,
+      17,
+      20,
+      21
+     ],
+     "Union Sg": [
+      7,
       12,
-      8,
-      5,
+      14,
+      15,
+      15,
+      13,
+      9,
+      6,
+      4,
       3,
-      2,
       1,
       1
      ],
      "Real Sandro CF": [
+      27,
       22,
-      19,
-      16,
-      13,
-      11,
-      8,
-      5,
-      3,
+      17,
+      12,
+      9,
+      6,
+      4,
       2,
       1,
+      0,
       0,
       0
      ],
      "Sassuoli": [
       0,
+      0,
       1,
       2,
-      2,
-      4,
-      7,
-      10,
-      14,
+      3,
+      5,
+      8,
+      12,
       15,
-      17,
-      16,
-      12
+      18,
+      19,
+      17
      ],
      "Friskoni FC": [
       0,
       0,
+      0,
       1,
       1,
-      2,
       3,
+      4,
       6,
-      9,
-      13,
-      16,
+      10,
+      15,
       22,
-      27
+      38
      ]
     },
     "testo": {
      "Gin Tony FC": [
+      "12",
+      "15",
+      "16",
+      "16",
+      "14",
       "11",
-      "13",
-      "14",
-      "14",
-      "14",
-      "13",
-      "9",
-      "6",
-      "3",
+      "7",
+      "5",
       "2",
+      "1",
       "1",
       "<1"
      ],
      "SOMMO FC": [
-      "15",
-      "15",
+      "8",
+      "12",
+      "14",
       "15",
       "15",
       "13",
-      "11",
-      "7",
+      "10",
+      "6",
       "4",
-      "3",
-      "1",
+      "2",
       "1",
       "<1"
      ],
      "Fresencvaros": [
       "1",
-      "1",
+      "2",
       "3",
       "5",
-      "7",
-      "10",
-      "14",
-      "15",
-      "15",
-      "13",
-      "10",
-      "6"
-     ],
-     "Milan & Shiro": [
-      "<1",
-      "1",
-      "1",
-      "3",
-      "4",
       "7",
       "11",
       "14",
       "15",
-      "16",
+      "14",
+      "12",
+      "10",
+      "6"
+     ],
+     "Milan & Shiro": [
+      "1",
+      "1",
+      "2",
+      "4",
+      "6",
+      "9",
+      "13",
       "15",
-      "13"
+      "15",
+      "14",
+      "12",
+      "8"
      ],
      "Cardiff": [
-      "25",
-      "20",
-      "16",
-      "13",
-      "10",
+      "36",
+      "23",
+      "15",
+      "11",
       "7",
-      "5",
+      "4",
       "2",
       "1",
       "1",
+      "<1",
       "<1",
       "<1"
      ],
@@ -3696,242 +3809,110 @@
       "<1",
       "1",
       "2",
-      "4",
-      "6",
+      "3",
+      "5",
       "8",
-      "13",
+      "12",
       "15",
       "16",
-      "15",
-      "12",
-      "8"
+      "16",
+      "13",
+      "9"
      ],
      "Standard HEGI": [
-      "15",
+      "8",
+      "12",
       "15",
       "15",
       "15",
       "13",
-      "11",
-      "7",
-      "5",
+      "9",
+      "6",
+      "4",
       "2",
-      "1",
       "1",
       "<1"
      ],
      "FC Canzanella": [
       "<1",
       "<1",
-      "<1",
       "1",
-      "2",
+      "1",
       "3",
-      "5",
+      "4",
       "8",
-      "12",
-      "15",
-      "21",
-      "33"
-     ],
-     "Union Sg": [
       "11",
       "14",
-      "15",
-      "14",
-      "14",
+      "17",
+      "20",
+      "21"
+     ],
+     "Union Sg": [
+      "7",
       "12",
-      "8",
-      "5",
+      "14",
+      "15",
+      "15",
+      "13",
+      "9",
+      "6",
+      "4",
       "3",
-      "2",
       "1",
       "1"
      ],
      "Real Sandro CF": [
+      "27",
       "22",
-      "19",
-      "16",
-      "13",
-      "11",
-      "8",
-      "5",
-      "3",
+      "17",
+      "12",
+      "9",
+      "6",
+      "4",
       "2",
       "1",
+      "<1",
       "<1",
       "<1"
      ],
      "Sassuoli": [
       "<1",
+      "<1",
       "1",
       "2",
-      "2",
-      "4",
-      "7",
-      "10",
-      "14",
+      "3",
+      "5",
+      "8",
+      "12",
       "15",
-      "17",
-      "16",
-      "12"
+      "18",
+      "19",
+      "17"
      ],
      "Friskoni FC": [
       "<1",
       "<1",
+      "<1",
       "1",
       "1",
-      "2",
       "3",
+      "4",
       "6",
-      "9",
-      "13",
-      "16",
+      "10",
+      "15",
       "22",
-      "27"
+      "38"
      ]
     },
     "aggregati": {
      "Gin Tony FC": [
       [
        "🥇 Vittoria",
-       "11"
+       "12"
       ],
       [
        "🏅 Podio (1ª-3ª)",
-       "38"
-      ],
-      [
-       "⭐ Champions (prime 8)",
-       "94"
-      ],
-      [
-       "🛟 Salvezza (prime 10)",
-       "99"
-      ],
-      [
-       "💸 Penale (11ª-12ª)",
-       "1"
-      ]
-     ],
-     "SOMMO FC": [
-      [
-       "🥇 Vittoria",
-       "15"
-      ],
-      [
-       "🏅 Podio (1ª-3ª)",
-       "45"
-      ],
-      [
-       "⭐ Champions (prime 8)",
-       "95"
-      ],
-      [
-       "🛟 Salvezza (prime 10)",
-       "99"
-      ],
-      [
-       "💸 Penale (11ª-12ª)",
-       "1"
-      ]
-     ],
-     "Fresencvaros": [
-      [
-       "🥇 Vittoria",
-       "1"
-      ],
-      [
-       "🏅 Podio (1ª-3ª)",
-       "5"
-      ],
-      [
-       "⭐ Champions (prime 8)",
-       "56"
-      ],
-      [
-       "🛟 Salvezza (prime 10)",
-       "84"
-      ],
-      [
-       "💸 Penale (11ª-12ª)",
-       "16"
-      ]
-     ],
-     "Milan & Shiro": [
-      [
-       "🥇 Vittoria",
-       "<1"
-      ],
-      [
-       "🏅 Podio (1ª-3ª)",
-       "2"
-      ],
-      [
-       "⭐ Champions (prime 8)",
-       "41"
-      ],
-      [
-       "🛟 Salvezza (prime 10)",
-       "72"
-      ],
-      [
-       "💸 Penale (11ª-12ª)",
-       "28"
-      ]
-     ],
-     "Cardiff": [
-      [
-       "🥇 Vittoria",
-       "25"
-      ],
-      [
-       "🏅 Podio (1ª-3ª)",
-       "61"
-      ],
-      [
-       "⭐ Champions (prime 8)",
-       "98"
-      ],
-      [
-       "🛟 Salvezza (prime 10)",
-       ">99"
-      ],
-      [
-       "💸 Penale (11ª-12ª)",
-       "<1"
-      ]
-     ],
-     "BARÇELONARDO": [
-      [
-       "🥇 Vittoria",
-       "<1"
-      ],
-      [
-       "🏅 Podio (1ª-3ª)",
-       "3"
-      ],
-      [
-       "⭐ Champions (prime 8)",
-       "49"
-      ],
-      [
-       "🛟 Salvezza (prime 10)",
-       "80"
-      ],
-      [
-       "💸 Penale (11ª-12ª)",
-       "20"
-      ]
-     ],
-     "Standard HEGI": [
-      [
-       "🥇 Vittoria",
-       "15"
-      ],
-      [
-       "🏅 Podio (1ª-3ª)",
-       "45"
+       "43"
       ],
       [
        "⭐ Champions (prime 8)",
@@ -3946,6 +3927,138 @@
        "1"
       ]
      ],
+     "SOMMO FC": [
+      [
+       "🥇 Vittoria",
+       "8"
+      ],
+      [
+       "🏅 Podio (1ª-3ª)",
+       "34"
+      ],
+      [
+       "⭐ Champions (prime 8)",
+       "93"
+      ],
+      [
+       "🛟 Salvezza (prime 10)",
+       "99"
+      ],
+      [
+       "💸 Penale (11ª-12ª)",
+       "1"
+      ]
+     ],
+     "Fresencvaros": [
+      [
+       "🥇 Vittoria",
+       "1"
+      ],
+      [
+       "🏅 Podio (1ª-3ª)",
+       "6"
+      ],
+      [
+       "⭐ Champions (prime 8)",
+       "58"
+      ],
+      [
+       "🛟 Salvezza (prime 10)",
+       "84"
+      ],
+      [
+       "💸 Penale (11ª-12ª)",
+       "16"
+      ]
+     ],
+     "Milan & Shiro": [
+      [
+       "🥇 Vittoria",
+       "1"
+      ],
+      [
+       "🏅 Podio (1ª-3ª)",
+       "4"
+      ],
+      [
+       "⭐ Champions (prime 8)",
+       "51"
+      ],
+      [
+       "🛟 Salvezza (prime 10)",
+       "80"
+      ],
+      [
+       "💸 Penale (11ª-12ª)",
+       "20"
+      ]
+     ],
+     "Cardiff": [
+      [
+       "🥇 Vittoria",
+       "36"
+      ],
+      [
+       "🏅 Podio (1ª-3ª)",
+       "74"
+      ],
+      [
+       "⭐ Champions (prime 8)",
+       "99"
+      ],
+      [
+       "🛟 Salvezza (prime 10)",
+       ">99"
+      ],
+      [
+       "💸 Penale (11ª-12ª)",
+       "<1"
+      ]
+     ],
+     "BARÇELONARDO": [
+      [
+       "🥇 Vittoria",
+       "<1"
+      ],
+      [
+       "🏅 Podio (1ª-3ª)",
+       "3"
+      ],
+      [
+       "⭐ Champions (prime 8)",
+       "46"
+      ],
+      [
+       "🛟 Salvezza (prime 10)",
+       "78"
+      ],
+      [
+       "💸 Penale (11ª-12ª)",
+       "22"
+      ]
+     ],
+     "Standard HEGI": [
+      [
+       "🥇 Vittoria",
+       "8"
+      ],
+      [
+       "🏅 Podio (1ª-3ª)",
+       "35"
+      ],
+      [
+       "⭐ Champions (prime 8)",
+       "93"
+      ],
+      [
+       "🛟 Salvezza (prime 10)",
+       "99"
+      ],
+      [
+       "💸 Penale (11ª-12ª)",
+       "1"
+      ]
+     ],
      "FC Canzanella": [
       [
        "🥇 Vittoria",
@@ -3953,33 +4066,33 @@
       ],
       [
        "🏅 Podio (1ª-3ª)",
-       "<1"
+       "1"
       ],
       [
        "⭐ Champions (prime 8)",
-       "19"
+       "28"
       ],
       [
        "🛟 Salvezza (prime 10)",
-       "46"
+       "59"
       ],
       [
        "💸 Penale (11ª-12ª)",
-       "54"
+       "41"
       ]
      ],
      "Union Sg": [
       [
        "🥇 Vittoria",
-       "11"
+       "7"
       ],
       [
        "🏅 Podio (1ª-3ª)",
-       "40"
+       "33"
       ],
       [
        "⭐ Champions (prime 8)",
-       "93"
+       "91"
       ],
       [
        "🛟 Salvezza (prime 10)",
@@ -3993,15 +4106,15 @@
      "Real Sandro CF": [
       [
        "🥇 Vittoria",
-       "22"
+       "27"
       ],
       [
        "🏅 Podio (1ª-3ª)",
-       "57"
+       "66"
       ],
       [
        "⭐ Champions (prime 8)",
-       "97"
+       "99"
       ],
       [
        "🛟 Salvezza (prime 10)",
@@ -4019,19 +4132,19 @@
       ],
       [
        "🏅 Podio (1ª-3ª)",
-       "3"
+       "1"
       ],
       [
        "⭐ Champions (prime 8)",
-       "40"
+       "31"
       ],
       [
        "🛟 Salvezza (prime 10)",
-       "72"
+       "64"
       ],
       [
        "💸 Penale (11ª-12ª)",
-       "28"
+       "36"
       ]
      ],
      "Friskoni FC": [
@@ -4041,19 +4154,19 @@
       ],
       [
        "🏅 Podio (1ª-3ª)",
-       "1"
+       "<1"
       ],
       [
        "⭐ Champions (prime 8)",
-       "22"
+       "15"
       ],
       [
        "🛟 Salvezza (prime 10)",
-       "51"
+       "40"
       ],
       [
        "💸 Penale (11ª-12ª)",
-       "49"
+       "60"
       ]
      ]
     }
@@ -4064,39 +4177,39 @@
     "mostra": true,
     "posizioni": {
      "Gin Tony FC": [
-      0.2109,
-      0.6034,
-      0.1549,
-      0.0293,
-      0.0016
+      0.1971,
+      0.6154,
+      0.1583,
+      0.0277,
+      0.0015
      ],
      "BARÇELONARDO": [
-      0.0001,
-      0.0068,
-      0.0737,
-      0.2066,
-      0.7128
+      0.0,
+      0.0072,
+      0.0749,
+      0.211,
+      0.707
      ],
      "Union Sg": [
-      0.0098,
-      0.1346,
-      0.4828,
-      0.271,
-      0.1017
+      0.0092,
+      0.1403,
+      0.4922,
+      0.2614,
+      0.0969
      ],
      "Real Sandro CF": [
-      0.7754,
-      0.2031,
-      0.0204,
-      0.0011,
+      0.7905,
+      0.1904,
+      0.0183,
+      0.0009,
       0.0
      ],
      "Friskoni FC": [
-      0.0038,
-      0.0521,
-      0.2682,
-      0.492,
-      0.1839
+      0.0032,
+      0.0467,
+      0.2564,
+      0.4991,
+      0.1946
      ]
     },
     "possibili": {
@@ -4138,11 +4251,11 @@
     "extra": {
      "etichetta": "Semifinali",
      "valori": {
-      "Gin Tony FC": 0.8142,
-      "BARÇELONARDO": 0.0069,
-      "Union Sg": 0.1444,
-      "Real Sandro CF": 0.9785,
-      "Friskoni FC": 0.0559
+      "Gin Tony FC": 0.8125,
+      "BARÇELONARDO": 0.0072,
+      "Union Sg": 0.1495,
+      "Real Sandro CF": 0.9809,
+      "Friskoni FC": 0.05
      },
      "percentuali": {
       "Gin Tony FC": 81,
@@ -4212,8 +4325,8 @@
     "qualificate": 2,
     "percentuali": {
      "Gin Tony FC": [
-      21,
-      60,
+      20,
+      61,
       16,
       3,
       0
@@ -4228,13 +4341,13 @@
      "Union Sg": [
       1,
       14,
-      48,
-      27,
+      49,
+      26,
       10
      ],
      "Real Sandro CF": [
-      78,
-      20,
+      79,
+      19,
       2,
       0,
       0
@@ -4242,15 +4355,15 @@
      "Friskoni FC": [
       0,
       5,
-      27,
-      49,
+      26,
+      50,
       19
      ]
     },
     "testo": {
      "Gin Tony FC": [
-      "21",
-      "60",
+      "20",
+      "61",
       "16",
       "3",
       "<1"
@@ -4265,13 +4378,13 @@
      "Union Sg": [
       "1",
       "14",
-      "48",
-      "27",
+      "49",
+      "26",
       "10"
      ],
      "Real Sandro CF": [
-      "78",
-      "20",
+      "79",
+      "19",
       "2",
       "<1",
       "✕"
@@ -4279,8 +4392,8 @@
      "Friskoni FC": [
       "<1",
       "5",
-      "27",
-      "49",
+      "26",
+      "50",
       "19"
      ]
     }
@@ -4291,39 +4404,39 @@
     "mostra": true,
     "posizioni": {
      "SOMMO FC": [
-      0.0282,
-      0.101,
-      0.2057,
-      0.3502,
-      0.3149
+      0.0209,
+      0.0883,
+      0.1907,
+      0.3493,
+      0.3508
      ],
      "Fresencvaros": [
-      0.1146,
-      0.2293,
-      0.327,
-      0.2305,
-      0.0986
+      0.1155,
+      0.2487,
+      0.3307,
+      0.2153,
+      0.0898
      ],
      "Milan & Shiro": [
-      0.0118,
-      0.052,
-      0.1289,
-      0.2654,
-      0.5419
+      0.0115,
+      0.0575,
+      0.135,
+      0.2836,
+      0.5124
      ],
      "Cardiff": [
-      0.5694,
-      0.2661,
-      0.117,
-      0.0397,
-      0.0078
+      0.6192,
+      0.2437,
+      0.1001,
+      0.0311,
+      0.0059
      ],
      "Standard HEGI": [
-      0.276,
-      0.3516,
-      0.2215,
-      0.1142,
-      0.0367
+      0.2328,
+      0.3617,
+      0.2436,
+      0.1207,
+      0.0412
      ]
     },
     "possibili": {
@@ -4366,25 +4479,25 @@
     "extra": {
      "etichetta": "Semifinali",
      "valori": {
-      "SOMMO FC": 0.1292,
-      "Fresencvaros": 0.3438,
-      "Milan & Shiro": 0.0638,
-      "Cardiff": 0.8355,
-      "Standard HEGI": 0.6276
+      "SOMMO FC": 0.1092,
+      "Fresencvaros": 0.3643,
+      "Milan & Shiro": 0.0691,
+      "Cardiff": 0.8629,
+      "Standard HEGI": 0.5946
      },
      "percentuali": {
-      "SOMMO FC": 13,
-      "Fresencvaros": 34,
-      "Milan & Shiro": 6,
-      "Cardiff": 84,
-      "Standard HEGI": 63
+      "SOMMO FC": 11,
+      "Fresencvaros": 36,
+      "Milan & Shiro": 7,
+      "Cardiff": 86,
+      "Standard HEGI": 60
      },
      "testo": {
-      "SOMMO FC": "13",
-      "Fresencvaros": "34",
-      "Milan & Shiro": "6",
-      "Cardiff": "84",
-      "Standard HEGI": "63"
+      "SOMMO FC": "11",
+      "Fresencvaros": "36",
+      "Milan & Shiro": "7",
+      "Cardiff": "86",
+      "Standard HEGI": "60"
      }
     },
     "anticipo": [
@@ -4438,75 +4551,75 @@
     "qualificate": 2,
     "percentuali": {
      "SOMMO FC": [
-      3,
-      10,
-      21,
+      2,
+      9,
+      19,
       35,
-      31
+      35
      ],
      "Fresencvaros": [
       11,
-      23,
+      25,
       33,
-      23,
-      10
+      22,
+      9
      ],
      "Milan & Shiro": [
       1,
-      5,
-      13,
-      27,
-      54
+      6,
+      14,
+      28,
+      51
      ],
      "Cardiff": [
-      57,
-      27,
-      11,
-      4,
+      62,
+      24,
+      10,
+      3,
       1
      ],
      "Standard HEGI": [
-      28,
-      35,
-      22,
-      11,
+      24,
+      36,
+      24,
+      12,
       4
      ]
     },
     "testo": {
      "SOMMO FC": [
-      "3",
-      "10",
-      "21",
+      "2",
+      "9",
+      "19",
       "35",
-      "31"
+      "35"
      ],
      "Fresencvaros": [
       "11",
-      "23",
+      "25",
       "33",
-      "23",
-      "10"
+      "22",
+      "9"
      ],
      "Milan & Shiro": [
       "1",
-      "5",
-      "13",
-      "27",
-      "54"
+      "6",
+      "14",
+      "28",
+      "51"
      ],
      "Cardiff": [
-      "57",
-      "27",
-      "11",
-      "4",
+      "62",
+      "24",
+      "10",
+      "3",
       "1"
      ],
      "Standard HEGI": [
-      "28",
-      "35",
-      "22",
-      "11",
+      "24",
+      "36",
+      "24",
+      "12",
       "4"
      ]
     }
@@ -4517,172 +4630,172 @@
     "mostra": false,
     "posizioni": {
      "Gin Tony FC": [
-      0.0903,
-      0.0988,
-      0.1023,
-      0.102,
-      0.0987,
-      0.0965,
-      0.0887,
-      0.0828,
-      0.0745,
-      0.066,
-      0.0555,
-      0.0439
+      0.0803,
+      0.0928,
+      0.0982,
+      0.1,
+      0.1004,
+      0.0957,
+      0.0911,
+      0.0847,
+      0.0786,
+      0.07,
+      0.0604,
+      0.0477
      ],
      "SOMMO FC": [
-      0.0907,
-      0.0995,
-      0.1019,
-      0.1022,
-      0.1007,
-      0.0947,
-      0.0884,
-      0.0815,
-      0.0741,
-      0.066,
-      0.0558,
-      0.0444
+      0.0692,
+      0.0832,
+      0.092,
+      0.0967,
+      0.0978,
+      0.096,
+      0.0942,
+      0.0902,
+      0.0842,
+      0.0756,
+      0.0667,
+      0.0542
      ],
      "Fresencvaros": [
-      0.0318,
-      0.0453,
-      0.0559,
-      0.0654,
-      0.0754,
-      0.0849,
-      0.0925,
-      0.0984,
-      0.1055,
-      0.1112,
-      0.1153,
-      0.1184
+      0.0374,
+      0.05,
+      0.0614,
+      0.0712,
+      0.08,
+      0.0876,
+      0.0939,
+      0.0986,
+      0.1017,
+      0.1058,
+      0.1077,
+      0.1049
      ],
      "Milan & Shiro": [
-      0.0314,
-      0.0451,
-      0.0559,
-      0.0657,
-      0.0754,
-      0.085,
-      0.0934,
-      0.101,
-      0.1066,
-      0.1106,
-      0.1153,
-      0.1148
+      0.0355,
+      0.0495,
+      0.0617,
+      0.0708,
+      0.0806,
+      0.088,
+      0.0957,
+      0.1006,
+      0.1033,
+      0.1063,
+      0.1057,
+      0.1023
      ],
      "Cardiff": [
-      0.1397,
-      0.1313,
-      0.1229,
-      0.1098,
-      0.0991,
-      0.0877,
-      0.0779,
-      0.0664,
-      0.0562,
-      0.0469,
-      0.0366,
-      0.0256
+      0.1842,
+      0.1529,
+      0.1311,
+      0.109,
+      0.0945,
+      0.0808,
+      0.0662,
+      0.056,
+      0.0445,
+      0.0356,
+      0.0276,
+      0.0177
      ],
      "BARÇELONARDO": [
-      0.0241,
-      0.0353,
-      0.0453,
-      0.0554,
-      0.0653,
-      0.0749,
-      0.0856,
-      0.0977,
-      0.1095,
-      0.1203,
-      0.1352,
-      0.1513
+      0.0232,
+      0.0343,
+      0.0448,
+      0.0542,
+      0.0652,
+      0.0763,
+      0.087,
+      0.0975,
+      0.109,
+      0.1224,
+      0.1347,
+      0.1514
      ],
      "Standard HEGI": [
-      0.1191,
-      0.119,
-      0.1128,
-      0.1081,
-      0.0993,
-      0.0909,
-      0.0819,
-      0.0728,
-      0.0637,
-      0.0544,
-      0.0448,
-      0.0332
+      0.0954,
+      0.1046,
+      0.1069,
+      0.1062,
+      0.1004,
+      0.0952,
+      0.087,
+      0.0793,
+      0.072,
+      0.0619,
+      0.0521,
+      0.0389
      ],
      "FC Canzanella": [
-      0.0329,
-      0.0452,
-      0.0578,
-      0.0679,
-      0.0763,
-      0.0863,
-      0.094,
-      0.1009,
-      0.107,
-      0.1106,
-      0.1116,
-      0.1096
+      0.0369,
+      0.0527,
+      0.0634,
+      0.075,
+      0.0835,
+      0.0913,
+      0.0978,
+      0.1005,
+      0.1042,
+      0.1042,
+      0.1004,
+      0.0903
      ],
      "Union Sg": [
-      0.1978,
-      0.1586,
-      0.1311,
-      0.1089,
-      0.0915,
-      0.0769,
-      0.0646,
+      0.1953,
+      0.1602,
+      0.1322,
+      0.111,
+      0.0913,
+      0.0767,
+      0.063,
       0.0527,
-      0.0428,
-      0.0329,
-      0.0255,
-      0.0168
+      0.0427,
+      0.0338,
+      0.0249,
+      0.0161
      ],
      "Real Sandro CF": [
-      0.1958,
-      0.1552,
-      0.1289,
-      0.1094,
-      0.0924,
-      0.076,
-      0.0646,
-      0.0536,
-      0.0443,
-      0.0352,
-      0.0265,
-      0.0181
+      0.2048,
+      0.1612,
+      0.1318,
+      0.1081,
+      0.0896,
+      0.0748,
+      0.0622,
+      0.0514,
+      0.0423,
+      0.0325,
+      0.0252,
+      0.016
      ],
      "Sassuoli": [
-      0.0227,
-      0.0334,
-      0.0429,
-      0.0536,
-      0.0644,
-      0.0749,
-      0.0856,
-      0.0972,
-      0.1086,
-      0.1241,
-      0.1375,
-      0.155
+      0.0199,
+      0.0308,
+      0.0406,
+      0.0515,
+      0.0613,
+      0.0721,
+      0.0846,
+      0.0961,
+      0.1097,
+      0.1256,
+      0.1431,
+      0.1648
      ],
      "Friskoni FC": [
-      0.0237,
-      0.0335,
-      0.0423,
-      0.0516,
-      0.0616,
-      0.0714,
-      0.0827,
-      0.095,
-      0.1072,
-      0.1217,
-      0.1404,
-      0.1688
+      0.0178,
+      0.0278,
+      0.0358,
+      0.0463,
+      0.0556,
+      0.0656,
+      0.0774,
+      0.0925,
+      0.1077,
+      0.1263,
+      0.1516,
+      0.1957
      ]
     },
     "possibili": {
@@ -4858,68 +4971,69 @@
     "extra": {
      "etichetta": "Finale",
      "valori": {
-      "Gin Tony FC": 0.1891,
-      "SOMMO FC": 0.1901,
-      "Fresencvaros": 0.0771,
-      "Milan & Shiro": 0.0764,
-      "Cardiff": 0.2711,
-      "BARÇELONARDO": 0.0594,
-      "Standard HEGI": 0.2381,
-      "FC Canzanella": 0.0781,
-      "Union Sg": 0.3564,
-      "Real Sandro CF": 0.351,
-      "Sassuoli": 0.056,
-      "Friskoni FC": 0.0572
+      "Gin Tony FC": 0.1732,
+      "SOMMO FC": 0.1524,
+      "Fresencvaros": 0.0874,
+      "Milan & Shiro": 0.085,
+      "Cardiff": 0.3371,
+      "BARÇELONARDO": 0.0575,
+      "Standard HEGI": 0.2,
+      "FC Canzanella": 0.0896,
+      "Union Sg": 0.3556,
+      "Real Sandro CF": 0.366,
+      "Sassuoli": 0.0507,
+      "Friskoni FC": 0.0456
      },
      "percentuali": {
-      "Gin Tony FC": 19,
-      "SOMMO FC": 19,
-      "Fresencvaros": 8,
-      "Milan & Shiro": 7,
-      "Cardiff": 27,
+      "Gin Tony FC": 17,
+      "SOMMO FC": 15,
+      "Fresencvaros": 9,
+      "Milan & Shiro": 9,
+      "Cardiff": 33,
       "BARÇELONARDO": 6,
-      "Standard HEGI": 24,
-      "FC Canzanella": 7,
+      "Standard HEGI": 20,
+      "FC Canzanella": 9,
       "Union Sg": 36,
-      "Real Sandro CF": 35,
-      "Sassuoli": 6,
-      "Friskoni FC": 6
+      "Real Sandro CF": 36,
+      "Sassuoli": 5,
+      "Friskoni FC": 5
      },
      "testo": {
-      "Gin Tony FC": "19",
-      "SOMMO FC": "19",
-      "Fresencvaros": "8",
-      "Milan & Shiro": "7",
-      "Cardiff": "27",
+      "Gin Tony FC": "17",
+      "SOMMO FC": "15",
+      "Fresencvaros": "9",
+      "Milan & Shiro": "9",
+      "Cardiff": "33",
       "BARÇELONARDO": "6",
-      "Standard HEGI": "24",
-      "FC Canzanella": "7",
+      "Standard HEGI": "20",
+      "FC Canzanella": "9",
       "Union Sg": "36",
-      "Real Sandro CF": "35",
-      "Sassuoli": "6",
-      "Friskoni FC": "6"
+      "Real Sandro CF": "36",
+      "Sassuoli": "5",
+      "Friskoni FC": "5"
      }
     },
     "anticipo": [],
     "qualificate": null,
     "percentuali": {
      "Gin Tony FC": [
+      8,
       9,
-      10,
       10,
       10,
       10,
       10,
       9,
       8,
-      7,
+      8,
       7,
       6,
-      4
+      5
      ],
      "SOMMO FC": [
+      7,
+      8,
       9,
-      10,
       10,
       10,
       10,
@@ -4928,57 +5042,56 @@
       8,
       8,
       7,
-      6,
-      4
+      5
      ],
      "Fresencvaros": [
-      3,
+      4,
       5,
       6,
-      6,
-      8,
+      7,
       8,
       9,
+      9,
+      10,
       10,
       11,
       11,
-      11,
-      12
+      10
      ],
      "Milan & Shiro": [
-      3,
       4,
+      5,
       6,
       7,
       8,
-      8,
       9,
       10,
+      10,
+      10,
       11,
-      11,
-      11,
-      12
+      10,
+      10
      ],
      "Cardiff": [
-      14,
+      18,
+      15,
       13,
-      12,
       11,
       10,
-      9,
       8,
-      7,
-      5,
+      6,
+      6,
       5,
       3,
-      3
+      3,
+      2
      ],
      "BARÇELONARDO": [
       2,
       4,
       5,
-      6,
-      6,
+      5,
+      7,
       7,
       9,
       10,
@@ -4988,32 +5101,32 @@
       15
      ],
      "Standard HEGI": [
-      12,
-      12,
+      9,
+      11,
       11,
       11,
       10,
       9,
+      9,
       8,
       7,
-      6,
       6,
       5,
-      3
+      4
      ],
      "FC Canzanella": [
-      3,
       4,
+      5,
       6,
-      7,
+      8,
       8,
       9,
-      9,
+      10,
       10,
       11,
-      11,
-      11,
-      11
+      10,
+      10,
+      9
      ],
      "Union Sg": [
       20,
@@ -5031,12 +5144,12 @@
      ],
      "Real Sandro CF": [
       20,
-      15,
+      16,
       13,
       11,
       9,
       8,
-      7,
+      6,
       5,
       4,
       3,
@@ -5045,51 +5158,52 @@
      ],
      "Sassuoli": [
       2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      16
+     ],
+     "Friskoni FC": [
+      2,
+      3,
       4,
       4,
       5,
       6,
       8,
       9,
-      10,
       11,
-      12,
-      14,
-      15
-     ],
-     "Friskoni FC": [
-      3,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      10,
-      11,
-      12,
-      14,
-      17
+      13,
+      15,
+      20
      ]
     },
     "testo": {
      "Gin Tony FC": [
+      "8",
       "9",
-      "10",
       "10",
       "10",
       "10",
       "10",
       "9",
       "8",
-      "7",
+      "8",
       "7",
       "6",
-      "4"
+      "5"
      ],
      "SOMMO FC": [
+      "7",
+      "8",
       "9",
-      "10",
       "10",
       "10",
       "10",
@@ -5098,57 +5212,56 @@
       "8",
       "8",
       "7",
-      "6",
-      "4"
+      "5"
      ],
      "Fresencvaros": [
-      "3",
+      "4",
       "5",
       "6",
-      "6",
-      "8",
+      "7",
       "8",
       "9",
+      "9",
+      "10",
       "10",
       "11",
       "11",
-      "11",
-      "12"
+      "10"
      ],
      "Milan & Shiro": [
-      "3",
       "4",
+      "5",
       "6",
       "7",
       "8",
-      "8",
       "9",
       "10",
+      "10",
+      "10",
       "11",
-      "11",
-      "11",
-      "12"
+      "10",
+      "10"
      ],
      "Cardiff": [
-      "14",
+      "18",
+      "15",
       "13",
-      "12",
       "11",
       "10",
-      "9",
       "8",
-      "7",
-      "5",
+      "6",
+      "6",
       "5",
       "3",
-      "3"
+      "3",
+      "2"
      ],
      "BARÇELONARDO": [
       "2",
       "4",
       "5",
-      "6",
-      "6",
+      "5",
+      "7",
       "7",
       "9",
       "10",
@@ -5158,32 +5271,32 @@
       "15"
      ],
      "Standard HEGI": [
-      "12",
-      "12",
+      "9",
+      "11",
       "11",
       "11",
       "10",
       "9",
+      "9",
       "8",
       "7",
-      "6",
       "6",
       "5",
-      "3"
+      "4"
      ],
      "FC Canzanella": [
-      "3",
       "4",
+      "5",
       "6",
-      "7",
+      "8",
       "8",
       "9",
-      "9",
+      "10",
       "10",
       "11",
-      "11",
-      "11",
-      "11"
+      "10",
+      "10",
+      "9"
      ],
      "Union Sg": [
       "20",
@@ -5201,12 +5314,12 @@
      ],
      "Real Sandro CF": [
       "20",
-      "15",
+      "16",
       "13",
       "11",
       "9",
       "8",
-      "7",
+      "6",
       "5",
       "4",
       "3",
@@ -5215,31 +5328,31 @@
      ],
      "Sassuoli": [
       "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "9",
+      "10",
+      "11",
+      "13",
+      "14",
+      "16"
+     ],
+     "Friskoni FC": [
+      "2",
+      "3",
       "4",
       "4",
       "5",
       "6",
       "8",
       "9",
-      "10",
       "11",
-      "12",
-      "14",
-      "15"
-     ],
-     "Friskoni FC": [
-      "3",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "10",
-      "11",
-      "12",
-      "14",
-      "17"
+      "13",
+      "15",
+      "20"
      ]
     }
    }
@@ -5282,39 +5395,39 @@
     },
     "posizioni": {
      "Gin Tony FC": [
-      0.2109,
-      0.6034,
-      0.1549,
-      0.0293,
-      0.0016
+      0.1971,
+      0.6154,
+      0.1583,
+      0.0277,
+      0.0015
      ],
      "BARÇELONARDO": [
-      0.0001,
-      0.0068,
-      0.0737,
-      0.2066,
-      0.7128
+      0.0,
+      0.0072,
+      0.0749,
+      0.211,
+      0.707
      ],
      "Union Sg": [
-      0.0098,
-      0.1346,
-      0.4828,
-      0.271,
-      0.1017
+      0.0092,
+      0.1403,
+      0.4922,
+      0.2614,
+      0.0969
      ],
      "Real Sandro CF": [
-      0.7754,
-      0.2031,
-      0.0204,
-      0.0011,
+      0.7905,
+      0.1904,
+      0.0183,
+      0.0009,
       0.0
      ],
      "Friskoni FC": [
-      0.0038,
-      0.0521,
-      0.2682,
-      0.492,
-      0.1839
+      0.0032,
+      0.0467,
+      0.2564,
+      0.4991,
+      0.1946
      ]
     },
     "mostra_tabella": true,
@@ -5424,39 +5537,39 @@
     },
     "posizioni": {
      "SOMMO FC": [
-      0.0282,
-      0.101,
-      0.2057,
-      0.3502,
-      0.3149
+      0.0209,
+      0.0883,
+      0.1907,
+      0.3493,
+      0.3508
      ],
      "Fresencvaros": [
-      0.1146,
-      0.2293,
-      0.327,
-      0.2305,
-      0.0986
+      0.1155,
+      0.2487,
+      0.3307,
+      0.2153,
+      0.0898
      ],
      "Milan & Shiro": [
-      0.0118,
-      0.052,
-      0.1289,
-      0.2654,
-      0.5419
+      0.0115,
+      0.0575,
+      0.135,
+      0.2836,
+      0.5124
      ],
      "Cardiff": [
-      0.5694,
-      0.2661,
-      0.117,
-      0.0397,
-      0.0078
+      0.6192,
+      0.2437,
+      0.1001,
+      0.0311,
+      0.0059
      ],
      "Standard HEGI": [
-      0.276,
-      0.3516,
-      0.2215,
-      0.1142,
-      0.0367
+      0.2328,
+      0.3617,
+      0.2436,
+      0.1207,
+      0.0412
      ]
     },
     "mostra_tabella": true,
@@ -5550,50 +5663,50 @@
     "competizione": "Champions League",
     "tipo": "eliminazione_AR",
     "partecipa": {
-     "Gin Tony FC": 0.8142,
-     "SOMMO FC": 0.1292,
-     "Fresencvaros": 0.3438,
-     "Milan & Shiro": 0.0638,
-     "Cardiff": 0.8355,
-     "BARÇELONARDO": 0.0069,
-     "Standard HEGI": 0.6276,
+     "Gin Tony FC": 0.8125,
+     "SOMMO FC": 0.1092,
+     "Fresencvaros": 0.3643,
+     "Milan & Shiro": 0.0691,
+     "Cardiff": 0.8629,
+     "BARÇELONARDO": 0.0072,
+     "Standard HEGI": 0.5946,
      "FC Canzanella": 0.0,
-     "Union Sg": 0.1444,
-     "Real Sandro CF": 0.9785,
+     "Union Sg": 0.1495,
+     "Real Sandro CF": 0.9809,
      "Sassuoli": 0.0,
-     "Friskoni FC": 0.0559
+     "Friskoni FC": 0.05
     }
    },
    "CL Finale": {
     "competizione": "Champions League",
     "tipo": "finale_secca",
     "partecipa": {
-     "Gin Tony FC": 0.3779,
-     "SOMMO FC": 0.0632,
-     "Fresencvaros": 0.1313,
-     "Milan & Shiro": 0.0259,
-     "Cardiff": 0.4302,
+     "Gin Tony FC": 0.3622,
+     "SOMMO FC": 0.05,
+     "Fresencvaros": 0.1423,
+     "Milan & Shiro": 0.0285,
+     "Cardiff": 0.4746,
      "BARÇELONARDO": 0.003,
-     "Standard HEGI": 0.3084,
+     "Standard HEGI": 0.2774,
      "FC Canzanella": 0.0,
-     "Union Sg": 0.0852,
-     "Real Sandro CF": 0.5533,
+     "Union Sg": 0.085,
+     "Real Sandro CF": 0.5585,
      "Sassuoli": 0.0,
-     "Friskoni FC": 0.0217
+     "Friskoni FC": 0.0184
     },
     "vince": {
-     "Gin Tony FC": 0.1743,
-     "SOMMO FC": 0.0322,
-     "Fresencvaros": 0.0546,
-     "Milan & Shiro": 0.0116,
-     "Cardiff": 0.2189,
+     "Gin Tony FC": 0.1647,
+     "SOMMO FC": 0.0246,
+     "Fresencvaros": 0.0593,
+     "Milan & Shiro": 0.0125,
+     "Cardiff": 0.2525,
      "BARÇELONARDO": 0.0013,
-     "Standard HEGI": 0.1554,
+     "Standard HEGI": 0.1309,
      "FC Canzanella": 0.0,
-     "Union Sg": 0.0488,
-     "Real Sandro CF": 0.2935,
+     "Union Sg": 0.0487,
+     "Real Sandro CF": 0.298,
      "Sassuoli": 0.0,
-     "Friskoni FC": 0.0093
+     "Friskoni FC": 0.0075
     }
    },
    "Coppa Formula1": {
@@ -5615,187 +5728,187 @@
     },
     "posizioni": {
      "Gin Tony FC": [
-      0.0903,
-      0.0988,
-      0.1023,
-      0.102,
-      0.0987,
-      0.0965,
-      0.0887,
-      0.0828,
-      0.0745,
-      0.066,
-      0.0555,
-      0.0439
+      0.0803,
+      0.0928,
+      0.0982,
+      0.1,
+      0.1004,
+      0.0957,
+      0.0911,
+      0.0847,
+      0.0786,
+      0.07,
+      0.0604,
+      0.0477
      ],
      "SOMMO FC": [
-      0.0907,
-      0.0995,
-      0.1019,
-      0.1022,
-      0.1007,
-      0.0947,
-      0.0884,
-      0.0815,
-      0.0741,
-      0.066,
-      0.0558,
-      0.0444
+      0.0692,
+      0.0832,
+      0.092,
+      0.0967,
+      0.0978,
+      0.096,
+      0.0942,
+      0.0902,
+      0.0842,
+      0.0756,
+      0.0667,
+      0.0542
      ],
      "Fresencvaros": [
-      0.0318,
-      0.0453,
-      0.0559,
-      0.0654,
-      0.0754,
-      0.0849,
-      0.0925,
-      0.0984,
-      0.1055,
-      0.1112,
-      0.1153,
-      0.1184
+      0.0374,
+      0.05,
+      0.0614,
+      0.0712,
+      0.08,
+      0.0876,
+      0.0939,
+      0.0986,
+      0.1017,
+      0.1058,
+      0.1077,
+      0.1049
      ],
      "Milan & Shiro": [
-      0.0314,
-      0.0451,
-      0.0559,
-      0.0657,
-      0.0754,
-      0.085,
-      0.0934,
-      0.101,
-      0.1066,
-      0.1106,
-      0.1153,
-      0.1148
+      0.0355,
+      0.0495,
+      0.0617,
+      0.0708,
+      0.0806,
+      0.088,
+      0.0957,
+      0.1006,
+      0.1033,
+      0.1063,
+      0.1057,
+      0.1023
      ],
      "Cardiff": [
-      0.1397,
-      0.1313,
-      0.1229,
-      0.1098,
-      0.0991,
-      0.0877,
-      0.0779,
-      0.0664,
-      0.0562,
-      0.0469,
-      0.0366,
-      0.0256
+      0.1842,
+      0.1529,
+      0.1311,
+      0.109,
+      0.0945,
+      0.0808,
+      0.0662,
+      0.056,
+      0.0445,
+      0.0356,
+      0.0276,
+      0.0177
      ],
      "BARÇELONARDO": [
-      0.0241,
-      0.0353,
-      0.0453,
-      0.0554,
-      0.0653,
-      0.0749,
-      0.0856,
-      0.0977,
-      0.1095,
-      0.1203,
-      0.1352,
-      0.1513
+      0.0232,
+      0.0343,
+      0.0448,
+      0.0542,
+      0.0652,
+      0.0763,
+      0.087,
+      0.0975,
+      0.109,
+      0.1224,
+      0.1347,
+      0.1514
      ],
      "Standard HEGI": [
-      0.1191,
-      0.119,
-      0.1128,
-      0.1081,
-      0.0993,
-      0.0909,
-      0.0819,
-      0.0728,
-      0.0637,
-      0.0544,
-      0.0448,
-      0.0332
+      0.0954,
+      0.1046,
+      0.1069,
+      0.1062,
+      0.1004,
+      0.0952,
+      0.087,
+      0.0793,
+      0.072,
+      0.0619,
+      0.0521,
+      0.0389
      ],
      "FC Canzanella": [
-      0.0329,
-      0.0452,
-      0.0578,
-      0.0679,
-      0.0763,
-      0.0863,
-      0.094,
-      0.1009,
-      0.107,
-      0.1106,
-      0.1116,
-      0.1096
+      0.0369,
+      0.0527,
+      0.0634,
+      0.075,
+      0.0835,
+      0.0913,
+      0.0978,
+      0.1005,
+      0.1042,
+      0.1042,
+      0.1004,
+      0.0903
      ],
      "Union Sg": [
-      0.1978,
-      0.1586,
-      0.1311,
-      0.1089,
-      0.0915,
-      0.0769,
-      0.0646,
+      0.1953,
+      0.1602,
+      0.1322,
+      0.111,
+      0.0913,
+      0.0767,
+      0.063,
       0.0527,
-      0.0428,
-      0.0329,
-      0.0255,
-      0.0168
+      0.0427,
+      0.0338,
+      0.0249,
+      0.0161
      ],
      "Real Sandro CF": [
-      0.1958,
-      0.1552,
-      0.1289,
-      0.1094,
-      0.0924,
-      0.076,
-      0.0646,
-      0.0536,
-      0.0443,
-      0.0352,
-      0.0265,
-      0.0181
+      0.2048,
+      0.1612,
+      0.1318,
+      0.1081,
+      0.0896,
+      0.0748,
+      0.0622,
+      0.0514,
+      0.0423,
+      0.0325,
+      0.0252,
+      0.016
      ],
      "Sassuoli": [
-      0.0227,
-      0.0334,
-      0.0429,
-      0.0536,
-      0.0644,
-      0.0749,
-      0.0856,
-      0.0972,
-      0.1086,
-      0.1241,
-      0.1375,
-      0.155
+      0.0199,
+      0.0308,
+      0.0406,
+      0.0515,
+      0.0613,
+      0.0721,
+      0.0846,
+      0.0961,
+      0.1097,
+      0.1256,
+      0.1431,
+      0.1648
      ],
      "Friskoni FC": [
-      0.0237,
-      0.0335,
-      0.0423,
-      0.0516,
-      0.0616,
-      0.0714,
-      0.0827,
-      0.095,
-      0.1072,
-      0.1217,
-      0.1404,
-      0.1688
+      0.0178,
+      0.0278,
+      0.0358,
+      0.0463,
+      0.0556,
+      0.0656,
+      0.0774,
+      0.0925,
+      0.1077,
+      0.1263,
+      0.1516,
+      0.1957
      ]
     },
     "prime_due": {
-     "Gin Tony FC": 0.1891,
-     "SOMMO FC": 0.1901,
-     "Fresencvaros": 0.0771,
-     "Milan & Shiro": 0.0764,
-     "Cardiff": 0.2711,
-     "BARÇELONARDO": 0.0594,
-     "Standard HEGI": 0.2381,
-     "FC Canzanella": 0.0781,
-     "Union Sg": 0.3564,
-     "Real Sandro CF": 0.351,
-     "Sassuoli": 0.056,
-     "Friskoni FC": 0.0572
+     "Gin Tony FC": 0.1732,
+     "SOMMO FC": 0.1524,
+     "Fresencvaros": 0.0874,
+     "Milan & Shiro": 0.085,
+     "Cardiff": 0.3371,
+     "BARÇELONARDO": 0.0575,
+     "Standard HEGI": 0.2,
+     "FC Canzanella": 0.0896,
+     "Union Sg": 0.3556,
+     "Real Sandro CF": 0.366,
+     "Sassuoli": 0.0507,
+     "Friskoni FC": 0.0456
     },
     "mostra_tabella": false,
     "posizioni_possibili": {
@@ -5974,32 +6087,32 @@
     "competizione": "Coppa Salomone",
     "tipo": "finale_secca",
     "partecipa": {
-     "Gin Tony FC": 0.1891,
-     "SOMMO FC": 0.1901,
-     "Fresencvaros": 0.0771,
-     "Milan & Shiro": 0.0764,
-     "Cardiff": 0.2711,
-     "BARÇELONARDO": 0.0594,
-     "Standard HEGI": 0.2381,
-     "FC Canzanella": 0.0781,
-     "Union Sg": 0.3564,
-     "Real Sandro CF": 0.351,
-     "Sassuoli": 0.056,
-     "Friskoni FC": 0.0572
+     "Gin Tony FC": 0.1732,
+     "SOMMO FC": 0.1524,
+     "Fresencvaros": 0.0874,
+     "Milan & Shiro": 0.085,
+     "Cardiff": 0.3371,
+     "BARÇELONARDO": 0.0575,
+     "Standard HEGI": 0.2,
+     "FC Canzanella": 0.0896,
+     "Union Sg": 0.3556,
+     "Real Sandro CF": 0.366,
+     "Sassuoli": 0.0507,
+     "Friskoni FC": 0.0456
     },
     "vince": {
-     "Gin Tony FC": 0.0923,
-     "SOMMO FC": 0.0936,
-     "Fresencvaros": 0.0341,
-     "Milan & Shiro": 0.0339,
-     "Cardiff": 0.1382,
-     "BARÇELONARDO": 0.0254,
-     "Standard HEGI": 0.1197,
-     "FC Canzanella": 0.0349,
-     "Union Sg": 0.1912,
-     "Real Sandro CF": 0.1885,
-     "Sassuoli": 0.0235,
-     "Friskoni FC": 0.0247
+     "Gin Tony FC": 0.0832,
+     "SOMMO FC": 0.0719,
+     "Fresencvaros": 0.0389,
+     "Milan & Shiro": 0.0378,
+     "Cardiff": 0.1787,
+     "BARÇELONARDO": 0.0243,
+     "Standard HEGI": 0.097,
+     "FC Canzanella": 0.0399,
+     "Union Sg": 0.1899,
+     "Real Sandro CF": 0.1973,
+     "Sassuoli": 0.0215,
+     "Friskoni FC": 0.0196
     }
    }
   }
@@ -7450,42 +7563,90 @@
    "c": "Campionato",
    "f": "Campionato",
    "casa": "Cardiff",
-   "trasf": "Friskoni FC"
+   "trasf": "Friskoni FC",
+   "fp": [
+    78.0,
+    63.0
+   ],
+   "gol": [
+    3,
+    0
+   ]
   },
   {
    "g": 15,
    "c": "Campionato",
    "f": "Campionato",
    "casa": "BARÇELONARDO",
-   "trasf": "Fresencvaros"
+   "trasf": "Fresencvaros",
+   "fp": [
+    67.5,
+    70.5
+   ],
+   "gol": [
+    1,
+    1
+   ]
   },
   {
    "g": 15,
    "c": "Campionato",
    "f": "Campionato",
    "casa": "SOMMO FC",
-   "trasf": "Real Sandro CF"
+   "trasf": "Real Sandro CF",
+   "fp": [
+    62.5,
+    72.0
+   ],
+   "gol": [
+    0,
+    2
+   ]
   },
   {
    "g": 15,
    "c": "Campionato",
    "f": "Campionato",
    "casa": "FC Canzanella",
-   "trasf": "Union Sg"
+   "trasf": "Union Sg",
+   "fp": [
+    72.0,
+    70.5
+   ],
+   "gol": [
+    2,
+    1
+   ]
   },
   {
    "g": 15,
    "c": "Campionato",
    "f": "Campionato",
    "casa": "Sassuoli",
-   "trasf": "Milan & Shiro"
+   "trasf": "Milan & Shiro",
+   "fp": [
+    65.5,
+    71.0
+   ],
+   "gol": [
+    0,
+    1
+   ]
   },
   {
    "g": 15,
    "c": "Campionato",
    "f": "Campionato",
    "casa": "Standard HEGI",
-   "trasf": "Gin Tony FC"
+   "trasf": "Gin Tony FC",
+   "fp": [
+    63.5,
+    67.5
+   ],
+   "gol": [
+    0,
+    1
+   ]
   },
   {
    "g": 16,
@@ -8595,17 +8756,17 @@
   }
  ],
  "statistiche": {
-  "giornata": 14,
+  "giornata": 15,
   "giornata_migliore": {
-   "giornata": 14,
-   "squadra": "Union Sg",
-   "fp": 76.0,
-   "gol": 2
+   "giornata": 15,
+   "squadra": "Cardiff",
+   "fp": 78.0,
+   "gol": 3
   },
   "giornata_peggiore": {
-   "giornata": 14,
-   "squadra": "Friskoni FC",
-   "fp": 59.5,
+   "giornata": 15,
+   "squadra": "SOMMO FC",
+   "fp": 62.5,
    "gol": 0
   },
   "stagione_migliore": {
@@ -8620,7 +8781,7 @@
    "fp": 51.0,
    "gol": 0
   },
-  "media_lega": 72.12,
+  "media_lega": 71.86,
   "partita_piu_gol": {
    "giornata": 6,
    "competizione": "Campionato",
@@ -8677,21 +8838,30 @@
   },
   "fortuna": [
    {
+    "squadra": "Gin Tony FC",
+    "reali": 25.0,
+    "sul_campo": 25.0,
+    "penalita": 0.0,
+    "meritati": 20.09,
+    "meritati_netti": 20.09,
+    "fortuna": 4.91
+   },
+   {
     "squadra": "SOMMO FC",
     "reali": 24.0,
     "sul_campo": 24.0,
     "penalita": 0.0,
-    "meritati": 19.73,
-    "meritati_netti": 19.73,
-    "fortuna": 4.27
+    "meritati": 20.0,
+    "meritati_netti": 20.0,
+    "fortuna": 4.0
    },
    {
     "squadra": "Cardiff",
-    "reali": 24.0,
-    "sul_campo": 24.0,
+    "reali": 27.0,
+    "sul_campo": 27.0,
     "penalita": 0.0,
-    "meritati": 20.27,
-    "meritati_netti": 20.27,
+    "meritati": 23.27,
+    "meritati_netti": 23.27,
     "fortuna": 3.73
    },
    {
@@ -8699,201 +8869,192 @@
     "reali": 13.0,
     "sul_campo": 14.0,
     "penalita": -1.0,
-    "meritati": 10.64,
-    "meritati_netti": 9.64,
-    "fortuna": 3.36
-   },
-   {
-    "squadra": "Gin Tony FC",
-    "reali": 22.0,
-    "sul_campo": 22.0,
-    "penalita": 0.0,
-    "meritati": 18.64,
-    "meritati_netti": 18.64,
-    "fortuna": 3.36
+    "meritati": 10.91,
+    "meritati_netti": 9.91,
+    "fortuna": 3.09
    },
    {
     "squadra": "BARÇELONARDO",
-    "reali": 15.0,
-    "sul_campo": 15.0,
+    "reali": 16.0,
+    "sul_campo": 16.0,
     "penalita": 0.0,
-    "meritati": 13.09,
-    "meritati_netti": 13.09,
-    "fortuna": 1.91
+    "meritati": 14.55,
+    "meritati_netti": 14.55,
+    "fortuna": 1.45
    },
    {
     "squadra": "Standard HEGI",
     "reali": 22.0,
     "sul_campo": 22.0,
     "penalita": 0.0,
-    "meritati": 20.55,
-    "meritati_netti": 20.55,
-    "fortuna": 1.45
+    "meritati": 20.82,
+    "meritati_netti": 20.82,
+    "fortuna": 1.18
    },
    {
     "squadra": "Friskoni FC",
     "reali": 9.0,
     "sul_campo": 9.0,
     "penalita": 0.0,
-    "meritati": 9.09,
-    "meritati_netti": 9.09,
-    "fortuna": -0.09
-   },
-   {
-    "squadra": "Fresencvaros",
-    "reali": 15.0,
-    "sul_campo": 15.0,
-    "penalita": 0.0,
-    "meritati": 16.73,
-    "meritati_netti": 16.73,
-    "fortuna": -1.73
+    "meritati": 9.36,
+    "meritati_netti": 9.36,
+    "fortuna": -0.36
    },
    {
     "squadra": "Milan & Shiro",
-    "reali": 11.0,
-    "sul_campo": 12.0,
+    "reali": 14.0,
+    "sul_campo": 15.0,
     "penalita": -1.0,
-    "meritati": 14.64,
-    "meritati_netti": 13.64,
-    "fortuna": -2.64
+    "meritati": 16.09,
+    "meritati_netti": 15.09,
+    "fortuna": -1.09
+   },
+   {
+    "squadra": "Fresencvaros",
+    "reali": 16.0,
+    "sul_campo": 16.0,
+    "penalita": 0.0,
+    "meritati": 18.18,
+    "meritati_netti": 18.18,
+    "fortuna": -2.18
    },
    {
     "squadra": "Real Sandro CF",
-    "reali": 21.0,
-    "sul_campo": 21.0,
+    "reali": 24.0,
+    "sul_campo": 24.0,
     "penalita": 0.0,
-    "meritati": 23.73,
-    "meritati_netti": 23.73,
-    "fortuna": -2.73
+    "meritati": 26.27,
+    "meritati_netti": 26.27,
+    "fortuna": -2.27
    },
    {
     "squadra": "Union Sg",
     "reali": 17.0,
     "sul_campo": 17.0,
     "penalita": 0.0,
-    "meritati": 21.64,
-    "meritati_netti": 21.64,
-    "fortuna": -4.64
+    "meritati": 23.09,
+    "meritati_netti": 23.09,
+    "fortuna": -6.09
    },
    {
     "squadra": "FC Canzanella",
-    "reali": 5.0,
-    "sul_campo": 6.0,
+    "reali": 8.0,
+    "sul_campo": 9.0,
     "penalita": -1.0,
-    "meritati": 13.0,
-    "meritati_netti": 12.0,
-    "fortuna": -7.0
+    "meritati": 15.55,
+    "meritati_netti": 14.55,
+    "fortuna": -6.55
    }
   ],
   "media_fp": {
-   "Cardiff": 74.17,
-   "Milan & Shiro": 70.17,
-   "Sassuoli": 68.46,
-   "Union Sg": 76.08,
-   "BARÇELONARDO": 70.04,
-   "Gin Tony FC": 73.04,
-   "Standard HEGI": 74.54,
-   "Friskoni FC": 68.46,
-   "FC Canzanella": 70.33,
-   "Real Sandro CF": 76.71,
-   "SOMMO FC": 73.96,
-   "Fresencvaros": 69.54
+   "Cardiff": 74.46,
+   "Milan & Shiro": 70.23,
+   "Sassuoli": 68.23,
+   "Union Sg": 75.65,
+   "BARÇELONARDO": 69.85,
+   "Gin Tony FC": 72.62,
+   "Standard HEGI": 73.69,
+   "Friskoni FC": 68.04,
+   "FC Canzanella": 70.46,
+   "Real Sandro CF": 76.35,
+   "SOMMO FC": 73.08,
+   "Fresencvaros": 69.62
   },
   "forma": {
    "Cardiff": [
     "V",
     "V",
-    "V",
     "P",
+    "V",
     "V"
    ],
    "Milan & Shiro": [
-    "N",
     "V",
     "P",
     "P",
-    "P"
+    "P",
+    "V"
    ],
    "Sassuoli": [
-    "P",
     "V",
     "V",
     "N",
-    "N"
+    "N",
+    "P"
    ],
    "Union Sg": [
-    "P",
     "V",
     "V",
     "V",
-    "N"
+    "N",
+    "P"
    ],
    "BARÇELONARDO": [
-    "N",
     "P",
     "V",
     "P",
-    "P"
+    "P",
+    "N"
    ],
    "Gin Tony FC": [
     "P",
-    "P",
     "V",
     "P",
+    "V",
     "V"
    ],
    "Standard HEGI": [
     "V",
     "V",
     "V",
-    "V",
-    "N"
-   ],
-   "Friskoni FC": [
     "N",
-    "P",
-    "P",
-    "V",
-    "N"
-   ],
-   "FC Canzanella": [
-    "N",
-    "P",
-    "P",
-    "P",
     "P"
    ],
-   "Real Sandro CF": [
+   "Friskoni FC": [
+    "P",
+    "P",
     "V",
+    "N",
+    "P"
+   ],
+   "FC Canzanella": [
+    "P",
+    "P",
+    "P",
+    "P",
+    "V"
+   ],
+   "Real Sandro CF": [
     "P",
     "P",
     "N",
+    "V",
     "V"
    ],
    "SOMMO FC": [
-    "N",
     "V",
     "P",
     "V",
-    "N"
+    "N",
+    "P"
    ],
    "Fresencvaros": [
-    "N",
     "P",
     "P",
     "V",
+    "N",
     "N"
    ]
   },
-  "serie_vittorie": null,
-  "serie_imbattuta": [
-   "Standard HEGI",
-   7
+  "serie_vittorie": [
+   "Cardiff",
+   2
   ],
-  "serie_sconfitte": [
-   "FC Canzanella",
-   4
-  ]
+  "serie_imbattuta": [
+   "Real Sandro CF",
+   3
+  ],
+  "serie_sconfitte": null
  },
  "albo": [
   {
@@ -9583,7 +9744,8 @@
    11,
    12,
    13,
-   14
+   14,
+   15
   ],
   "posizioni": {
    "BARÇELONARDO": [
@@ -9597,6 +9759,7 @@
     6,
     6,
     6,
+    7,
     7,
     7
    ],
@@ -9612,6 +9775,7 @@
     2,
     1,
     3,
+    1,
     1
    ],
    "FC Canzanella": [
@@ -9625,6 +9789,7 @@
     10,
     11,
     11,
+    12,
     12,
     12
    ],
@@ -9640,6 +9805,7 @@
     8,
     9,
     8,
+    8,
     8
    ],
    "Friskoni FC": [
@@ -9653,6 +9819,7 @@
     11,
     12,
     12,
+    11,
     11,
     11
    ],
@@ -9668,7 +9835,8 @@
     4,
     3,
     4,
-    4
+    4,
+    2
    ],
    "Milan & Shiro": [
     5,
@@ -9682,7 +9850,8 @@
     7,
     8,
     10,
-    10
+    10,
+    9
    ],
    "Real Sandro CF": [
     6,
@@ -9696,7 +9865,8 @@
     3,
     5,
     5,
-    5
+    5,
+    3
    ],
    "SOMMO FC": [
     1,
@@ -9710,7 +9880,8 @@
     1,
     2,
     1,
-    2
+    2,
+    4
    ],
    "Sassuoli": [
     12,
@@ -9724,7 +9895,8 @@
     10,
     10,
     9,
-    9
+    9,
+    10
    ],
    "Standard HEGI": [
     2,
@@ -9738,7 +9910,8 @@
     5,
     4,
     2,
-    3
+    3,
+    5
    ],
    "Union Sg": [
     3,
@@ -9751,6 +9924,7 @@
     9,
     9,
     7,
+    6,
     6,
     6
    ]
@@ -9768,7 +9942,8 @@
     12,
     15,
     15,
-    15
+    15,
+    16
    ],
    "Cardiff": [
     0,
@@ -9782,7 +9957,8 @@
     18,
     21,
     21,
-    24
+    24,
+    27
    ],
    "FC Canzanella": [
     0,
@@ -9796,7 +9972,8 @@
     5,
     5,
     5,
-    5
+    5,
+    8
    ],
    "Fresencvaros": [
     0,
@@ -9810,7 +9987,8 @@
     11,
     11,
     14,
-    15
+    15,
+    16
    ],
    "Friskoni FC": [
     0,
@@ -9824,6 +10002,7 @@
     5,
     5,
     8,
+    9,
     9
    ],
    "Gin Tony FC": [
@@ -9838,7 +10017,8 @@
     16,
     19,
     19,
-    22
+    22,
+    25
    ],
    "Milan & Shiro": [
     2,
@@ -9852,7 +10032,8 @@
     11,
     11,
     11,
-    11
+    11,
+    14
    ],
    "Real Sandro CF": [
     1,
@@ -9866,7 +10047,8 @@
     17,
     17,
     18,
-    21
+    21,
+    24
    ],
    "SOMMO FC": [
     3,
@@ -9880,6 +10062,7 @@
     20,
     20,
     23,
+    24,
     24
    ],
    "Sassuoli": [
@@ -9894,6 +10077,7 @@
     8,
     11,
     12,
+    13,
     13
    ],
    "Standard HEGI": [
@@ -9908,6 +10092,7 @@
     15,
     18,
     21,
+    22,
     22
    ],
    "Union Sg": [
@@ -9922,127 +10107,128 @@
     10,
     13,
     16,
+    17,
     17
    ]
   }
  },
  "in_breve": {
-  "giornata": 14,
+  "giornata": 15,
   "goleada": {
-   "squadra": "Gin Tony FC",
+   "squadra": "Cardiff",
    "avversario": "Friskoni FC",
-   "fp": 74.0,
-   "gol": 2,
+   "fp": 78.0,
+   "gol": 3,
    "gol_avv": 0,
-   "competizione": "Champions League",
-   "fase": "CL Girone A"
+   "competizione": "Campionato",
+   "fase": "Campionato"
   },
   "colpaccio": {
-   "squadra": "Real Sandro CF",
-   "avversario": "FC Canzanella",
-   "fp": 67.0,
+   "squadra": "Gin Tony FC",
+   "avversario": "Standard HEGI",
+   "fp": 67.5,
    "gol": 1,
    "gol_avv": 0,
    "competizione": "Campionato",
    "fase": "Campionato"
   },
   "beffa": {
-   "squadra": "Union Sg",
-   "avversario": "Sassuoli",
-   "fp": 76.0,
-   "gol": 2,
-   "gol_avv": 2,
+   "squadra": "Fresencvaros",
+   "avversario": "BARÇELONARDO",
+   "fp": 70.5,
+   "gol": 1,
+   "gol_avv": 1,
    "competizione": "Campionato",
    "fase": "Campionato"
   },
   "elo_su": {
-   "squadra": "Gin Tony FC",
-   "delta": 38.0,
-   "rating": 1566
+   "squadra": "Real Sandro CF",
+   "delta": 28.3,
+   "rating": 1686
   },
   "elo_giu": {
-   "squadra": "BARÇELONARDO",
-   "delta": -25.0,
-   "rating": 1478
+   "squadra": "SOMMO FC",
+   "delta": -28.3,
+   "rating": 1594
   }
  },
  "forza": {
-  "Union Sg": {
-   "media": 2.5,
-   "q05": -0.48,
-   "q95": 5.93,
+  "Real Sandro CF": {
+   "media": 2.47,
+   "q05": -0.49,
+   "q95": 5.66,
    "prob_sopra_media": 0.911
   },
-  "Real Sandro CF": {
-   "media": 2.41,
-   "q05": -0.69,
-   "q95": 5.78,
-   "prob_sopra_media": 0.893
+  "Union Sg": {
+   "media": 2.44,
+   "q05": -0.47,
+   "q95": 5.7,
+   "prob_sopra_media": 0.911
   },
   "Cardiff": {
-   "media": 1.74,
-   "q05": -1.2,
-   "q95": 5.17,
-   "prob_sopra_media": 0.819
+   "media": 2.3,
+   "q05": -0.63,
+   "q95": 5.65,
+   "prob_sopra_media": 0.891
   },
   "Standard HEGI": {
-   "media": 1.28,
-   "q05": -1.75,
-   "q95": 4.55,
-   "prob_sopra_media": 0.752
+   "media": 0.82,
+   "q05": -2.05,
+   "q95": 3.81,
+   "prob_sopra_media": 0.681
   },
   "Gin Tony FC": {
-   "media": 0.77,
-   "q05": -2.21,
-   "q95": 4.03,
-   "prob_sopra_media": 0.657
+   "media": 0.56,
+   "q05": -2.29,
+   "q95": 3.64,
+   "prob_sopra_media": 0.617
   },
   "SOMMO FC": {
-   "media": 0.75,
-   "q05": -2.32,
-   "q95": 3.87,
-   "prob_sopra_media": 0.665
+   "media": 0.27,
+   "q05": -2.61,
+   "q95": 3.12,
+   "prob_sopra_media": 0.566
   },
   "FC Canzanella": {
-   "media": -1.08,
-   "q05": -4.18,
-   "q95": 1.83,
-   "prob_sopra_media": 0.276
+   "media": -0.72,
+   "q05": -3.48,
+   "q95": 1.99,
+   "prob_sopra_media": 0.334
   },
   "Milan & Shiro": {
-   "media": -1.26,
-   "q05": -4.41,
-   "q95": 1.64,
-   "prob_sopra_media": 0.247
+   "media": -0.97,
+   "q05": -3.97,
+   "q95": 1.85,
+   "prob_sopra_media": 0.293
   },
   "Fresencvaros": {
-   "media": -1.35,
-   "q05": -4.7,
-   "q95": 1.63,
-   "prob_sopra_media": 0.238
-  },
-  "Sassuoli": {
-   "media": -1.82,
-   "q05": -4.95,
-   "q95": 1.07,
-   "prob_sopra_media": 0.158
+   "media": -1.05,
+   "q05": -4.22,
+   "q95": 1.85,
+   "prob_sopra_media": 0.289
   },
   "BARÇELONARDO": {
+   "media": -1.86,
+   "q05": -5.0,
+   "q95": 0.99,
+   "prob_sopra_media": 0.149
+  },
+  "Sassuoli": {
    "media": -1.91,
-   "q05": -5.28,
-   "q95": 1.04,
-   "prob_sopra_media": 0.155
+   "q05": -4.94,
+   "q95": 0.92,
+   "prob_sopra_media": 0.136
   },
   "Friskoni FC": {
-   "media": -2.03,
-   "q05": -5.42,
-   "q95": 1.1,
-   "prob_sopra_media": 0.151
+   "media": -2.35,
+   "q05": -5.6,
+   "q95": 0.65,
+   "prob_sopra_media": 0.106
   }
  },
  "validazione": {
   "verdetto": {
-   "partite_valutate": 88,
+   "partite_valutate": 94,
    "modello_batte_riferimenti": false,
    "modello_peggiore": false,
    "elo_da_ricalibrare": false,
@@ -10050,85 +10236,85 @@
    "combinata_migliore": false,
    "avviso": false,
    "regola": "correzione di Holm (5%) su 4 confronti + significatività per 3 giornate di fila",
-   "messaggio": "Dati non ancora sufficienti (88 partite valutate): nessuna differenza significativa e stabile."
+   "messaggio": "Dati non ancora sufficienti (94 partite valutate): nessuna differenza significativa e stabile."
   },
   "medie": {
    "modello": {
-    "rps": 0.24,
-    "logloss": 1.0547,
-    "brier": 0.6387
+    "rps": 0.2399,
+    "logloss": 1.0517,
+    "brier": 0.6368
    },
    "combinata": {
-    "rps": 0.2405,
-    "logloss": 1.0615,
-    "brier": 0.6422
+    "rps": 0.2403,
+    "logloss": 1.0581,
+    "brier": 0.6401
    },
    "frequenze": {
     "rps": 0.245,
-    "logloss": 1.0777,
-    "brier": 0.6534
+    "logloss": 1.0749,
+    "brier": 0.6518
    },
    "elo_10": {
-    "rps": 0.2398,
-    "logloss": 1.0645,
-    "brier": 0.6429
+    "rps": 0.2395,
+    "logloss": 1.0611,
+    "brier": 0.6408
    },
    "elo_15": {
-    "rps": 0.2395,
-    "logloss": 1.0639,
-    "brier": 0.6424
+    "rps": 0.2392,
+    "logloss": 1.0606,
+    "brier": 0.6403
    },
    "elo_20": {
-    "rps": 0.2398,
-    "logloss": 1.0647,
-    "brier": 0.6429
+    "rps": 0.2396,
+    "logloss": 1.0617,
+    "brier": 0.6411
    },
    "elo_30": {
-    "rps": 0.2414,
-    "logloss": 1.0696,
-    "brier": 0.6462
+    "rps": 0.2417,
+    "logloss": 1.0679,
+    "brier": 0.6453
    },
    "elo_40": {
-    "rps": 0.244,
-    "logloss": 1.0781,
-    "brier": 0.6514
+    "rps": 0.245,
+    "logloss": 1.0782,
+    "brier": 0.6518
    }
   },
   "confronti": {
-   "Elo K=24 senza scarto vs Elo attuale": {
-    "diff": -0.0052,
-    "errore_std": 0.0031,
-    "p": 0.1008,
+   "Elo K=21 senza scarto vs Elo attuale": {
+    "diff": -0.0044,
+    "errore_std": 0.0036,
+    "p": 0.2277,
     "soglia_holm": 0.0125,
     "significativo": false
    },
    "modello vs frequenze": {
-    "diff": -0.005,
-    "errore_std": 0.0068,
-    "p": 0.4611,
+    "diff": -0.0051,
+    "errore_std": 0.0067,
+    "p": 0.4465,
     "soglia_holm": 0.0167,
     "significativo": false
    },
    "combinata vs modello": {
     "diff": 0.0005,
-    "errore_std": 0.002,
-    "p": 0.7988,
+    "errore_std": 0.0019,
+    "p": 0.8059,
     "soglia_holm": 0.025,
     "significativo": false
    },
    "modello vs Elo attuale (K=20)": {
-    "diff": 0.0002,
-    "errore_std": 0.0064,
-    "p": 0.971,
+    "diff": 0.0003,
+    "errore_std": 0.0061,
+    "p": 0.9655,
     "soglia_holm": 0.05,
     "significativo": false
    }
   },
   "elo_profilo": {
    "migliore": {
-    "K": 24,
+    "K": 21,
     "scarto": false,
-    "logloss": 1.0595
+    "logloss": 1.0573
    },
    "intervallo_K": "4–80",
    "scarto_plausibile": [
@@ -10136,65 +10322,65 @@
     true
    ],
    "attuale_plausibile": true,
-   "logloss_attuale": 1.0647
+   "logloss_attuale": 1.0617
   },
   "verosimiglianze": {
-   "migliore": "normale",
+   "migliore": "t",
    "elpd_diff": {
-    "normale": {
+    "t": {
      "elpd_diff": 0.0,
      "errore": 0.0
     },
-    "t": {
+    "normale": {
      "elpd_diff": -0.0,
-     "errore": 0.6
+     "errore": 0.69
     },
     "asimmetrica": {
      "elpd_diff": -0.0,
-     "errore": 0.63
+     "errore": 1.1
     }
    },
    "alternativa_migliore_significativa": null
   },
   "discriminazione": {
    "modello": {
-    "auc_1": 0.55,
-    "auc_X": 0.438,
-    "auc_2": 0.568,
-    "auc_casa_vs_trasferta": 0.572,
-    "auc_multiclasse": 0.514,
+    "auc_1": 0.551,
+    "auc_X": 0.469,
+    "auc_2": 0.569,
+    "auc_casa_vs_trasferta": 0.573,
+    "auc_multiclasse": 0.525,
     "intervallo_90": [
-     0.439,
-     0.59
+     0.455,
+     0.594
     ],
-    "azzeccati": 0.443
+    "azzeccati": 0.447
    },
    "combinata": {
-    "auc_1": 0.543,
-    "auc_X": 0.378,
+    "auc_1": 0.546,
+    "auc_X": 0.408,
     "auc_2": 0.56,
     "auc_casa_vs_trasferta": 0.57,
-    "auc_multiclasse": 0.488,
+    "auc_multiclasse": 0.499,
     "intervallo_90": [
-     0.412,
-     0.56
+     0.428,
+     0.566
     ],
-    "azzeccati": 0.432
+    "azzeccati": 0.436
    },
    "elo_20": {
-    "auc_1": 0.552,
-    "auc_X": 0.341,
-    "auc_2": 0.532,
-    "auc_casa_vs_trasferta": 0.56,
-    "auc_multiclasse": 0.467,
+    "auc_1": 0.554,
+    "auc_X": 0.336,
+    "auc_2": 0.53,
+    "auc_casa_vs_trasferta": 0.558,
+    "auc_multiclasse": 0.466,
     "intervallo_90": [
-     0.387,
-     0.547
+     0.388,
+     0.543
     ],
-    "azzeccati": 0.466
+    "azzeccati": 0.457
    },
    "sempre_esito_piu_frequente": {
-    "azzeccati": 0.341
+    "azzeccati": 0.34
    }
   },
   "calibrazione_modello": [
@@ -10206,26 +10392,26 @@
    },
    {
     "fascia": "20-30%",
-    "n": 93,
-    "prevista": 0.237,
-    "osservata": 0.204
+    "n": 101,
+    "prevista": 0.236,
+    "osservata": 0.208
    },
    {
     "fascia": "30-40%",
-    "n": 86,
-    "prevista": 0.355,
-    "osservata": 0.384
+    "n": 92,
+    "prevista": 0.356,
+    "osservata": 0.38
    },
    {
     "fascia": "40-50%",
-    "n": 61,
+    "n": 63,
     "prevista": 0.441,
-    "osservata": 0.459
+    "osservata": 0.46
    },
    {
     "fascia": "50-60%",
-    "n": 10,
-    "prevista": 0.538,
+    "n": 12,
+    "prevista": 0.537,
     "osservata": 0.5
    },
    {
@@ -10237,10 +10423,174 @@
   ]
  },
  "quote": {
-  "giornata": 15,
-  "chiusura": "2026-12-11T20:45",
+  "giornata": 16,
+  "chiusura": "2026-12-18T18:30",
   "margine": 0.05,
   "partite": [
+   {
+    "competizione": "Champions League",
+    "fase": "CL Girone A",
+    "casa": {
+     "nome": "Gin Tony FC",
+     "sigla": "GIN",
+     "stemma": "stemmi/GIN.png",
+     "colore": "#F0D030"
+    },
+    "trasferta": {
+     "nome": "BARÇELONARDO",
+     "sigla": "BAR",
+     "stemma": "stemmi/BAR.png",
+     "colore": "#B01050"
+    },
+    "elo": {
+     "casa": 1589.3,
+     "trasferta": 1477.7,
+     "atteso_casa": 0.58
+    },
+    "probabilita": {
+     "1": 0.4719,
+     "X": 0.2295,
+     "2": 0.2986,
+     "risultato_probabile": [
+      1,
+      1
+     ],
+     "prob_risultato": 0.0922,
+     "fp_attesi": [
+      72.3,
+      69.9
+     ]
+    },
+    "quote": {
+     "1": 2.02,
+     "X": 4.15,
+     "2": 3.19
+    },
+    "finale": false
+   },
+   {
+    "competizione": "Champions League",
+    "fase": "CL Girone A",
+    "casa": {
+     "nome": "Friskoni FC",
+     "sigla": "FRI",
+     "stemma": "stemmi/FRI.png",
+     "colore": "#705030"
+    },
+    "trasferta": {
+     "nome": "Real Sandro CF",
+     "sigla": "RSF",
+     "stemma": "stemmi/RSF.png",
+     "colore": "#B09030"
+    },
+    "elo": {
+     "casa": 1393.4,
+     "trasferta": 1685.8,
+     "atteso_casa": 0.301
+    },
+    "probabilita": {
+     "1": 0.2279,
+     "X": 0.2015,
+     "2": 0.5706,
+     "risultato_probabile": [
+      1,
+      2
+     ],
+     "prob_risultato": 0.0876,
+     "fp_attesi": [
+      69.4,
+      74.2
+     ]
+    },
+    "quote": {
+     "1": 4.18,
+     "X": 4.73,
+     "2": 1.67
+    },
+    "finale": false
+   },
+   {
+    "competizione": "Champions League",
+    "fase": "CL Girone B",
+    "casa": {
+     "nome": "Fresencvaros",
+     "sigla": "FRE",
+     "stemma": "stemmi/FRE.png",
+     "colore": "#107050"
+    },
+    "trasferta": {
+     "nome": "SOMMO FC",
+     "sigla": "SOM",
+     "stemma": "stemmi/SOM.png",
+     "colore": "#B09050"
+    },
+    "elo": {
+     "casa": 1475.4,
+     "trasferta": 1594.5,
+     "atteso_casa": 0.415
+    },
+    "probabilita": {
+     "1": 0.3374,
+     "X": 0.2299,
+     "2": 0.4327,
+     "risultato_probabile": [
+      1,
+      1
+     ],
+     "prob_risultato": 0.0923,
+     "fp_attesi": [
+      70.7,
+      72.1
+     ]
+    },
+    "quote": {
+     "1": 2.82,
+     "X": 4.14,
+     "2": 2.2
+    },
+    "finale": false
+   },
+   {
+    "competizione": "Champions League",
+    "fase": "CL Girone B",
+    "casa": {
+     "nome": "Milan & Shiro",
+     "sigla": "MIL",
+     "stemma": "stemmi/MIL.png",
+     "colore": "#B01010"
+    },
+    "trasferta": {
+     "nome": "Cardiff",
+     "sigla": "CAR",
+     "stemma": "stemmi/CAR.png",
+     "colore": "#3050B0"
+    },
+    "elo": {
+     "casa": 1453.9,
+     "trasferta": 1676.3,
+     "atteso_casa": 0.345
+    },
+    "probabilita": {
+     "1": 0.2754,
+     "X": 0.2079,
+     "2": 0.5167,
+     "risultato_probabile": [
+      1,
+      2
+     ],
+     "prob_risultato": 0.0856,
+     "fp_attesi": [
+      70.8,
+      74.1
+     ]
+    },
+    "quote": {
+     "1": 3.46,
+     "X": 4.58,
+     "2": 1.84
+    },
+    "finale": false
+   },
    {
     "competizione": "Campionato",
     "fase": "Campionato",
@@ -10251,198 +10601,34 @@
      "colore": "#3050B0"
     },
     "trasferta": {
-     "nome": "Friskoni FC",
-     "sigla": "FRI",
-     "stemma": "stemmi/FRI.png",
-     "colore": "#705030"
-    },
-    "elo": {
-     "casa": 1654.1,
-     "trasferta": 1415.7,
-     "atteso_casa": 0.665
-    },
-    "probabilita": {
-     "1": 0.5285,
-     "X": 0.2062,
-     "2": 0.2653,
-     "risultato_probabile": [
-      2,
-      1
-     ],
-     "prob_risultato": 0.0822,
-     "fp_attesi": [
-      73.8,
-      70.0
-     ]
-    },
-    "quote": {
-     "1": 1.8,
-     "X": 4.62,
-     "2": 3.59
-    },
-    "finale": false
-   },
-   {
-    "competizione": "Campionato",
-    "fase": "Campionato",
-    "casa": {
-     "nome": "BARÇELONARDO",
-     "sigla": "BAR",
-     "stemma": "stemmi/BAR.png",
-     "colore": "#B01050"
-    },
-    "trasferta": {
-     "nome": "Fresencvaros",
-     "sigla": "FRE",
-     "stemma": "stemmi/FRE.png",
-     "colore": "#107050"
-    },
-    "elo": {
-     "casa": 1477.7,
-     "trasferta": 1475.4,
-     "atteso_casa": 0.502
-    },
-    "probabilita": {
-     "1": 0.359,
-     "X": 0.2427,
-     "2": 0.3983,
-     "risultato_probabile": [
-      1,
-      1
-     ],
-     "prob_risultato": 0.0931,
-     "fp_attesi": [
-      70.1,
-      70.7
-     ]
-    },
-    "quote": {
-     "1": 2.65,
-     "X": 3.92,
-     "2": 2.39
-    },
-    "finale": false
-   },
-   {
-    "competizione": "Campionato",
-    "fase": "Campionato",
-    "casa": {
-     "nome": "SOMMO FC",
-     "sigla": "SOM",
-     "stemma": "stemmi/SOM.png",
-     "colore": "#B09050"
-    },
-    "trasferta": {
-     "nome": "Real Sandro CF",
-     "sigla": "RSF",
-     "stemma": "stemmi/RSF.png",
-     "colore": "#B09030"
-    },
-    "elo": {
-     "casa": 1622.8,
-     "trasferta": 1657.5,
-     "atteso_casa": 0.475
-    },
-    "probabilita": {
-     "1": 0.3377,
-     "X": 0.2024,
-     "2": 0.4599,
-     "risultato_probabile": [
-      1,
-      2
-     ],
-     "prob_risultato": 0.0743,
-     "fp_attesi": [
-      72.8,
-      74.5
-     ]
-    },
-    "quote": {
-     "1": 2.82,
-     "X": 4.71,
-     "2": 2.07
-    },
-    "finale": false
-   },
-   {
-    "competizione": "Campionato",
-    "fase": "Campionato",
-    "casa": {
-     "nome": "FC Canzanella",
-     "sigla": "CAN",
-     "stemma": "stemmi/CAN.png",
-     "colore": "#1070B0"
-    },
-    "trasferta": {
-     "nome": "Union Sg",
-     "sigla": "UNI",
-     "stemma": "stemmi/UNI.png",
-     "colore": "#103050"
-    },
-    "elo": {
-     "casa": 1218.9,
-     "trasferta": 1446.4,
-     "atteso_casa": 0.342
-    },
-    "probabilita": {
-     "1": 0.2694,
-     "X": 0.2009,
-     "2": 0.5297,
-     "risultato_probabile": [
-      1,
-      2
-     ],
-     "prob_risultato": 0.0856,
-     "fp_attesi": [
-      71.0,
-      74.5
-     ]
-    },
-    "quote": {
-     "1": 3.54,
-     "X": 4.74,
-     "2": 1.8
-    },
-    "finale": false
-   },
-   {
-    "competizione": "Campionato",
-    "fase": "Campionato",
-    "casa": {
      "nome": "Sassuoli",
      "sigla": "SAS",
      "stemma": "stemmi/SAS.png",
      "colore": "#309050"
     },
-    "trasferta": {
-     "nome": "Milan & Shiro",
-     "sigla": "MIL",
-     "stemma": "stemmi/MIL.png",
-     "colore": "#B01010"
-    },
     "elo": {
-     "casa": 1355.0,
-     "trasferta": 1436.5,
-     "atteso_casa": 0.442
+     "casa": 1676.3,
+     "trasferta": 1337.7,
+     "atteso_casa": 0.726
     },
     "probabilita": {
-     "1": 0.3576,
-     "X": 0.2448,
-     "2": 0.3976,
+     "1": 0.5481,
+     "X": 0.2092,
+     "2": 0.2427,
      "risultato_probabile": [
-      1,
+      2,
       1
      ],
-     "prob_risultato": 0.099,
+     "prob_risultato": 0.0888,
      "fp_attesi": [
-      70.3,
-      70.8
+      74.1,
+      69.9
      ]
     },
     "quote": {
-     "1": 2.66,
-     "X": 3.89,
-     "2": 2.4
+     "1": 1.74,
+     "X": 4.55,
+     "2": 3.92
     },
     "finale": false
    },
@@ -10450,10 +10636,174 @@
     "competizione": "Campionato",
     "fase": "Campionato",
     "casa": {
+     "nome": "Real Sandro CF",
+     "sigla": "RSF",
+     "stemma": "stemmi/RSF.png",
+     "colore": "#B09030"
+    },
+    "trasferta": {
+     "nome": "BARÇELONARDO",
+     "sigla": "BAR",
+     "stemma": "stemmi/BAR.png",
+     "colore": "#B01050"
+    },
+    "elo": {
+     "casa": 1685.8,
+     "trasferta": 1477.7,
+     "atteso_casa": 0.645
+    },
+    "probabilita": {
+     "1": 0.5537,
+     "X": 0.203,
+     "2": 0.2433,
+     "risultato_probabile": [
+      2,
+      1
+     ],
+     "prob_risultato": 0.0865,
+     "fp_attesi": [
+      74.2,
+      69.9
+     ]
+    },
+    "quote": {
+     "1": 1.72,
+     "X": 4.69,
+     "2": 3.91
+    },
+    "finale": false
+   },
+   {
+    "competizione": "Campionato",
+    "fase": "Campionato",
+    "casa": {
+     "nome": "Fresencvaros",
+     "sigla": "FRE",
+     "stemma": "stemmi/FRE.png",
+     "colore": "#107050"
+    },
+    "trasferta": {
      "nome": "Standard HEGI",
      "sigla": "STA",
      "stemma": "stemmi/STA.png",
      "colore": "#909050"
+    },
+    "elo": {
+     "casa": 1475.4,
+     "trasferta": 1650.7,
+     "atteso_casa": 0.376
+    },
+    "probabilita": {
+     "1": 0.3219,
+     "X": 0.224,
+     "2": 0.4541,
+     "risultato_probabile": [
+      1,
+      1
+     ],
+     "prob_risultato": 0.0872,
+     "fp_attesi": [
+      70.7,
+      72.6
+     ]
+    },
+    "quote": {
+     "1": 2.96,
+     "X": 4.25,
+     "2": 2.1
+    },
+    "finale": false
+   },
+   {
+    "competizione": "Campionato",
+    "fase": "Campionato",
+    "casa": {
+     "nome": "Milan & Shiro",
+     "sigla": "MIL",
+     "stemma": "stemmi/MIL.png",
+     "colore": "#B01010"
+    },
+    "trasferta": {
+     "nome": "FC Canzanella",
+     "sigla": "CAN",
+     "stemma": "stemmi/CAN.png",
+     "colore": "#1070B0"
+    },
+    "elo": {
+     "casa": 1453.9,
+     "trasferta": 1246.7,
+     "atteso_casa": 0.645
+    },
+    "probabilita": {
+     "1": 0.3688,
+     "X": 0.2443,
+     "2": 0.387,
+     "risultato_probabile": [
+      1,
+      1
+     ],
+     "prob_risultato": 0.1023,
+     "fp_attesi": [
+      70.8,
+      71.1
+     ]
+    },
+    "quote": {
+     "1": 2.58,
+     "X": 3.9,
+     "2": 2.46
+    },
+    "finale": false
+   },
+   {
+    "competizione": "Campionato",
+    "fase": "Campionato",
+    "casa": {
+     "nome": "Union Sg",
+     "sigla": "UNI",
+     "stemma": "stemmi/UNI.png",
+     "colore": "#103050"
+    },
+    "trasferta": {
+     "nome": "SOMMO FC",
+     "sigla": "SOM",
+     "stemma": "stemmi/SOM.png",
+     "colore": "#B09050"
+    },
+    "elo": {
+     "casa": 1418.6,
+     "trasferta": 1594.5,
+     "atteso_casa": 0.376
+    },
+    "probabilita": {
+     "1": 0.477,
+     "X": 0.2074,
+     "2": 0.3156,
+     "risultato_probabile": [
+      2,
+      1
+     ],
+     "prob_risultato": 0.0816,
+     "fp_attesi": [
+      74.2,
+      72.1
+     ]
+    },
+    "quote": {
+     "1": 2.0,
+     "X": 4.59,
+     "2": 3.02
+    },
+    "finale": false
+   },
+   {
+    "competizione": "Campionato",
+    "fase": "Campionato",
+    "casa": {
+     "nome": "Friskoni FC",
+     "sigla": "FRI",
+     "stemma": "stemmi/FRI.png",
+     "colore": "#705030"
     },
     "trasferta": {
      "nome": "Gin Tony FC",
@@ -10462,28 +10812,28 @@
      "colore": "#F0D030"
     },
     "elo": {
-     "casa": 1674.4,
-     "trasferta": 1565.7,
-     "atteso_casa": 0.578
+     "casa": 1393.4,
+     "trasferta": 1589.3,
+     "atteso_casa": 0.363
     },
     "probabilita": {
-     "1": 0.4141,
-     "X": 0.2069,
-     "2": 0.379,
+     "1": 0.282,
+     "X": 0.2302,
+     "2": 0.4878,
      "risultato_probabile": [
-      1,
+      0,
       1
      ],
-     "prob_risultato": 0.0735,
+     "prob_risultato": 0.0937,
      "fp_attesi": [
-      73.3,
-      72.9
+      69.4,
+      72.3
      ]
     },
     "quote": {
-     "1": 2.3,
-     "X": 4.6,
-     "2": 2.51
+     "1": 3.38,
+     "X": 4.14,
+     "2": 1.95
     },
     "finale": false
    }
