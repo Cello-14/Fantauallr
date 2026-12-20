@@ -143,10 +143,7 @@ function updateHeader() {
     const prov = State.data.provvisori || [], box = document.getElementById('avviso-provvisori');
     if(box) {
         box.classList.toggle('hidden', !prov.length);
-        if(prov.length) {
-            const gg = [...new Set(prov.map(([g]) => gLega(g)))].join('ª, ') + 'ª';
-            box.innerHTML = `⚠️ <b>Risultati provvisori</b> della ${gg} giornata (${[...new Set(prov.map(([, c]) => c))].join(' e ')}): diventano definitivi con i dati ufficiali di Leghe. Fino ad allora le scommesse di queste partite non vengono pagate.`;
-        }
+        if(prov.length) box.innerHTML = '⚠️ <b>Risultati provvisori</b>';
     }
 }
 
