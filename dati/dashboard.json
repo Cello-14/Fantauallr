@@ -1,6 +1,6 @@
 {
  "versione_contratto": 1,
- "aggiornato": "2026-12-20T11:49",
+ "aggiornato": "2026-12-20T17:04",
  "provvisori": [],
  "lega": {
   "nome": "FANTAUALLR 2026-27",
@@ -4284,42 +4284,6 @@
         "esito": "1"
        }
       ]
-     },
-     {
-      "squadra": "Friskoni FC",
-      "tipo": "migliore",
-      "posizione": 2,
-      "risultati": [
-       {
-        "casa": "Friskoni FC",
-        "trasferta": "Real Sandro CF",
-        "esito": "2"
-       }
-      ]
-     },
-     {
-      "squadra": "Gin Tony FC",
-      "tipo": "peggiore",
-      "posizione": 4,
-      "risultati": [
-       {
-        "casa": "Gin Tony FC",
-        "trasferta": "BARÇELONARDO",
-        "esito": "1"
-       }
-      ]
-     },
-     {
-      "squadra": "Real Sandro CF",
-      "tipo": "peggiore",
-      "posizione": 3,
-      "risultati": [
-       {
-        "casa": "Friskoni FC",
-        "trasferta": "Real Sandro CF",
-        "esito": "X2"
-       }
-      ]
      }
     ],
     "qualificate": 2,
@@ -4500,54 +4464,7 @@
       "Standard HEGI": "60"
      }
     },
-    "anticipo": [
-     {
-      "squadra": "Cardiff",
-      "tipo": "peggiore",
-      "posizione": 4,
-      "risultati": [
-       {
-        "casa": "Milan & Shiro",
-        "trasferta": "Cardiff",
-        "esito": "2"
-       }
-      ]
-     },
-     {
-      "squadra": "Milan & Shiro",
-      "tipo": "migliore",
-      "posizione": 2,
-      "risultati": [
-       {
-        "casa": "Fresencvaros",
-        "trasferta": "SOMMO FC",
-        "esito": "1"
-       },
-       {
-        "casa": "Milan & Shiro",
-        "trasferta": "Cardiff",
-        "esito": "2"
-       }
-      ]
-     },
-     {
-      "squadra": "SOMMO FC",
-      "tipo": "migliore",
-      "posizione": 2,
-      "risultati": [
-       {
-        "casa": "Fresencvaros",
-        "trasferta": "SOMMO FC",
-        "esito": "1"
-       },
-       {
-        "casa": "Milan & Shiro",
-        "trasferta": "Cardiff",
-        "esito": "2"
-       }
-      ]
-     }
-    ],
+    "anticipo": [],
     "qualificate": 2,
     "percentuali": {
      "SOMMO FC": [
@@ -5479,42 +5396,6 @@
         "esito": "1"
        }
       ]
-     },
-     {
-      "squadra": "Friskoni FC",
-      "tipo": "migliore",
-      "posizione": 2,
-      "risultati": [
-       {
-        "casa": "Friskoni FC",
-        "trasferta": "Real Sandro CF",
-        "esito": "2"
-       }
-      ]
-     },
-     {
-      "squadra": "Gin Tony FC",
-      "tipo": "peggiore",
-      "posizione": 4,
-      "risultati": [
-       {
-        "casa": "Gin Tony FC",
-        "trasferta": "BARÇELONARDO",
-        "esito": "1"
-       }
-      ]
-     },
-     {
-      "squadra": "Real Sandro CF",
-      "tipo": "peggiore",
-      "posizione": 3,
-      "risultati": [
-       {
-        "casa": "Friskoni FC",
-        "trasferta": "Real Sandro CF",
-        "esito": "X2"
-       }
-      ]
      }
     ]
    },
@@ -5610,54 +5491,7 @@
       5
      ]
     },
-    "anticipo": [
-     {
-      "squadra": "Cardiff",
-      "tipo": "peggiore",
-      "posizione": 4,
-      "risultati": [
-       {
-        "casa": "Milan & Shiro",
-        "trasferta": "Cardiff",
-        "esito": "2"
-       }
-      ]
-     },
-     {
-      "squadra": "Milan & Shiro",
-      "tipo": "migliore",
-      "posizione": 2,
-      "risultati": [
-       {
-        "casa": "Fresencvaros",
-        "trasferta": "SOMMO FC",
-        "esito": "1"
-       },
-       {
-        "casa": "Milan & Shiro",
-        "trasferta": "Cardiff",
-        "esito": "2"
-       }
-      ]
-     },
-     {
-      "squadra": "SOMMO FC",
-      "tipo": "migliore",
-      "posizione": 2,
-      "risultati": [
-       {
-        "casa": "Fresencvaros",
-        "trasferta": "SOMMO FC",
-        "esito": "1"
-       },
-       {
-        "casa": "Milan & Shiro",
-        "trasferta": "Cardiff",
-        "esito": "2"
-       }
-      ]
-     }
-    ]
+    "anticipo": []
    },
    "CL Semifinali": {
     "competizione": "Champions League",
