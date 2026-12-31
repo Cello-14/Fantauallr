@@ -198,6 +198,11 @@ function renderView() {
             subtitle.innerText = 'Scheda della squadra';
             renderSquadra(container);
             break;
+        case 'rose':
+            title.innerText = 'Rose e scambi';
+            subtitle.innerText = 'Valore delle rose, fiuto all\'asta, scambi e formazioni';
+            renderRose(container);
+            break;
         case 'mercato':
             title.innerText = 'Mercato';
             subtitle.innerText = 'Stato e ultime operazioni';
@@ -1832,6 +1837,7 @@ function renderSquadra(container) {
                 }).join('') : '<div class="p-4 text-sm text-muted">Nessuna partita giocata.</div>'}</div>
             </div>
         </div>
+        ${D.rose?.formazioni?.[nome] ? `<h3 class="font-bold text-lg mt-8 mb-3">Formazioni e ballottaggi</h3>${bloccoFormazioni(nome, true)}` : ''}
         ${ops.length ? `<h3 class="font-bold text-lg mt-8 mb-3">Mercato</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-4">${raggruppaOperazioni((D.mercato.operazioni || []).filter(o => ops.some(x => x.id_operazione === o.id_operazione))).map(renderOperazione).join('')}</div>` : ''}`;
     container.querySelector('#torna').addEventListener('click', () => { State.view = State.vistaPrecedente || 'home'; renderView(); });
     // grafico: fantapunti della squadra (Campionato) contro la media della lega di ogni giornata
@@ -1882,3 +1888,152 @@ function renderSquadra(container) {
 document.addEventListener('DOMContentLoaded', initApp);
 
     
+
+// --- Rose, formazioni e scambi (passo 12; D-30, D-32, D-39): solo somme per squadra, variazioni e percentuali,
+// mai la quotazione di un singolo giocatore. Dati in State.data.rose (contratto in script/pubblica_rose.py).
+const segno = v => v === null || v === undefined ? '–' : (v > 0 ? '+' : '') + v;
+const colSegno = v => v > 0 ? 'text-accent' : v < 0 ? 'text-danger' : 'text-muted';
+const NOMI_RUOLO = { P: 'Portieri', D: 'Difesa', C: 'Centrocampo', A: 'Attacco' };
+
+function bloccoFormazioni(nome, compatto = false) {
+    const F = State.data.rose?.formazioni?.[nome];
+    if(!F) return '';
+    const barra = F.moduli.map(([m, p], i) => `<div class="h-6 flex items-center justify-center text-[11px] font-bold text-white overflow-hidden" style="width:${p}%;background:${['#3b82f6', '#22c55e', '#f59e0b', '#ef4444', '#a855f7', '#9ca3af'][i % 6]}" title="${m}: ${p}%">${p >= 12 ? `${m} ${p}%` : ''}</div>`).join('');
+    const legenda = F.moduli.map(([m, p]) => `${m} <b>${p}%</b>`).join(' · ');
+    const tipo = ['P', 'D', 'C', 'A'].map(r => {
+        const g = F.formazione_tipo.filter(x => x[1] === r);
+        return g.length ? `<div class="flex flex-wrap gap-1 justify-center">${g.map(([n, , p]) => `<span class="inline-flex items-center gap-1 surface border border-theme rounded-lg px-2 py-1 text-xs">${badgeRuolo(r)}<span class="font-semibold">${esc(n)}</span><span class="text-muted">${p}%</span></span>`).join('')}</div>` : '';
+    }).reverse().join('');
+    const ball = F.ballottaggi.length ? F.ballottaggi.map(b => `
+        <div class="p-3 flex items-start gap-2">${badgeRuolo(b.ruolo)}<div class="min-w-0 flex-1">
+            <div class="text-sm">${b.giocatori.map((n, i) => `<span class="font-semibold">${esc(n)}</span> <span class="font-mono">${b.titolare_pct[i]}%</span>`).join(' <span class="text-muted">vs</span> ')}</div>
+            <div class="text-xs text-muted">${b.giocatori.length === 3 ? 'tre giocatori per un posto' : 'due giocatori per un posto'}: ne gioca uno solo nel ${b.alternanza_pct}% delle ${b.giornate} giornate in cui almeno uno è titolare</div>
+        </div></div>`).join('') : '<div class="p-3 text-sm text-muted">Nessun ballottaggio netto.</div>';
+    const fissi = F.titolari_fissi.length ? F.titolari_fissi.map(([n, r, p]) => `<span class="inline-flex items-center gap-1 mr-2">${badgeRuolo(r)}${esc(n)} <span class="text-muted">${p}%</span></span>`).join('') : '<span class="text-muted">nessuno</span>';
+    const t = (titolo, v, n = '') => `<div class="surface rounded-2xl border border-theme p-3"><div class="text-xs text-muted font-semibold uppercase tracking-wider mb-1">${titolo}</div><div class="text-lg font-black">${v}</div>${n ? `<div class="text-xs text-muted mt-1">${n}</div>` : ''}</div>`;
+    return `
+        <div class="surface rounded-2xl border border-theme p-4 mb-4">
+            <div class="flex items-center justify-between mb-2"><h4 class="font-bold">Moduli usati</h4><span class="text-xs text-muted">ultimo: <b>${esc(F.ultimo_modulo || '–')}</b> · ${F.giornate} giornate</span></div>
+            <div class="flex rounded-lg overflow-hidden mb-2">${barra}</div>
+            <div class="text-xs text-muted">${legenda}</div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+            <div class="surface rounded-2xl border border-theme p-4">
+                <h4 class="font-bold mb-1">Formazione tipo</h4>
+                <p class="text-xs text-muted mb-3">Nel modulo più usato, i giocatori di oggi schierati più spesso (percentuale di giornate da titolare su quelle in rosa).</p>
+                <div class="flex flex-col gap-2">${tipo}</div>
+                <div class="text-xs mt-3"><span class="text-muted">Titolari fissi (almeno 80%):</span> ${fissi}</div>
+            </div>
+            <div class="surface rounded-2xl border border-theme overflow-hidden">
+                <div class="p-4 pb-2"><h4 class="font-bold">Ballottaggi</h4><p class="text-xs text-muted">Giocatori dello stesso ruolo che si alternano per un posto: quando gioca uno, l'altro resta fuori.</p></div>
+                <div class="divide-y divide-[var(--border)]">${ball}</div>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            ${t('Punti lasciati in panchina', `${fmtNum(F.panchina_media)} <span class="text-sm font-normal text-muted">a giornata</span>`, 'rispetto alla miglior formazione possibile con i convocati che hanno preso voto')}
+            ${t('Titolari senza voto', F.senza_voto_pct ? `${F.senza_voto_pct}%` : 'nessuno', F.senza_voto_pct ? `sostituiti dalla panchina nel ${F.sostituiti_pct ?? '–'}% dei casi` : '')}
+            ${t('Modificatore difesa', `${segno(F.modificatore_punti)} <span class="text-sm font-normal text-muted">fp</span>`, `partite decise dal modificatore: ${F.modificatore_partite_decise ?? 0}`)}
+            ${t('Invio della formazione', `${F.invio_ore_prima !== null && F.invio_ore_prima !== undefined ? fmtNum(F.invio_ore_prima) + ' h' : '–'}`, `prima dell'inizio (mediana); ${F.invio_ultima_ora_pct ? `nell'ultima ora il ${F.invio_ultima_ora_pct}% delle volte` : 'mai nell\'ultima ora'}`)}
+        </div>
+        ${F.decisivi.length ? `<p class="text-xs text-muted mt-3">Decisivi (partite in cui senza di loro il risultato sarebbe stato peggiore): ${F.decisivi.map(([n, k]) => `<b class="text-main">${esc(n)}</b> ${k}`).join(', ')}</p>` : ''}`;
+}
+
+function renderRose(container) {
+    const R = State.data.rose;
+    if(!R) { container.innerHTML = '<div class="p-8 text-center text-muted">Le statistiche sulle rose compariranno a breve.</div>'; return; }
+    const sq = n => State.data.squadre.find(q => q.nome === n) || { nome: n };
+    const nomeSq = n => `<td class="py-2 px-2"><div class="flex items-center gap-2 min-w-0">${renderStemma(sq(n), 'w-6 h-6')}<span class="truncate max-w-[110px] sm:max-w-none font-semibold" data-squadra="${esc(n)}">${esc(n)}</span></div></td>`;
+    const ini = n => R.valore[n][0], oggi = n => R.valore[n][R.valore[n].length - 1];
+    const ordine = Object.keys(R.valore).sort((a, b) => oggi(b)[1] - oggi(a)[1]);
+    const righeValore = ordine.map((n, i) => {
+        const d = oggi(n)[1] - ini(n)[1];
+        return `<tr class="border-b border-theme"><td class="py-2 px-2 text-center text-muted">${i + 1}</td>${nomeSq(n)}
+            <td class="py-2 px-1 sm:px-2 text-center font-mono font-bold">${oggi(n)[1]}</td>
+            <td class="py-2 px-1 sm:px-2 text-center font-mono font-bold ${colSegno(d)}">${segno(d)}</td>
+            <td class="py-2 px-2 text-center font-mono hidden sm:table-cell">${oggi(n)[2] ?? '–'}</td>
+            <td class="py-2 px-2 text-center font-mono hidden sm:table-cell text-muted">${ini(n)[1]}</td></tr>`;
+    }).join('');
+    const fiuto = Object.entries(R.fiuto).sort((a, b) => b[1].crescita - a[1].crescita).map(([n, x], i) => `
+        <tr class="border-b border-theme"><td class="py-2 px-2 text-center text-muted">${i + 1}</td>${nomeSq(n)}
+            <td class="py-2 px-1 sm:px-2 text-center font-mono font-bold ${colSegno(x.crescita)}">${segno(x.crescita)} <span class="text-xs font-normal">(${segno(x.crescita_pct)}%)</span></td>
+            <td class="py-2 px-2 text-xs hidden sm:table-cell"><span class="text-accent font-bold">▲</span> ${esc(x.colpo[0])} ${segno(x.colpo[1])}</td>
+            <td class="py-2 px-2 text-xs hidden sm:table-cell"><span class="text-danger font-bold">▼</span> ${esc(x.flop[0])} ${segno(x.flop[1])}</td>
+            <td class="py-2 px-2 text-center font-mono hidden md:table-cell">${fmtNum(x.indice_spesa, 2)}</td></tr>`).join('');
+    const mov = (lista, cls) => lista.map(([n, s, d]) => `<div class="flex items-center gap-2 py-1">${renderStemma(sq(s), 'w-6 h-6')}<div class="min-w-0 flex-1"><div class="text-sm font-semibold truncate">${esc(n)}</div><div class="text-xs text-muted truncate" data-squadra="${esc(s)}">${esc(s)}</div></div><b class="font-mono ${cls}">${segno(d)}</b></div>`).join('');
+    // scambi: saldo di quotazione e punti in classifica con e senza lo scambio
+    const pt = v => v === null || v === undefined ? '<span class="text-muted">–</span>' : `<b class="font-mono ${colSegno(v)}">${segno(v)}</b>`;
+    const scambi = R.scambi.map(c => `
+        <div class="surface rounded-2xl border border-theme overflow-hidden">
+            <div class="p-3 border-b border-theme flex items-center justify-between"><span class="font-bold">${esc(c.id.replace('+', ' + '))}</span><span class="text-xs text-muted">${dataBreve(c.giorno)} · vale dalla ${gLega(c.vale_dalla)}ª giornata · ${c.giornate_valutate} giornate valutate</span></div>
+            <div class="divide-y divide-[var(--border)]">${Object.entries(c.squadre).map(([n, x]) => `
+                <div class="p-3">
+                    <div class="flex items-center gap-2 mb-1">${renderStemma(sq(n), 'w-6 h-6')}<span class="font-semibold" data-squadra="${esc(n)}">${esc(n)}</span></div>
+                    <div class="text-xs mb-2"><span class="text-accent font-bold">IN</span> ${x.riceve.map(esc).join(', ') || '–'} · <span class="text-danger font-bold">OUT</span> ${x.cede.map(esc).join(', ') || '–'}</div>
+                    <div class="grid grid-cols-2 gap-2 text-center text-xs">
+                        <div><div class="text-muted">Valore allo scambio</div><b class="font-mono ${colSegno(x.saldo_allo_scambio)}">${segno(x.saldo_allo_scambio)}</b></div>
+                        <div><div class="text-muted">Valore oggi</div><b class="font-mono ${colSegno(x.saldo_oggi)}">${segno(x.saldo_oggi)}</b></div>
+                        <div><div class="text-muted">Punti Campionato</div>${pt(x.punti.Campionato)}${x.punti_variante.Campionato !== x.punti.Campionato ? ` <span class="text-muted">(${segno(x.punti_variante.Campionato)})</span>` : ''}</div>
+                        <div><div class="text-muted">Punti Champions</div>${pt(x.punti['Champions League'])}${x.punti_variante['Champions League'] !== x.punti['Champions League'] ? ` <span class="text-muted">(${segno(x.punti_variante['Champions League'])})</span>` : ''}</div>
+                    </div>
+                    <div class="text-xs text-muted mt-2">${x.impiego.map(i => `${esc(i.giocatore)} ${i.titolare_pct ? `titolare nel ${i.titolare_pct}% delle giornate` : 'mai titolare'}${i.al_posto_di ? ` (nell'ipotesi senza scambio: ${esc(i.al_posto_di)})` : ''}`).join(' · ')}${x.modulo_prima && x.modulo_dopo && x.modulo_prima !== x.modulo_dopo ? ` · modulo più usato: ${esc(x.modulo_prima)} → ${esc(x.modulo_dopo)}` : ''}</div>
+                </div>`).join('')}</div>
+            ${c.partite_cambiate.length ? `<div class="p-3 border-t border-theme text-xs"><div class="text-muted mb-1">Risultati che sarebbero cambiati senza lo scambio:</div>${c.partite_cambiate.map(d => `<div>${gLega(d.giornata)}ª ${d.competizione === 'Campionato' ? '' : '· Champions '}· ${esc(d.partita)} <b class="font-mono">${esc(d.vero)}</b> → <b class="font-mono">${esc(d.senza_scambio)}</b></div>`).join('')}</div>` : ''}
+        </div>`).join('');
+    // totale dei punti per squadra (Campionato)
+    const tot = {};
+    R.scambi.forEach(c => Object.entries(c.squadre).forEach(([n, x]) => { if(x.punti.Campionato !== null && x.punti.Campionato !== undefined) tot[n] = (tot[n] || 0) + x.punti.Campionato; }));
+    const totale = Object.entries(tot).filter(([, v]) => v).sort((a, b) => b[1] - a[1]).map(([n, v]) => `<div class="flex items-center gap-2 py-1">${renderStemma(sq(n), 'w-6 h-6')}<span class="flex-1 text-sm font-semibold truncate" data-squadra="${esc(n)}">${esc(n)}</span><b class="font-mono ${colSegno(v)}">${segno(v)}</b></div>`).join('');
+    const scelta = State.roseSquadra && R.formazioni[State.roseSquadra] ? State.roseSquadra : Object.keys(R.formazioni).sort()[0];
+    container.innerHTML = `
+        <p class="text-sm text-muted mb-6">Valori basati sulla quotazione Classic di Fantacalcio.it, aggiornata dopo la ${gLega(R.quotazioni_dopo)}ª giornata. Qui compaiono solo somme per squadra e variazioni, non le quotazioni dei singoli giocatori.</p>
+        <h3 class="font-bold text-lg mb-1">💰 Valore delle rose</h3>
+        <p class="text-sm text-muted mb-3">Somma delle quotazioni di tutti i giocatori in rosa. "Migliori 11": gli 11 più quotati nel modulo che la squadra usa. Variazione rispetto all'asta.</p>
+        <div class="surface rounded-2xl border border-theme overflow-hidden mb-4">
+            <table class="w-full text-sm border-collapse">
+                <thead class="border-b border-theme bg-black/10 text-xs uppercase text-muted"><tr><th class="py-2 px-2">#</th><th class="py-2 px-2 text-left">Squadra</th><th class="py-2 px-1 sm:px-2 text-accent">Valore</th><th class="py-2 px-1 sm:px-2">Dall'asta</th><th class="py-2 px-2 hidden sm:table-cell">Migliori 11</th><th class="py-2 px-2 hidden sm:table-cell">All'asta</th></tr></thead>
+                <tbody>${righeValore}</tbody></table>
+        </div>
+        <div class="surface rounded-2xl border border-theme p-4 mb-8"><h4 class="font-bold mb-2">Valore della rosa all\'inizio di ogni giornata</h4><div class="h-72"><canvas id="roseChart"></canvas></div></div>
+        <h3 class="font-bold text-lg mb-1">🔎 Fiuto all'asta</h3>
+        <p class="text-sm text-muted mb-3">Quanto sono cresciuti di valore i giocatori comprati all'asta (tutti, anche quelli ceduti in seguito), con il colpo e il flop. Indice di spesa: quanto la squadra ha speso rispetto al valore di listino di ciò che ha comprato, in confronto alla lega (1 = in linea, sopra 1 = ha pagato più del listino).</p>
+        <div class="surface rounded-2xl border border-theme overflow-hidden mb-8">
+            <table class="w-full text-sm border-collapse">
+                <thead class="border-b border-theme bg-black/10 text-xs uppercase text-muted"><tr><th class="py-2 px-2">#</th><th class="py-2 px-2 text-left">Squadra</th><th class="py-2 px-1 sm:px-2 text-accent">Crescita</th><th class="py-2 px-2 text-left hidden sm:table-cell">Colpo</th><th class="py-2 px-2 text-left hidden sm:table-cell">Flop</th><th class="py-2 px-2 hidden md:table-cell">Indice spesa</th></tr></thead>
+                <tbody>${fiuto}</tbody></table>
+        </div>
+        <h3 class="font-bold text-lg mb-3">📈 Chi sale e chi scende</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+            <div class="surface rounded-2xl border border-theme p-4"><div class="text-xs text-muted font-semibold uppercase tracking-wider mb-2">Più cresciuti dall'asta</div>${mov(R.movimenti.saliti, 'text-accent')}</div>
+            <div class="surface rounded-2xl border border-theme p-4"><div class="text-xs text-muted font-semibold uppercase tracking-wider mb-2">Più calati dall'asta</div>${mov(R.movimenti.scesi, 'text-danger')}</div>
+        </div>
+        <h3 class="font-bold text-lg mb-1">🔁 Scambi: chi ci ha guadagnato</h3>
+        <p class="text-sm text-muted mb-3"><b>Valore</b>: quotazione dei giocatori ricevuti meno quella dei ceduti, al momento dello scambio e oggi. <b>Punti</b>: punti in classifica in più (+) o in meno (−) rispetto all'ipotesi che lo scambio non fosse avvenuto. Ogni partita viene rigiocata con le formazioni vere, mettendo il giocatore ceduto al posto di quello arrivato dello stesso ruolo (abbinati in base a quanto giocano e alla quotazione), con le regole di Leghe. È una <b>stima</b>: l'allenatore avrebbe potuto fare scelte diverse; tra parentesi, se diverso, il risultato supponendo che un ceduto che prima stava quasi sempre in panchina sarebbe rimasto in panchina. Gli scambi dello stesso giorno contano come uno solo. La stima si aggiorna a ogni giornata.</p>
+        ${totale ? `<div class="surface rounded-2xl border border-theme p-4 mb-4 max-w-md"><div class="text-xs text-muted font-semibold uppercase tracking-wider mb-2">Totale punti in Campionato grazie agli scambi</div>${totale}</div>` : ''}
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-8 items-start">${scambi}</div>
+        <h3 class="font-bold text-lg mb-3">📋 Formazioni</h3>
+        <div class="flex flex-wrap gap-2 mb-4" id="rose-squadre">${Object.keys(R.formazioni).sort().map(n => `<button data-rose-sq="${esc(n)}" class="px-3 py-1 rounded-lg border border-theme text-sm ${n === scelta ? 'bg-white/10 font-bold' : 'text-muted'}">${esc(n)}</button>`).join('')}</div>
+        <div id="rose-formazioni">${bloccoFormazioni(scelta)}</div>`;
+    container.querySelectorAll('[data-rose-sq]').forEach(b => b.addEventListener('click', () => { State.roseSquadra = b.dataset.roseSq; renderRose(container); }));
+    renderRoseChart();
+}
+
+function renderRoseChart() {
+    const canvas = document.getElementById('roseChart');
+    const R = State.data.rose;
+    if(!canvas || !R || typeof Chart === 'undefined') return;
+    const giornate = R.valore[Object.keys(R.valore)[0]].map(r => r[0]);
+    const labels = giornate.map((g, i) => i === 0 ? 'Asta' : `${gLega(g)}ª`);
+    const textColor = State.theme === 'dark' ? '#9ca3af' : '#6b7280';
+    const gridColor = State.theme === 'dark' ? '#333633' : '#e5e7eb';
+    const datasets = Object.entries(R.valore).map(([n, serie]) => {
+        const c = State.data.squadre.find(s => s.nome === n)?.colore || '#888';
+        return { label: n, data: serie.map(r => r[1]), borderColor: c, backgroundColor: c, borderWidth: 2, tension: 0.3, pointRadius: 0, pointHoverRadius: 5 };
+    });
+    if(State.chartInstance) State.chartInstance.destroy();
+    State.chartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'line', data: { labels, datasets },
+        options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { position: 'bottom', labels: { color: textColor, boxWidth: 10, font: { size: 10 } } } },
+            scales: { x: { ticks: { color: textColor }, grid: { color: gridColor } }, y: { ticks: { color: textColor }, grid: { color: gridColor } } } }
+    });
+}
