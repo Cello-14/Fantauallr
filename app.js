@@ -1774,6 +1774,7 @@ function renderSquadra(container) {
                 <div class="flex flex-wrap gap-1">${pr.map((p, k) => `<div class="text-center rounded-lg px-2 py-1 text-xs ${poss && !poss.includes(k + 1) ? 'text-danger' : ''}" style="background: rgba(190,242,100,${Math.min(0.85, 0.08 + p * 1.6).toFixed(2)}); color: ${p > 0.3 ? '#111' : 'inherit'}"><div class="text-[10px] opacity-70">${k + 1}ª</div><b>${testoCella(t, nome, k)}</b></div>`).join('')}</div>
                 ${aggregati(t, pr)}</div>`;
         }).join('')}</div>` : ''}
+        ${D.rose?.formazioni?.[nome] ? `<h3 class="font-bold text-lg mb-3">Formazioni e ballottaggi</h3><div class="mb-6">${bloccoFormazioni(nome, true)}</div>` : ''}
         <div class="surface rounded-2xl border border-theme p-4 mb-6 h-72 flex flex-col">
             <h3 class="font-bold mb-2">Fantapunti giornata per giornata</h3>
             <div class="flex-1 relative"><canvas id="grafico-squadra"></canvas></div>
@@ -1837,7 +1838,6 @@ function renderSquadra(container) {
                 }).join('') : '<div class="p-4 text-sm text-muted">Nessuna partita giocata.</div>'}</div>
             </div>
         </div>
-        ${D.rose?.formazioni?.[nome] ? `<h3 class="font-bold text-lg mt-8 mb-3">Formazioni e ballottaggi</h3>${bloccoFormazioni(nome, true)}` : ''}
         ${ops.length ? `<h3 class="font-bold text-lg mt-8 mb-3">Mercato</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-4">${raggruppaOperazioni((D.mercato.operazioni || []).filter(o => ops.some(x => x.id_operazione === o.id_operazione))).map(renderOperazione).join('')}</div>` : ''}`;
     container.querySelector('#torna').addEventListener('click', () => { State.view = State.vistaPrecedente || 'home'; renderView(); });
     // grafico: fantapunti della squadra (Campionato) contro la media della lega di ogni giornata
@@ -1902,7 +1902,8 @@ function bloccoFormazioni(nome, compatto = false) {
     const legenda = F.moduli.map(([m, p]) => `${m} <b>${p}%</b>`).join(' · ');
     const tipo = ['P', 'D', 'C', 'A'].map(r => {
         const g = F.formazione_tipo.filter(x => x[1] === r);
-        return g.length ? `<div class="flex flex-wrap gap-1 justify-center">${g.map(([n, , p]) => `<span class="inline-flex items-center gap-1 surface border border-theme rounded-lg px-2 py-1 text-xs">${badgeRuolo(r)}<span class="font-semibold">${esc(n)}</span><span class="text-muted">${p}%</span></span>`).join('')}</div>` : '';
+        // una riga per reparto, in colonne uguali: ci stanno anche 4 o 5 giocatori sulla stessa riga (anche sul telefono)
+        return g.length ? `<div class="grid gap-1 mx-auto w-full" style="grid-template-columns:repeat(${g.length},minmax(0,1fr));max-width:${g.length * 120}px">${g.map(([n, , p]) => `<div class="min-w-0 surface border border-theme rounded-lg px-1 py-1 text-center" style="border-left:3px solid ${COLORI_RUOLO[r]}" title="${esc(n)}: titolare nel ${p}% delle giornate"><div class="text-xs font-semibold leading-tight break-words">${esc(n)}</div><div class="text-[11px] text-muted">${p}%</div></div>`).join('')}</div>` : '';
     }).reverse().join('');
     const ball = F.ballottaggi.length ? F.ballottaggi.map(b => `
         <div class="p-3 flex items-start gap-2">${badgeRuolo(b.ruolo)}<div class="min-w-0 flex-1">
@@ -1920,7 +1921,7 @@ function bloccoFormazioni(nome, compatto = false) {
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
             <div class="surface rounded-2xl border border-theme p-4">
                 <h4 class="font-bold mb-1">Formazione tipo</h4>
-                <p class="text-xs text-muted mb-3">Nel modulo più usato, i giocatori di oggi schierati più spesso (percentuale di giornate da titolare su quelle in rosa).</p>
+                <p class="text-xs text-muted mb-3">Nel modulo più usato, i giocatori di oggi schierati più spesso (percentuale di giornate da titolare su quelle in rosa). Colore a sinistra: <span style=\"color:#ef4444\">attacco</span>, <span style=\"color:#3b82f6\">centrocampo</span>, <span style=\"color:#22c55e\">difesa</span>, <span style=\"color:#f59e0b\">portiere</span>.</p>
                 <div class="flex flex-col gap-2">${tipo}</div>
                 <div class="text-xs mt-3"><span class="text-muted">Titolari fissi (almeno 80%):</span> ${fissi}</div>
             </div>
