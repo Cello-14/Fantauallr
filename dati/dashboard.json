@@ -1,6 +1,6 @@
 {
  "versione_contratto": 1,
- "aggiornato": "2026-12-31T22:13",
+ "aggiornato": "2026-12-31T22:34",
  "provvisori": [],
  "lega": {
   "nome": "FANTAUALLR 2026-27",
@@ -12710,12 +12710,12 @@
        "Gaetano",
        "Piotrowski"
       ],
-      "titolare_pct": [
-       71,
-       21,
-       29
+      "quote_pct": [
+       50,
+       14,
+       14,
+       22
       ],
-      "alternanza_pct": 79,
       "giornate": 14
      },
      {
@@ -12724,11 +12724,11 @@
        "Mandas",
        "Perri"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        71,
-       29
+       29,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 14
      },
      {
@@ -12737,11 +12737,11 @@
        "Gaspar K.",
        "Zappacosta"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        27,
-       73
+       73,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 11
      },
      {
@@ -12750,11 +12750,11 @@
        "Lang",
        "Maldini"
       ],
-      "titolare_pct": [
-       43,
-       79
+      "quote_pct": [
+       22,
+       57,
+       21
       ],
-      "alternanza_pct": 79,
       "giornate": 14
      }
     ],
@@ -12777,7 +12777,7 @@
       2
      ]
     ],
-    "invio_ore_prima": 5.8,
+    "invio_ore_prima": 5.752,
     "invio_ultima_ora_pct": 29
    },
    "Cardiff": {
@@ -12880,12 +12880,12 @@
        "Lucumì",
        "Olivera"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        20,
        40,
-       40
+       40,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 5
      },
      {
@@ -12894,11 +12894,11 @@
        "Meret",
        "Milinkovic-Savic V."
       ],
-      "titolare_pct": [
+      "quote_pct": [
        31,
-       69
+       69,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 13
      },
      {
@@ -12907,11 +12907,11 @@
        "Thorstvedt",
        "Cristante"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        50,
-       50
+       50,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 4
      },
      {
@@ -12920,11 +12920,11 @@
        "Pavard",
        "Provstgaard"
       ],
-      "titolare_pct": [
-       27,
-       82
+      "quote_pct": [
+       18,
+       73,
+       9
       ],
-      "alternanza_pct": 91,
       "giornate": 11
      },
      {
@@ -12933,11 +12933,11 @@
        "Spinazzola",
        "Troilo"
       ],
-      "titolare_pct": [
-       75,
-       42
+      "quote_pct": [
+       58,
+       25,
+       17
       ],
-      "alternanza_pct": 83,
       "giornate": 12
      }
     ],
@@ -12960,8 +12960,8 @@
       1
      ]
     ],
-    "invio_ore_prima": 2.0,
-    "invio_ultima_ora_pct": 36
+    "invio_ore_prima": 1.985,
+    "invio_ultima_ora_pct": 43
    },
    "FC Canzanella": {
     "giornate": 14,
@@ -13091,11 +13091,11 @@
        "Isaksen",
        "McKennie"
       ],
-      "titolare_pct": [
-       64,
-       55
+      "quote_pct": [
+       46,
+       36,
+       18
       ],
-      "alternanza_pct": 82,
       "giornate": 11
      }
     ],
@@ -13118,7 +13118,7 @@
       2
      ]
     ],
-    "invio_ore_prima": 2.2,
+    "invio_ore_prima": 2.244,
     "invio_ultima_ora_pct": 14
    },
    "Fresencvaros": {
@@ -13235,12 +13235,12 @@
        "Pisilli",
        "Samardzic"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        36,
-       43,
-       43
+       22,
+       21,
+       21
       ],
-      "alternanza_pct": 79,
       "giornate": 14
      },
      {
@@ -13249,11 +13249,11 @@
        "Corvi",
        "Skorupski"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        31,
-       69
+       69,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 13
      },
      {
@@ -13262,11 +13262,11 @@
        "Kristensen T.",
        "Tiago Gabriel"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        80,
-       20
+       20,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 5
      },
      {
@@ -13275,11 +13275,11 @@
        "Martinez L.",
        "Tourè E."
       ],
-      "titolare_pct": [
-       75,
-       42
+      "quote_pct": [
+       58,
+       25,
+       17
       ],
-      "alternanza_pct": 83,
       "giornate": 12
      }
     ],
@@ -13302,7 +13302,7 @@
       1
      ]
     ],
-    "invio_ore_prima": 0.7,
+    "invio_ore_prima": 0.691,
     "invio_ultima_ora_pct": 71
    },
    "Friskoni FC": {
@@ -13408,11 +13408,11 @@
        "Martinez Jo.",
        "Provedel"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        71,
-       29
+       29,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 14
      },
      {
@@ -13421,11 +13421,11 @@
        "Baldanzi",
        "Schmid"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        29,
-       71
+       71,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 14
      },
      {
@@ -13434,11 +13434,11 @@
        "Bartesaghi",
        "Rodriguez Ju."
       ],
-      "titolare_pct": [
+      "quote_pct": [
+       43,
        50,
-       57
+       7
       ],
-      "alternanza_pct": 93,
       "giornate": 14
      },
      {
@@ -13447,11 +13447,11 @@
        "Chalobah T.",
        "Kempf"
       ],
-      "titolare_pct": [
-       57,
-       50
+      "quote_pct": [
+       50,
+       43,
+       7
       ],
-      "alternanza_pct": 93,
       "giornate": 14
      },
      {
@@ -13460,11 +13460,11 @@
        "Diouf",
        "Hutchinson"
       ],
-      "titolare_pct": [
-       69,
-       38
+      "quote_pct": [
+       61,
+       31,
+       8
       ],
-      "alternanza_pct": 92,
       "giornate": 13
      }
     ],
@@ -13487,7 +13487,7 @@
       1
      ]
     ],
-    "invio_ore_prima": 3.2,
+    "invio_ore_prima": 3.189,
     "invio_ultima_ora_pct": 21
    },
    "Gin Tony FC": {
@@ -13598,12 +13598,12 @@
        "Falcone",
        "Palmisani"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        43,
        21,
-       36
+       36,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 14
      },
      {
@@ -13612,11 +13612,11 @@
        "Bonny",
        "Romero D."
       ],
-      "titolare_pct": [
+      "quote_pct": [
        50,
-       50
+       50,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 10
      },
      {
@@ -13625,11 +13625,11 @@
        "Cambiaso",
        "Ostigard"
       ],
-      "titolare_pct": [
-       33,
-       83
+      "quote_pct": [
+       17,
+       67,
+       16
       ],
-      "alternanza_pct": 83,
       "giornate": 12
      }
     ],
@@ -13652,7 +13652,7 @@
       2
      ]
     ],
-    "invio_ore_prima": 3.4,
+    "invio_ore_prima": 3.351,
     "invio_ultima_ora_pct": 43
    },
    "Milan & Shiro": {
@@ -13757,11 +13757,11 @@
        "Carnesecchi",
        "Sportiello"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        71,
-       29
+       29,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 14
      },
      {
@@ -13770,11 +13770,11 @@
        "Beto",
        "Elphege"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        67,
-       33
+       33,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 12
      },
      {
@@ -13783,11 +13783,11 @@
        "Fitz-Jim",
        "Keita M."
       ],
-      "titolare_pct": [
-       60,
-       50
+      "quote_pct": [
+       50,
+       40,
+       10
       ],
-      "alternanza_pct": 90,
       "giornate": 10
      },
      {
@@ -13796,11 +13796,11 @@
        "Bowie",
        "Diao"
       ],
-      "titolare_pct": [
-       67,
-       50
+      "quote_pct": [
+       50,
+       33,
+       17
       ],
-      "alternanza_pct": 83,
       "giornate": 12
      }
     ],
@@ -13823,7 +13823,7 @@
       1
      ]
     ],
-    "invio_ore_prima": 2.1,
+    "invio_ore_prima": 2.101,
     "invio_ultima_ora_pct": 43
    },
    "Real Sandro CF": {
@@ -13937,12 +13937,12 @@
        "Kaiki",
        "Coco"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        20,
        60,
-       20
+       20,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 5
      },
      {
@@ -13951,11 +13951,11 @@
        "Zielinski",
        "Ellertsson"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        50,
-       50
+       50,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 4
      }
     ],
@@ -13978,7 +13978,7 @@
       2
      ]
     ],
-    "invio_ore_prima": 0.2,
+    "invio_ore_prima": 0.228,
     "invio_ultima_ora_pct": 93
    },
    "SOMMO FC": {
@@ -14100,12 +14100,12 @@
        "Idzes",
        "Sutalo J."
       ],
-      "titolare_pct": [
-       25,
+      "quote_pct": [
+       13,
        50,
-       38
+       25,
+       12
       ],
-      "alternanza_pct": 88,
       "giornate": 8
      },
      {
@@ -14114,11 +14114,11 @@
        "Jones C.",
        "Mandragora"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        57,
-       43
+       43,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 7
      },
      {
@@ -14127,11 +14127,11 @@
        "Colombo",
        "Piccoli"
       ],
-      "titolare_pct": [
-       43,
-       71
+      "quote_pct": [
+       29,
+       57,
+       14
       ],
-      "alternanza_pct": 86,
       "giornate": 7
      }
     ],
@@ -14154,7 +14154,7 @@
       1
      ]
     ],
-    "invio_ore_prima": 0.9,
+    "invio_ore_prima": 0.911,
     "invio_ultima_ora_pct": 64
    },
    "Sassuoli": {
@@ -14270,12 +14270,12 @@
        "Diego Carlos",
        "Mitaj"
       ],
-      "titolare_pct": [
+      "quote_pct": [
+       34,
        33,
        33,
-       33
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 9
      },
      {
@@ -14285,12 +14285,12 @@
        "Chukwueze",
        "Odgaard"
       ],
-      "titolare_pct": [
-       60,
-       20,
-       40
+      "quote_pct": [
+       40,
+       0,
+       40,
+       20
       ],
-      "alternanza_pct": 80,
       "giornate": 10
      },
      {
@@ -14299,11 +14299,11 @@
        "Gollini",
        "Svilar"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        31,
-       69
+       69,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 13
      },
      {
@@ -14312,11 +14312,11 @@
        "Davis K.",
        "Geubbels"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        75,
-       25
+       25,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 12
      }
     ],
@@ -14339,7 +14339,7 @@
       1
      ]
     ],
-    "invio_ore_prima": 3.0,
+    "invio_ore_prima": 2.966,
     "invio_ultima_ora_pct": 36
    },
    "Standard HEGI": {
@@ -14455,11 +14455,11 @@
        "Kean",
        "Varela G."
       ],
-      "titolare_pct": [
+      "quote_pct": [
        21,
-       79
+       79,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 14
      },
      {
@@ -14468,11 +14468,11 @@
        "Caprile",
        "Okoye"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        69,
-       31
+       31,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 13
      },
      {
@@ -14481,11 +14481,11 @@
        "Belghali",
        "Pedraza"
       ],
-      "titolare_pct": [
-       70,
-       40
+      "quote_pct": [
+       60,
+       30,
+       10
       ],
-      "alternanza_pct": 90,
       "giornate": 10
      },
      {
@@ -14494,11 +14494,11 @@
        "Perrone",
        "Gonzalez N."
       ],
-      "titolare_pct": [
-       67,
-       44
+      "quote_pct": [
+       56,
+       33,
+       11
       ],
-      "alternanza_pct": 89,
       "giornate": 9
      }
     ],
@@ -14521,7 +14521,7 @@
       1
      ]
     ],
-    "invio_ore_prima": 5.1,
+    "invio_ore_prima": 5.106,
     "invio_ultima_ora_pct": 36
    },
    "Union Sg": {
@@ -14633,12 +14633,12 @@
        "Milla",
        "Romano"
       ],
-      "titolare_pct": [
-       58,
+      "quote_pct": [
+       50,
+       8,
        25,
-       33
+       17
       ],
-      "alternanza_pct": 83,
       "giornate": 12
      },
      {
@@ -14648,12 +14648,12 @@
        "Di Lorenzo",
        "Favasuli"
       ],
-      "titolare_pct": [
-       21,
-       79,
-       29
+      "quote_pct": [
+       7,
+       57,
+       14,
+       22
       ],
-      "alternanza_pct": 79,
       "giornate": 14
      },
      {
@@ -14662,11 +14662,11 @@
        "Bobcek",
        "Raimondo"
       ],
-      "titolare_pct": [
+      "quote_pct": [
        30,
-       70
+       70,
+       0
       ],
-      "alternanza_pct": 100,
       "giornate": 10
      },
      {
@@ -14675,11 +14675,11 @@
        "Dybala",
        "Osmajic"
       ],
-      "titolare_pct": [
-       62,
-       62
+      "quote_pct": [
+       39,
+       38,
+       23
       ],
-      "alternanza_pct": 77,
       "giornate": 13
      }
     ],
@@ -14702,7 +14702,7 @@
       2
      ]
     ],
-    "invio_ore_prima": 0.3,
+    "invio_ore_prima": 0.311,
     "invio_ultima_ora_pct": 93
    }
   }

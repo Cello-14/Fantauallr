@@ -1895,6 +1895,15 @@ const segno = v => v === null || v === undefined ? '–' : (v > 0 ? '+' : '') + 
 const colSegno = v => v > 0 ? 'text-accent' : v < 0 ? 'text-danger' : 'text-muted';
 const NOMI_RUOLO = { P: 'Portieri', D: 'Difesa', C: 'Centrocampo', A: 'Attacco' };
 
+// ore (decimali) → "42 minuti", "1 ora e 5 minuti", "26 ore"
+function durata(ore) {
+    const m = Math.round(Math.abs(ore) * 60), h = Math.floor(m / 60), r = m % 60;
+    const min = r === 1 ? '1 minuto' : `${r} minuti`;
+    if(h === 0) return min;
+    const o = h === 1 ? '1 ora' : `${h} ore`;
+    return r ? `${o} e ${min}` : o;
+}
+
 function bloccoFormazioni(nome, compatto = false) {
     const F = State.data.rose?.formazioni?.[nome];
     if(!F) return '';
@@ -1907,8 +1916,8 @@ function bloccoFormazioni(nome, compatto = false) {
     }).reverse().join('');
     const ball = F.ballottaggi.length ? F.ballottaggi.map(b => `
         <div class="p-3 flex items-start gap-2">${badgeRuolo(b.ruolo)}<div class="min-w-0 flex-1">
-            <div class="text-sm">${b.giocatori.map((n, i) => `<span class="font-semibold">${esc(n)}</span> <span class="font-mono">${b.titolare_pct[i]}%</span>`).join(' <span class="text-muted">vs</span> ')}</div>
-            <div class="text-xs text-muted">${b.giocatori.length === 3 ? 'tre giocatori per un posto' : 'due giocatori per un posto'}: ne gioca uno solo nel ${b.alternanza_pct}% delle ${b.giornate} giornate in cui almeno uno è titolare</div>
+            <div class="text-sm">${b.giocatori.map((n, i) => `<span class="font-semibold">${esc(n)}</span> ${b.quote_pct[i] ? `<span class="font-mono">${b.quote_pct[i]}%</span>` : '<span class="text-muted">mai da solo</span>'}`).join(' <span class="text-muted">·</span> ')}${b.quote_pct[b.giocatori.length] ? ` <span class="text-muted">·</span> ${b.giocatori.length === 3 ? 'più di uno' : 'entrambi'} <span class="font-mono">${b.quote_pct[b.giocatori.length]}%</span>` : ''}</div>
+            <div class="text-xs text-muted">${b.giocatori.length === 3 ? 'tre giocatori per un posto' : 'due giocatori per un posto'}: chi è stato titolare da solo${b.quote_pct[b.giocatori.length] ? (b.giocatori.length === 3 ? ' e quante volte più di uno insieme' : ' e quante volte tutti e due insieme') : ''}, nelle ${b.giornate} giornate in cui almeno uno è titolare</div>
         </div></div>`).join('') : '<div class="p-3 text-sm text-muted">Nessun ballottaggio netto.</div>';
     const fissi = F.titolari_fissi.length ? F.titolari_fissi.map(([n, r, p]) => `<span class="inline-flex items-center gap-1 mr-2">${badgeRuolo(r)}${esc(n)} <span class="text-muted">${p}%</span></span>`).join('') : '<span class="text-muted">nessuno</span>';
     const t = (titolo, v, n = '') => `<div class="surface rounded-2xl border border-theme p-3"><div class="text-xs text-muted font-semibold uppercase tracking-wider mb-1">${titolo}</div><div class="text-lg font-black">${v}</div>${n ? `<div class="text-xs text-muted mt-1">${n}</div>` : ''}</div>`;
@@ -1926,7 +1935,7 @@ function bloccoFormazioni(nome, compatto = false) {
                 <div class="text-xs mt-3"><span class="text-muted">Titolari fissi (almeno 80%):</span> ${fissi}</div>
             </div>
             <div class="surface rounded-2xl border border-theme overflow-hidden">
-                <div class="p-4 pb-2"><h4 class="font-bold">Ballottaggi</h4><p class="text-xs text-muted">Giocatori dello stesso ruolo che si alternano per un posto: quando gioca uno, l'altro resta fuori.</p></div>
+                <div class="p-4 pb-2"><h4 class="font-bold">Ballottaggi</h4><p class="text-xs text-muted">Giocatori dello stesso ruolo che si contendono un posto: percentuali delle giornate in cui almeno uno è titolare (somma 100).</p></div>
                 <div class="divide-y divide-[var(--border)]">${ball}</div>
             </div>
         </div>
@@ -1934,7 +1943,7 @@ function bloccoFormazioni(nome, compatto = false) {
             ${t('Punti lasciati in panchina', `${fmtNum(F.panchina_media)} <span class="text-sm font-normal text-muted">a giornata</span>`, 'rispetto alla miglior formazione possibile con i convocati che hanno preso voto')}
             ${t('Titolari senza voto', F.senza_voto_pct ? `${F.senza_voto_pct}%` : 'nessuno', F.senza_voto_pct ? `sostituiti dalla panchina nel ${F.sostituiti_pct ?? '–'}% dei casi` : '')}
             ${t('Modificatore difesa', `${segno(F.modificatore_punti)} <span class="text-sm font-normal text-muted">fp</span>`, `partite decise dal modificatore: ${F.modificatore_partite_decise ?? 0}`)}
-            ${t('Invio della formazione', `${F.invio_ore_prima !== null && F.invio_ore_prima !== undefined ? fmtNum(F.invio_ore_prima) + ' h' : '–'}`, `prima dell'inizio (mediana); ${F.invio_ultima_ora_pct ? `nell'ultima ora il ${F.invio_ultima_ora_pct}% delle volte` : 'mai nell\'ultima ora'}`)}
+            ${t('Invio della formazione', `${F.invio_ore_prima !== null && F.invio_ore_prima !== undefined ? durata(F.invio_ore_prima) : '–'}`, `prima dell'inizio (mediana); ${F.invio_ultima_ora_pct ? `nell'ultima ora il ${F.invio_ultima_ora_pct}% delle volte` : 'mai nell\'ultima ora'}`)}
         </div>
         ${F.decisivi.length ? `<p class="text-xs text-muted mt-3">Decisivi (partite in cui senza di loro il risultato sarebbe stato peggiore): ${F.decisivi.map(([n, k]) => `<b class="text-main">${esc(n)}</b> ${k}`).join(', ')}</p>` : ''}`;
 }
