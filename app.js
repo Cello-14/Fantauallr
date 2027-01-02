@@ -1818,7 +1818,7 @@ function renderSquadra(container) {
                 ${storia.map(x => `<div class="surface rounded-2xl border border-theme p-4 mb-3">
                     <div class="font-bold">${esc(x.al)}</div>
                     <div class="text-xs text-muted mb-2">${x.rk ? `${x.rk.pos}° nel ranking storico · ${x.rk.punti} punti ranking · ${x.rk.stagioni} stagioni` : 'Prima stagione nella lega'}</div>
-                    ${x.stag.length ? `<div class="flex flex-wrap gap-1.5">${x.stag.map(y => `<div class="rounded-lg border border-theme px-2 py-1 text-xs"><span class="text-muted">${esc(y.st.slice(2))}</span> <b>${y.camp ? y.camp.posizione + 'ª' : '–'}</b>${y.altre.map(o => ` ${o.posizione === 1 ? '🏆' : '🥈'}<span class="text-muted">${esc(o.competizione)}</span>`).join('')}</div>`).join('')}</div>` : ''}
+                    ${x.stag.length ? `<div class="divide-y divide-[var(--border)] text-sm">${x.stag.map(y => `<div class="flex items-center gap-3 py-1.5"><span class="text-muted font-mono w-16 flex-shrink-0">${esc(y.st)}</span><span class="whitespace-nowrap"><b>${y.camp ? y.camp.posizione + 'ª' : '–'}</b> <span class="text-muted text-xs">in campionato</span></span><span class="min-w-0 flex-1 text-right text-xs">${y.altre.map(o => `<span class="whitespace-nowrap">${o.posizione === 1 ? '🏆' : '🥈'} ${esc(o.competizione)}</span>`).join(' · ')}</span></div>`).join('')}</div>` : ''}
                 </div>`).join('')}
             </div>
         </div>
@@ -1830,15 +1830,16 @@ function renderSquadra(container) {
                     return `<div class="p-3 flex items-center gap-3">${renderStemma(sq(avv), 'w-7 h-7')}<div class="min-w-0 flex-1"><div class="text-sm font-semibold truncate">${p.casa === nome ? 'vs' : '@'} <span data-squadra="${esc(avv)}">${esc(avv)}</span></div><div class="text-xs text-muted">${gLega(p.g)}ª giornata · ${p.c === 'Campionato' ? 'Campionato' : esc(p.f)}</div>${probProssima(p)}</div></div>`;
                 }).join('') : '<div class="p-4 text-sm text-muted">Nessuna partita in programma.</div>'}</div>
             </div>
-            <div>
+            ${ops.length ? `<div><h3 class="font-bold text-lg mb-3">Mercato</h3><div class="flex flex-col gap-4">${raggruppaOperazioni((D.mercato.operazioni || []).filter(o => ops.some(x => x.id_operazione === o.id_operazione))).map(renderOperazione).join('')}</div></div>` : ''}
+        </div>
+        <div class="mt-8">
                 <h3 class="font-bold text-lg mb-3">Risultati</h3>
-                <div class="surface rounded-2xl border border-theme divide-y divide-[var(--border)]">${giocate.length ? giocate.slice().reverse().map(p => {
+                <div class="surface rounded-2xl border border-theme overflow-hidden grid grid-cols-1 md:grid-cols-2">${giocate.length ? giocate.slice().reverse().map(p => {
                     const io = p.casa === nome ? 0 : 1, avv = io ? p.casa : p.trasf, e = esito(p);
-                    return `<div class="p-3 flex items-center gap-3"><span class="w-6 h-6 rounded-full text-[11px] font-black flex items-center justify-center text-white flex-shrink-0" style="background:${coloreEsito(e)}">${e}</span><div class="min-w-0 flex-1"><div class="text-sm font-semibold truncate">${io ? '@' : 'vs'} <span data-squadra="${esc(avv)}">${esc(avv)}</span> <b class="font-mono">${p.gol[io]}-${p.gol[1 - io]}</b></div><div class="text-xs text-muted">${gLega(p.g)}ª · ${p.c === 'Campionato' ? 'Campionato' : esc(p.f)} · ${fmtNum(p.fp[io])} fp</div></div></div>`;
+                    return `<div class="p-3 flex items-center gap-3 border-b border-theme"><span class="w-6 h-6 rounded-full text-[11px] font-black flex items-center justify-center text-white flex-shrink-0" style="background:${coloreEsito(e)}">${e}</span><div class="min-w-0 flex-1"><div class="text-sm font-semibold truncate">${io ? '@' : 'vs'} <span data-squadra="${esc(avv)}">${esc(avv)}</span> <b class="font-mono">${p.gol[io]}-${p.gol[1 - io]}</b></div><div class="text-xs text-muted">${gLega(p.g)}ª · ${p.c === 'Campionato' ? 'Campionato' : esc(p.f)} · ${fmtNum(p.fp[io])} fp</div></div></div>`;
                 }).join('') : '<div class="p-4 text-sm text-muted">Nessuna partita giocata.</div>'}</div>
             </div>
-        </div>
-        ${ops.length ? `<h3 class="font-bold text-lg mt-8 mb-3">Mercato</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-4">${raggruppaOperazioni((D.mercato.operazioni || []).filter(o => ops.some(x => x.id_operazione === o.id_operazione))).map(renderOperazione).join('')}</div>` : ''}`;
+`;
     container.querySelector('#torna').addEventListener('click', () => { State.view = State.vistaPrecedente || 'home'; renderView(); });
     // grafico: fantapunti della squadra (Campionato) contro la media della lega di ogni giornata
     const camp = (D.partite || []).filter(p => p.c === 'Campionato' && p.gol);
@@ -1865,7 +1866,11 @@ function renderSquadra(container) {
         data: { labels: A.giornate.map(g => `${gLega(g)}ª`), datasets: [{ label: 'Posizione', data: A.posizioni[nome], borderColor: colore, backgroundColor: colore, borderWidth: 3, cubicInterpolationMode: 'monotone', tension: 0.3, pointRadius: 4 }] },
         options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } },
                    scales: { x: { ticks: { color: testo }, grid: { color: griglia } },
-                             y: { reverse: true, min: 1, max: Object.keys(A.posizioni).length, ticks: { color: testo, stepSize: 1, callback: v => v + 'ª' }, grid: { color: griglia } } } }
+                             // margine di mezza posizione sopra la 1ª e sotto l'ultima: punti e linea non vengono tagliati (utente, 01/01/2027)
+                             y: { reverse: true, min: 0.5, max: Object.keys(A.posizioni).length + 0.5,
+                                  afterBuildTicks: ax => { ax.ticks = Array.from({ length: Object.keys(A.posizioni).length }, (_, i) => ({ value: i + 1 })); },
+                                  ticks: { color: testo, autoSkip: false, callback: v => v % 2 ? v + 'ª' : '' },
+                                  grid: { color: g => g.tick && g.tick.value % 2 ? griglia : 'transparent' } } } }
     });
     // 2) Elo nel tempo, con le soglie delle fasce
     const storiaElo = (D.elo?.storia || []).filter(e => e.rating?.[nome] !== undefined);
@@ -1917,7 +1922,7 @@ function bloccoFormazioni(nome, compatto = false) {
     const ball = F.ballottaggi.length ? F.ballottaggi.map(b => `
         <div class="p-3 flex items-start gap-2">${badgeRuolo(b.ruolo)}<div class="min-w-0 flex-1">
             <div class="text-sm">${b.giocatori.map((n, i) => `<span class="font-semibold">${esc(n)}</span> ${b.quote_pct[i] ? `<span class="font-mono">${b.quote_pct[i]}%</span>` : '<span class="text-muted">mai da solo</span>'}`).join(' <span class="text-muted">·</span> ')}${b.quote_pct[b.giocatori.length] ? ` <span class="text-muted">·</span> ${b.giocatori.length === 3 ? 'più di uno' : 'entrambi'} <span class="font-mono">${b.quote_pct[b.giocatori.length]}%</span>` : ''}</div>
-            <div class="text-xs text-muted">${b.giocatori.length === 3 ? 'tre giocatori per un posto' : 'due giocatori per un posto'}: chi è stato titolare da solo${b.quote_pct[b.giocatori.length] ? (b.giocatori.length === 3 ? ' e quante volte più di uno insieme' : ' e quante volte tutti e due insieme') : ''}, nelle ${b.giornate} giornate in cui almeno uno è titolare</div>
+            <div class="text-xs text-muted">${b.giocatori.length === 3 ? 'tre giocatori per un posto' : 'due giocatori per un posto'}: chi è stato titolare da solo${b.quote_pct[b.giocatori.length] ? (b.giocatori.length === 3 ? ' e quante volte più di uno insieme' : ' e quante volte tutti e due insieme') : ''}, nelle ${b.giornate} giornate in cui almeno uno è titolare${b.dalla ? ` (dalla ${gLega(b.dalla)}ª giornata, da quando sono in rosa insieme)` : ''}</div>
         </div></div>`).join('') : '<div class="p-3 text-sm text-muted">Nessun ballottaggio netto.</div>';
     const fissi = F.titolari_fissi.length ? F.titolari_fissi.map(([n, r, p]) => `<span class="inline-flex items-center gap-1 mr-2">${badgeRuolo(r)}${esc(n)} <span class="text-muted">${p}%</span></span>`).join('') : '<span class="text-muted">nessuno</span>';
     const t = (titolo, v, n = '') => `<div class="surface rounded-2xl border border-theme p-3"><div class="text-xs text-muted font-semibold uppercase tracking-wider mb-1">${titolo}</div><div class="text-lg font-black">${v}</div>${n ? `<div class="text-xs text-muted mt-1">${n}</div>` : ''}</div>`;

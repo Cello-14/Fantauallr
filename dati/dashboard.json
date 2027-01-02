@@ -1,6 +1,6 @@
 {
  "versione_contratto": 1,
- "aggiornato": "2027-01-01T14:39",
+ "aggiornato": "2027-01-02T01:11",
  "provvisori": [],
  "lega": {
   "nome": "FANTAUALLR 2026-27",
@@ -3134,6 +3134,54 @@
     "a_squadra": "Cardiff",
     "crediti": null,
     "note": "NAP"
+   },
+   {
+    "id_operazione": "M11",
+    "data": "2027-01-02T00:32:00",
+    "giornata": 17,
+    "tipo": "scambio",
+    "giocatore": "Pedraza",
+    "ruolo": "D",
+    "da_squadra": "Standard HEGI",
+    "a_squadra": "BARÇELONARDO",
+    "crediti": null,
+    "note": "LAZ"
+   },
+   {
+    "id_operazione": "M11",
+    "data": "2027-01-02T00:32:00",
+    "giornata": 17,
+    "tipo": "scambio",
+    "giocatore": "Casadei",
+    "ruolo": "C",
+    "da_squadra": "Standard HEGI",
+    "a_squadra": "BARÇELONARDO",
+    "crediti": null,
+    "note": "TOR"
+   },
+   {
+    "id_operazione": "M11",
+    "data": "2027-01-02T00:32:00",
+    "giornata": 17,
+    "tipo": "scambio",
+    "giocatore": "Bellanova",
+    "ruolo": "D",
+    "da_squadra": "BARÇELONARDO",
+    "a_squadra": "Standard HEGI",
+    "crediti": null,
+    "note": "ATA"
+   },
+   {
+    "id_operazione": "M11",
+    "data": "2027-01-02T00:32:00",
+    "giornata": 17,
+    "tipo": "scambio",
+    "giocatore": "Piotrowski",
+    "ruolo": "C",
+    "da_squadra": "BARÇELONARDO",
+    "a_squadra": "Standard HEGI",
+    "crediti": null,
+    "note": "UDI"
    }
   ]
  },
@@ -12611,6 +12659,75 @@
      }
     },
     "partite_cambiate": []
+   },
+   {
+    "id": "M11",
+    "giorno": "2027-01-02",
+    "vale_dalla": 17,
+    "giornate_valutate": 0,
+    "squadre": {
+     "BARÇELONARDO": {
+      "riceve": [
+       "Casadei",
+       "Pedraza"
+      ],
+      "cede": [
+       "Bellanova",
+       "Piotrowski"
+      ],
+      "saldo_allo_scambio": 0,
+      "saldo_oggi": 0,
+      "punti": {
+       "Campionato": null,
+       "Champions League": null
+      },
+      "impiego": [
+       {
+        "giocatore": "Casadei",
+        "titolare_pct": null,
+        "al_posto_di": "Piotrowski"
+       },
+       {
+        "giocatore": "Pedraza",
+        "titolare_pct": null,
+        "al_posto_di": "Bellanova"
+       }
+      ],
+      "modulo_prima": "4-3-3",
+      "modulo_dopo": null
+     },
+     "Standard HEGI": {
+      "riceve": [
+       "Bellanova",
+       "Piotrowski"
+      ],
+      "cede": [
+       "Casadei",
+       "Pedraza"
+      ],
+      "saldo_allo_scambio": 0,
+      "saldo_oggi": 0,
+      "punti": {
+       "Campionato": null,
+       "Champions League": null
+      },
+      "impiego": [
+       {
+        "giocatore": "Bellanova",
+        "titolare_pct": null,
+        "al_posto_di": "Pedraza"
+       },
+       {
+        "giocatore": "Piotrowski",
+        "titolare_pct": null,
+        "al_posto_di": "Casadei"
+       }
+      ],
+      "modulo_prima": "4-4-2",
+      "modulo_dopo": null
+     }
+    },
+    "partite_cambiate": []
    }
   ],
   "formazioni": {
@@ -12716,7 +12833,8 @@
        14,
        22
       ],
-      "giornate": 14
+      "giornate": 14,
+      "dalla": null
      },
      {
       "ruolo": "P",
@@ -12729,33 +12847,36 @@
        29,
        0
       ],
-      "giornate": 14
+      "giornate": 14,
+      "dalla": null
      },
      {
       "ruolo": "D",
       "giocatori": [
-       "Gaspar K.",
-       "Zappacosta"
+       "Zappacosta",
+       "Gaspar K."
       ],
       "quote_pct": [
-       27,
        73,
+       27,
        0
       ],
-      "giornate": 11
+      "giornate": 11,
+      "dalla": null
      },
      {
       "ruolo": "A",
       "giocatori": [
-       "Lang",
-       "Maldini"
+       "Maldini",
+       "Lang"
       ],
       "quote_pct": [
-       22,
        57,
+       22,
        21
       ],
-      "giornate": 14
+      "giornate": 14,
+      "dalla": null
      }
     ],
     "panchina_media": 4.8,
@@ -12876,56 +12997,60 @@
      {
       "ruolo": "D",
       "giocatori": [
-       "Abankwah",
        "Lucumì",
-       "Olivera"
+       "Olivera",
+       "Abankwah"
       ],
       "quote_pct": [
+       40,
+       40,
        20,
-       40,
-       40,
        0
       ],
-      "giornate": 5
+      "giornate": 5,
+      "dalla": 12
      },
      {
       "ruolo": "P",
       "giocatori": [
-       "Meret",
-       "Milinkovic-Savic V."
+       "Milinkovic-Savic V.",
+       "Meret"
       ],
       "quote_pct": [
-       31,
        69,
+       31,
        0
       ],
-      "giornate": 13
+      "giornate": 13,
+      "dalla": null
      },
      {
       "ruolo": "C",
       "giocatori": [
-       "Thorstvedt",
-       "Cristante"
+       "Cristante",
+       "Thorstvedt"
       ],
       "quote_pct": [
        50,
        50,
        0
       ],
-      "giornate": 4
+      "giornate": 4,
+      "dalla": 12
      },
      {
       "ruolo": "D",
       "giocatori": [
-       "Pavard",
-       "Provstgaard"
+       "Provstgaard",
+       "Pavard"
       ],
       "quote_pct": [
-       18,
        73,
+       18,
        9
       ],
-      "giornate": 11
+      "giornate": 11,
+      "dalla": null
      },
      {
       "ruolo": "D",
@@ -12938,7 +13063,8 @@
        25,
        17
       ],
-      "giornate": 12
+      "giornate": 12,
+      "dalla": null
      }
     ],
     "panchina_media": 6.2,
@@ -13096,7 +13222,8 @@
        36,
        18
       ],
-      "giornate": 11
+      "giornate": 11,
+      "dalla": null
      }
     ],
     "panchina_media": 8.1,
@@ -13185,14 +13312,14 @@
       93
      ],
      [
+      "Scamacca",
+      "A",
+      80
+     ],
+     [
       "Martinez L.",
       "A",
       64
-     ],
-     [
-      "Tourè E.",
-      "A",
-      36
      ]
     ],
     "titolari_fissi": [
@@ -13241,20 +13368,22 @@
        21,
        21
       ],
-      "giornate": 14
+      "giornate": 14,
+      "dalla": null
      },
      {
       "ruolo": "P",
       "giocatori": [
-       "Corvi",
-       "Skorupski"
+       "Skorupski",
+       "Corvi"
       ],
       "quote_pct": [
-       31,
        69,
+       31,
        0
       ],
-      "giornate": 13
+      "giornate": 13,
+      "dalla": null
      },
      {
       "ruolo": "D",
@@ -13267,7 +13396,8 @@
        20,
        0
       ],
-      "giornate": 5
+      "giornate": 5,
+      "dalla": 12
      },
      {
       "ruolo": "A",
@@ -13280,7 +13410,8 @@
        25,
        17
       ],
-      "giornate": 12
+      "giornate": 12,
+      "dalla": null
      }
     ],
     "panchina_media": 5.8,
@@ -13329,14 +13460,14 @@
       71
      ],
      [
-      "Spence",
-      "D",
-      79
-     ],
-     [
       "Vasquez",
       "D",
       91
+     ],
+     [
+      "Spence",
+      "D",
+      79
      ],
      [
       "Chalobah T.",
@@ -13413,33 +13544,36 @@
        29,
        0
       ],
-      "giornate": 14
+      "giornate": 14,
+      "dalla": null
      },
      {
       "ruolo": "C",
       "giocatori": [
-       "Baldanzi",
-       "Schmid"
+       "Schmid",
+       "Baldanzi"
       ],
       "quote_pct": [
-       29,
        71,
+       29,
        0
       ],
-      "giornate": 14
+      "giornate": 14,
+      "dalla": null
      },
      {
       "ruolo": "D",
       "giocatori": [
-       "Bartesaghi",
-       "Rodriguez Ju."
+       "Rodriguez Ju.",
+       "Bartesaghi"
       ],
       "quote_pct": [
-       43,
        50,
+       43,
        7
       ],
-      "giornate": 14
+      "giornate": 14,
+      "dalla": null
      },
      {
       "ruolo": "D",
@@ -13452,7 +13586,8 @@
        43,
        7
       ],
-      "giornate": 14
+      "giornate": 14,
+      "dalla": null
      },
      {
       "ruolo": "C",
@@ -13465,7 +13600,8 @@
        31,
        8
       ],
-      "giornate": 13
+      "giornate": 13,
+      "dalla": null
      }
     ],
     "panchina_media": 4.2,
@@ -13595,16 +13731,17 @@
       "ruolo": "P",
       "giocatori": [
        "Bijlow",
-       "Falcone",
-       "Palmisani"
+       "Palmisani",
+       "Falcone"
       ],
       "quote_pct": [
        43,
-       21,
        36,
+       21,
        0
       ],
-      "giornate": 14
+      "giornate": 14,
+      "dalla": null
      },
      {
       "ruolo": "A",
@@ -13617,20 +13754,22 @@
        50,
        0
       ],
-      "giornate": 10
+      "giornate": 10,
+      "dalla": null
      },
      {
       "ruolo": "D",
       "giocatori": [
-       "Cambiaso",
-       "Ostigard"
+       "Ostigard",
+       "Cambiaso"
       ],
       "quote_pct": [
-       17,
        67,
+       17,
        16
       ],
-      "giornate": 12
+      "giornate": 12,
+      "dalla": null
      }
     ],
     "panchina_media": 8.1,
@@ -13762,7 +13901,8 @@
        29,
        0
       ],
-      "giornate": 14
+      "giornate": 14,
+      "dalla": null
      },
      {
       "ruolo": "A",
@@ -13775,7 +13915,8 @@
        33,
        0
       ],
-      "giornate": 12
+      "giornate": 12,
+      "dalla": null
      },
      {
       "ruolo": "C",
@@ -13788,7 +13929,8 @@
        40,
        10
       ],
-      "giornate": 10
+      "giornate": 10,
+      "dalla": null
      },
      {
       "ruolo": "A",
@@ -13801,7 +13943,8 @@
        33,
        17
       ],
-      "giornate": 12
+      "giornate": 12,
+      "dalla": null
      }
     ],
     "panchina_media": 5.2,
@@ -13933,30 +14076,32 @@
      {
       "ruolo": "D",
       "giocatori": [
-       "Valle",
        "Kaiki",
-       "Coco"
+       "Coco",
+       "Valle"
       ],
       "quote_pct": [
-       20,
        60,
+       20,
        20,
        0
       ],
-      "giornate": 5
+      "giornate": 5,
+      "dalla": 12
      },
      {
       "ruolo": "C",
       "giocatori": [
-       "Zielinski",
-       "Ellertsson"
+       "Ellertsson",
+       "Zielinski"
       ],
       "quote_pct": [
        50,
        50,
        0
       ],
-      "giornate": 4
+      "giornate": 4,
+      "dalla": 12
      }
     ],
     "panchina_media": 9.0,
@@ -14015,14 +14160,14 @@
       64
      ],
      [
-      "Delprato",
-      "D",
-      57
-     ],
-     [
       "Doekhi",
       "D",
       64
+     ],
+     [
+      "Delprato",
+      "D",
+      57
      ],
      [
       "Paz N.",
@@ -14096,17 +14241,18 @@
      {
       "ruolo": "D",
       "giocatori": [
-       "Obert",
        "Idzes",
-       "Sutalo J."
+       "Sutalo J.",
+       "Obert"
       ],
       "quote_pct": [
-       13,
        50,
        25,
+       13,
        12
       ],
-      "giornate": 8
+      "giornate": 8,
+      "dalla": 6
      },
      {
       "ruolo": "C",
@@ -14119,20 +14265,22 @@
        43,
        0
       ],
-      "giornate": 7
+      "giornate": 7,
+      "dalla": null
      },
      {
       "ruolo": "A",
       "giocatori": [
-       "Colombo",
-       "Piccoli"
+       "Piccoli",
+       "Colombo"
       ],
       "quote_pct": [
-       29,
        57,
+       29,
        14
       ],
-      "giornate": 7
+      "giornate": 7,
+      "dalla": null
      }
     ],
     "panchina_media": 5.0,
@@ -14220,14 +14368,14 @@
       50
      ],
      [
-      "Pellegrino M.",
-      "A",
-      93
-     ],
-     [
       "Simeone",
       "A",
       100
+     ],
+     [
+      "Pellegrino M.",
+      "A",
+      93
      ],
      [
       "Davis K.",
@@ -14276,35 +14424,38 @@
        33,
        0
       ],
-      "giornate": 9
+      "giornate": 9,
+      "dalla": null
      },
      {
       "ruolo": "C",
       "giocatori": [
        "Cacciamani",
-       "Chukwueze",
-       "Odgaard"
+       "Odgaard",
+       "Chukwueze"
       ],
       "quote_pct": [
        40,
-       0,
        40,
+       0,
        20
       ],
-      "giornate": 10
+      "giornate": 10,
+      "dalla": 6
      },
      {
       "ruolo": "P",
       "giocatori": [
-       "Gollini",
-       "Svilar"
+       "Svilar",
+       "Gollini"
       ],
       "quote_pct": [
-       31,
        69,
+       31,
        0
       ],
-      "giornate": 13
+      "giornate": 13,
+      "dalla": null
      },
      {
       "ruolo": "A",
@@ -14317,7 +14468,8 @@
        25,
        0
       ],
-      "giornate": 12
+      "giornate": 12,
+      "dalla": null
      }
     ],
     "panchina_media": 2.4,
@@ -14406,14 +14558,14 @@
       43
      ],
      [
+      "Esposito Se.",
+      "A",
+      100
+     ],
+     [
       "Varela G.",
       "A",
       79
-     ],
-     [
-      "Castro S.",
-      "A",
-      55
      ]
     ],
     "titolari_fissi": [
@@ -14452,15 +14604,16 @@
      {
       "ruolo": "A",
       "giocatori": [
-       "Kean",
-       "Varela G."
+       "Varela G.",
+       "Kean"
       ],
       "quote_pct": [
-       21,
        79,
+       21,
        0
       ],
-      "giornate": 14
+      "giornate": 14,
+      "dalla": null
      },
      {
       "ruolo": "P",
@@ -14473,7 +14626,8 @@
        31,
        0
       ],
-      "giornate": 13
+      "giornate": 13,
+      "dalla": null
      },
      {
       "ruolo": "D",
@@ -14486,7 +14640,8 @@
        30,
        10
       ],
-      "giornate": 10
+      "giornate": 10,
+      "dalla": null
      },
      {
       "ruolo": "C",
@@ -14499,7 +14654,8 @@
        33,
        11
       ],
-      "giornate": 9
+      "giornate": 9,
+      "dalla": 6
      }
     ],
     "panchina_media": 6.0,
@@ -14578,9 +14734,9 @@
       71
      ],
      [
-      "Atta",
+      "Kessiè",
       "C",
-      50
+      55
      ],
      [
       "Krstovic",
@@ -14630,44 +14786,47 @@
       "ruolo": "C",
       "giocatori": [
        "Atta",
-       "Milla",
-       "Romano"
+       "Romano",
+       "Milla"
       ],
       "quote_pct": [
        50,
-       8,
        25,
+       8,
        17
       ],
-      "giornate": 12
+      "giornate": 12,
+      "dalla": null
      },
      {
       "ruolo": "D",
       "giocatori": [
-       "Comuzzo",
        "Di Lorenzo",
-       "Favasuli"
+       "Favasuli",
+       "Comuzzo"
       ],
       "quote_pct": [
-       7,
        57,
        14,
+       7,
        22
       ],
-      "giornate": 14
+      "giornate": 14,
+      "dalla": null
      },
      {
       "ruolo": "A",
       "giocatori": [
-       "Bobcek",
-       "Raimondo"
+       "Raimondo",
+       "Bobcek"
       ],
       "quote_pct": [
-       30,
        70,
+       30,
        0
       ],
-      "giornate": 10
+      "giornate": 10,
+      "dalla": null
      },
      {
       "ruolo": "A",
@@ -14680,7 +14839,8 @@
        38,
        23
       ],
-      "giornate": 13
+      "giornate": 13,
+      "dalla": null
      }
     ],
     "panchina_media": 5.7,
