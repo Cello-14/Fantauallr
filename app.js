@@ -1796,6 +1796,7 @@ function renderSquadra(container) {
             ${tile('Partita con più gol', piuGol ? `${piuGol.gf}-${piuGol.gs}` : '–', piuGol ? quando(piuGol) : '')}
             ${tile('Serie più lunghe', `${serieMax('V')} V · ${serieMax('VN')} utili`, 'vittorie e risultati utili di fila (Campionato)')}
             ${tile('🍀 Punti rubati', fort ? `${fort.fortuna > 0 ? '+' : ''}${fmtNum(fort.fortuna)}` : '–', fort ? `${fortunaPos}° nel Culometro` : '')}
+            ${D.rose?.formazioni?.[nome]?.sos ? tile('🩹 Assenze impreviste', `${segno(-D.rose.formazioni[nome].sos.punti_persi_assenze)} <span class="text-sm font-normal text-muted">punti</span>`, `punti in classifica persi per titolari dati per certi che non hanno preso il voto, dalla ${gLega(D.rose.formazioni[nome].sos.dalla)}ª${D.rose.formazioni[nome].sos.prova ? ' (DATI DI PROVA)' : ''}`) : ''}
             ${tile('⚖️ Classifica Meritocratica', meritoPos ? `${meritoPos}ª` : '–', fort ? `${fmtNum(fort.meritati_netti ?? fort.meritati)} punti meritati` : '')}
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
@@ -1925,6 +1926,7 @@ function bloccoFormazioni(nome, compatto = false) {
             <div class="text-xs text-muted">${b.giocatori.length === 3 ? 'tre giocatori per un posto' : 'due giocatori per un posto'}: chi è stato titolare da solo${b.quote_pct[b.giocatori.length] ? (b.giocatori.length === 3 ? ' e quante volte più di uno insieme' : ' e quante volte tutti e due insieme') : ''}, nelle ${b.giornate} giornate in cui almeno uno è titolare${b.dalla ? `, da quando sono in rosa insieme (${gLega(b.dalla)}ª giornata)` : ''}</div>
         </div></div>`).join('') : '<div class="p-3 text-sm text-muted">Nessun ballottaggio netto.</div>';
     const fissi = F.titolari_fissi.length ? F.titolari_fissi.map(([n, r, p]) => `<span class="inline-flex items-center gap-1 mr-2">${badgeRuolo(r)}${esc(n)} <span class="text-muted">${p}%</span></span>`).join('') : '<span class="text-muted">nessuno</span>';
+    const Fs = F.sos;   // D-51: solo conteggi e punti nostri
     const t = (titolo, v, n = '') => `<div class="surface rounded-2xl border border-theme p-3"><div class="text-xs text-muted font-semibold uppercase tracking-wider mb-1">${titolo}</div><div class="text-lg font-black">${v}</div>${n ? `<div class="text-xs text-muted mt-1">${n}</div>` : ''}</div>`;
     return `
         <div class="surface rounded-2xl border border-theme p-4 mb-4">
@@ -1945,11 +1947,12 @@ function bloccoFormazioni(nome, compatto = false) {
             </div>
         </div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            ${t('Punti lasciati in panchina', `${fmtNum(F.panchina_media)} <span class="text-sm font-normal text-muted">a giornata</span>`, 'rispetto alla miglior formazione possibile con i convocati che hanno preso voto')}
-            ${t('Titolari senza voto', F.senza_voto_pct ? `${F.senza_voto_pct}%` : 'nessuno', F.senza_voto_pct ? `sostituiti dalla panchina nel ${F.sostituiti_pct ?? '–'}% dei casi` : '')}
+            ${t('Punti lasciati in panchina', `${fmtNum(F.panchina_media)} <span class="text-sm font-normal text-muted">a giornata</span>`, 'rispetto alla miglior formazione possibile con i convocati che hanno preso voto' + (Fs && Fs.prevedibile_media !== null ? `; la formazione più sensata prima delle partite avrebbe fatto ${Fs.prevedibile_media > 0 ? '+' : ''}${fmtNum(Fs.prevedibile_media)} fp a giornata` : ''))}
+            ${t('Titolari senza voto', F.senza_voto_pct ? `${F.senza_voto_pct}%` : 'nessuno', (F.senza_voto_pct ? `sostituiti dalla panchina nel ${F.sostituiti_pct ?? '–'}% dei casi` : '') + (Fs ? `${F.senza_voto_pct ? '; ' : ''}per sfortuna: ${Fs.sfortuna} · scelte rischiose: ${Fs.scelte_rischiose}` : ''))}
             ${t('Modificatore difesa', `${segno(F.modificatore_punti)} <span class="text-sm font-normal text-muted">fp</span>`, `partite decise dal modificatore: ${F.modificatore_partite_decise ?? 0}`)}
             ${t('Invio della formazione', `${F.invio_ore_prima !== null && F.invio_ore_prima !== undefined ? durata(F.invio_ore_prima) : '–'}`, `prima dell'inizio (mediana); ${F.invio_ultima_ora_pct ? `nell'ultima ora il ${F.invio_ultima_ora_pct}% delle volte` : 'mai nell\'ultima ora'}`)}
         </div>
+        ${Fs ? `<p class="text-xs text-muted mt-3">${Fs.prova ? '<b class="text-danger">DATI DI PROVA, non veri.</b> ' : ''}Dalla ${gLega(Fs.dalla)}ª giornata di Lega: <b class="text-main">sfortuna</b> = titolari dati per certi che non hanno preso il voto; <b class="text-main">scelta rischiosa</b> = titolari schierati che erano dati in panchina o indisponibili; <b class="text-main">formazione più sensata</b> = quella con più fantapunti attesi tra i convocati, nei moduli già usati. Stime basate anche sulle probabili formazioni pubblicate dai siti specializzati.</p>` : ''}
         ${F.decisivi.length ? `<p class="text-xs text-muted mt-3">Decisivi (partite in cui senza di loro il risultato sarebbe stato peggiore): ${F.decisivi.map(([n, k]) => `<b class="text-main">${esc(n)}</b> ${k}`).join(', ')}</p>` : ''}`;
 }
 
