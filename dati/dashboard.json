@@ -1,6 +1,6 @@
 {
  "versione_contratto": 1,
- "aggiornato": "2027-01-02T01:21",
+ "aggiornato": "2027-01-02T12:33",
  "provvisori": [],
  "lega": {
   "nome": "FANTAUALLR 2026-27",
@@ -3182,6 +3182,54 @@
     "a_squadra": "Standard HEGI",
     "crediti": null,
     "note": "UDI"
+   },
+   {
+    "id_operazione": "M12",
+    "data": "2027-01-02T12:24:00",
+    "giornata": 17,
+    "tipo": "scambio",
+    "giocatore": "Ekkelenkamp",
+    "ruolo": "C",
+    "da_squadra": "SOMMO FC",
+    "a_squadra": "BARÇELONARDO",
+    "crediti": null,
+    "note": "UDI"
+   },
+   {
+    "id_operazione": "M12",
+    "data": "2027-01-02T12:24:00",
+    "giornata": 17,
+    "tipo": "scambio",
+    "giocatore": "Lontani",
+    "ruolo": "A",
+    "da_squadra": "SOMMO FC",
+    "a_squadra": "BARÇELONARDO",
+    "crediti": null,
+    "note": "PAR"
+   },
+   {
+    "id_operazione": "M12",
+    "data": "2027-01-02T12:24:00",
+    "giornata": 17,
+    "tipo": "scambio",
+    "giocatore": "Maldini",
+    "ruolo": "A",
+    "da_squadra": "BARÇELONARDO",
+    "a_squadra": "SOMMO FC",
+    "crediti": null,
+    "note": "CAG"
+   },
+   {
+    "id_operazione": "M12",
+    "data": "2027-01-02T12:24:00",
+    "giornata": 17,
+    "tipo": "scambio",
+    "giocatore": "Sow",
+    "ruolo": "C",
+    "da_squadra": "BARÇELONARDO",
+    "a_squadra": "SOMMO FC",
+    "crediti": null,
+    "note": "GEN"
    }
   ]
  },
@@ -12661,7 +12709,7 @@
     "partite_cambiate": []
    },
    {
-    "id": "M11",
+    "id": "M11+M12",
     "giorno": "2027-01-02",
     "vale_dalla": 17,
     "giornate_valutate": 0,
@@ -12669,14 +12717,18 @@
      "BARÇELONARDO": {
       "riceve": [
        "Casadei",
+       "Ekkelenkamp",
+       "Lontani",
        "Pedraza"
       ],
       "cede": [
        "Bellanova",
-       "Piotrowski"
+       "Maldini",
+       "Piotrowski",
+       "Sow"
       ],
-      "saldo_allo_scambio": 0,
-      "saldo_oggi": 0,
+      "saldo_allo_scambio": 8,
+      "saldo_oggi": 8,
       "punti": {
        "Campionato": null,
        "Champions League": null
@@ -12685,12 +12737,52 @@
        {
         "giocatore": "Casadei",
         "titolare_pct": null,
+        "al_posto_di": "Sow"
+       },
+       {
+        "giocatore": "Ekkelenkamp",
+        "titolare_pct": null,
         "al_posto_di": "Piotrowski"
+       },
+       {
+        "giocatore": "Lontani",
+        "titolare_pct": null,
+        "al_posto_di": "Maldini"
        },
        {
         "giocatore": "Pedraza",
         "titolare_pct": null,
         "al_posto_di": "Bellanova"
+       }
+      ],
+      "modulo_prima": "4-3-3",
+      "modulo_dopo": null
+     },
+     "SOMMO FC": {
+      "riceve": [
+       "Maldini",
+       "Sow"
+      ],
+      "cede": [
+       "Ekkelenkamp",
+       "Lontani"
+      ],
+      "saldo_allo_scambio": -8,
+      "saldo_oggi": -8,
+      "punti": {
+       "Campionato": null,
+       "Champions League": null
+      },
+      "impiego": [
+       {
+        "giocatore": "Maldini",
+        "titolare_pct": null,
+        "al_posto_di": "Lontani"
+       },
+       {
+        "giocatore": "Sow",
+        "titolare_pct": null,
+        "al_posto_di": "Ekkelenkamp"
        }
       ],
       "modulo_prima": "4-3-3",
