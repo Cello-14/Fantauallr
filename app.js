@@ -1601,6 +1601,48 @@ function renderCalendario(container) {
 }
 
 // --- Statistiche: record, serie, Culometro (classifica della fortuna)
+// --- Carattere del fantallenatore (D-52)
+const TRATTI = [['rischio', '🎲', 'Rischio', 'quanto schiera titolari incerti'], ['fedelta', '🧱', 'Fedeltà', 'quanto poco cambia formazione e modulo'],
+    ['mercato', '💼', 'Mercato', 'quanti giocatori scambia'], ['fiuto', '🔎', 'Fiuto', 'quanto si è rivalutata la rosa dall\'asta'],
+    ['precisione', '🎯', 'Precisione', 'quanti pochi punti lascia in panchina'], ['tempismo', '⏰', 'Tempismo', 'quanto in anticipo manda la formazione'],
+    ['catenaccio', '🛡️', 'Catenaccio', 'difesa a 4 e modificatore'], ['controcorrente', '🔀', 'Controcorrente', 'quanto va contro il pronostico']];
+function bloccoCarattere(nome) {
+    const C = State.data.rose?.carattere?.[nome];
+    if(!C) return '';
+    const d = C.dettagli;
+    const barra = ([k, ic, tit, spieg]) => { const v = C.tratti[k]; return `<div class="py-1.5">
+        <div class="flex items-center justify-between text-sm"><span>${ic} <b>${tit}</b> <span class="text-xs text-muted hidden sm:inline">${spieg}</span></span><span class="font-mono font-bold">${v ?? '<span class="text-xs text-muted font-normal">in costruzione</span>'}</span></div>
+        ${v !== null ? `<div class="h-2 rounded-full bg-black/10 mt-1"><div class="h-2 rounded-full bg-accent" style="width:${v}%"></div></div>` : ''}</div>`; };
+    const cc = d.controcorrente !== null && d.controcorrente !== undefined && d.giornate_pronostico
+        ? `Scelte controcorrente: <b class="text-main">${d.controcorrente}</b> in ${d.giornate_pronostico} giornate, azzeccate <b class="text-main">${d.controcorrente_azzeccate}</b>.` : 'Controcorrente: si calcola dalla 15ª giornata di Lega, con almeno 3 giornate di probabili formazioni.';
+    return `
+        <h3 class="font-bold text-lg mb-3">🧠 Carattere del fantallenatore</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6 items-start">
+            <div class="surface rounded-2xl border border-theme p-4">
+                <div class="text-2xl font-black mb-2">${esc(C.etichetta || '–')}</div>
+                ${C.frasi.length ? `<ul class="text-sm list-disc pl-5 mb-3">${C.frasi.map(f => `<li>${esc(f.charAt(0).toUpperCase() + f.slice(1))}</li>`).join('')}</ul>` : ''}
+                <div class="h-64 relative"><canvas id="grafico-carattere"></canvas></div>
+            </div>
+            <div class="surface rounded-2xl border border-theme p-4">
+                <div class="divide-y divide-[var(--border)]">${TRATTI.map(barra).join('')}</div>
+                <p class="text-xs text-muted mt-3">Ogni tratto va da 1 (il meno della lega) a 99 (il più), confrontando le 12 squadre nel Campionato. Modulo preferito: <b class="text-main">${esc(d.modulo_preferito || '–')}</b> (${d.modulo_preferito_pct}%), difesa a 4 o più nel ${d.difesa_a_4_pct}% delle giornate; giocatori scambiati: ${d.giocatori_scambiati}. ${cc} Fortuna e risultati non contano: dicono cosa ti è capitato, non come scegli. Stime basate anche sulle probabili formazioni pubblicate dai siti specializzati.</p>
+            </div>
+        </div>`;
+}
+function graficoCarattere(nome, colore) {
+    const C = State.data.rose?.carattere?.[nome], el = document.getElementById('grafico-carattere');
+    if(State.graficoCarattere) State.graficoCarattere.destroy();
+    if(!C || !el) return;
+    const testo = State.theme === 'dark' ? '#9ca3af' : '#6b7280', griglia = State.theme === 'dark' ? '#333633' : '#e5e7eb';
+    const tt = TRATTI.filter(([k]) => C.tratti[k] !== null);
+    State.graficoCarattere = new Chart(el, {
+        type: 'radar',
+        data: { labels: tt.map(([, ic, tit]) => `${ic} ${tit}`), datasets: [{ label: nome, data: tt.map(([k]) => C.tratti[k]), borderColor: colore, backgroundColor: colore + '33', borderWidth: 2, pointRadius: 3, pointBackgroundColor: colore }] },
+        options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } },
+                   scales: { r: { min: 0, max: 100, ticks: { display: false, stepSize: 25 }, grid: { color: griglia }, angleLines: { color: griglia }, pointLabels: { color: testo, font: { size: 11 } } } } }
+    });
+}
+
 function renderStatistiche(container) {
     const S = State.data.statistiche;
     if(!S) { container.innerHTML = '<div class="p-8 text-center text-muted">Le statistiche compariranno dopo la prima giornata.</div>'; return; }
@@ -1680,7 +1722,18 @@ function renderStatistiche(container) {
                     <th class="py-2 px-2">#</th><th class="py-2 px-2 text-left">Squadra</th><th class="py-2 px-1 sm:px-2 text-accent">Merit<span class="hidden sm:inline">ati</span></th><th class="py-2 px-1 sm:px-2" title="Punti sul campo">Pt</th><th class="py-2 px-1 sm:px-2 leading-tight">Pos. vera</th>
                 </tr></thead><tbody>${righeMerito}</tbody>
             </table>
-        </div>`;
+        </div>
+        ${State.data.rose?.carattere ? `<h3 class="font-bold text-lg mt-8 mb-1">🧠 Il carattere dei fantallenatori</h3>
+        <p class="text-sm text-muted mb-3">Ogni tratto da 1 (il meno della lega) a 99 (il più): ${TRATTI.map(([, ic, tit]) => `${ic} ${tit}`).join(' · ')}. Il dettaglio e la spiegazione sono nella pagina di ogni squadra.</p>
+        <div class="surface rounded-2xl border border-theme overflow-hidden">
+            <table class="w-full text-xs sm:text-sm border-collapse">
+                <thead class="border-b border-theme bg-black/10 text-xs uppercase text-muted"><tr><th class="py-2 px-2 text-left">Squadra</th><th class="py-2 px-2 text-left hidden sm:table-cell">Carattere</th>${TRATTI.map(([, ic, tit]) => `<th class="py-2 px-0 sm:px-1" title="${tit}">${ic}</th>`).join('')}</tr></thead>
+                <tbody>${Object.entries(State.data.rose.carattere).sort((a, b) => a[0].localeCompare(b[0])).map(([n, c]) => `<tr class="border-b border-theme">
+                    <td class="py-2 px-2"><div class="flex items-center gap-2 min-w-0">${renderStemma(sq(n), 'w-5 h-5 sm:w-6 sm:h-6')}<div class="min-w-0"><div class="truncate max-w-[110px] sm:max-w-none font-semibold" data-squadra="${esc(n)}">${esc(n)}</div><div class="sm:hidden text-[10px] text-muted truncate max-w-[110px] leading-tight">${esc(c.etichetta || '–')}</div></div></div></td>
+                    <td class="py-2 px-2 whitespace-nowrap hidden sm:table-cell">${esc(c.etichetta || '–')}</td>
+                    ${TRATTI.map(([k]) => `<td class="py-2 px-0 sm:px-1 text-center font-mono ${c.tratti[k] >= 75 ? 'text-accent font-bold' : ''}">${c.tratti[k] ?? '<span class="text-muted">…</span>'}</td>`).join('')}</tr>`).join('')}</tbody>
+            </table>
+        </div>` : ''}`;
 }
 
 // --- Pagina squadra
@@ -1799,6 +1852,7 @@ function renderSquadra(container) {
             ${D.rose?.formazioni?.[nome]?.sos ? tile('🩹 Assenze impreviste', `${segno(-D.rose.formazioni[nome].sos.punti_persi_assenze)} <span class="text-sm font-normal text-muted">punti</span>`, `punti in classifica persi per titolari dati per certi che non hanno preso il voto, dalla ${gLega(D.rose.formazioni[nome].sos.dalla)}ª${D.rose.formazioni[nome].sos.prova ? ' (DATI DI PROVA)' : ''}`) : ''}
             ${tile('⚖️ Classifica Meritocratica', meritoPos ? `${meritoPos}ª` : '–', fort ? `${fmtNum(fort.meritati_netti ?? fort.meritati)} punti meritati` : '')}
         </div>
+        ${bloccoCarattere(nome)}
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
             <div>
                 <h3 class="font-bold text-lg mb-3">Scontri diretti</h3>
@@ -1859,6 +1913,7 @@ function renderSquadra(container) {
         options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'bottom', labels: { color: testo, boxWidth: 10 } } },
                    scales: { x: { ticks: { color: testo }, grid: { color: griglia } }, y: { ticks: { color: testo }, grid: { color: griglia } } } }
     });
+    graficoCarattere(nome, q.colore || '#c4ff00');
     // 1) posizione in Campionato giornata per giornata (1ª in alto)
     const A = D.andamento, colore = q.colore || '#c4ff00';
     if(State.graficoPosizione) State.graficoPosizione.destroy();
